@@ -2,6 +2,23 @@
   "version": 1,
   "reports": [
     {
+      "id": "rf-probe-resonance",
+      "title": "왜 합치면 75 MHz에서 튈까 · RF 전류 프로브",
+      "summary": "지그도 프로브도 단독으론 멀쩡한데 둘을 합쳐 VNA에 물리자 75–79 MHz에서 굴곡이 튀었다. 단품 배제·openEMS 대조·납선 검증으로 동축 외피 공진을 특정한 추적 기록입니다.",
+      "category": "하드웨어 · RF 측정",
+      "date": "2026-11-29",
+      "path": "reports/rf-probe-resonance/",
+      "cover": "reports/rf-probe-resonance/cover.webp",
+      "coverAlt": "위쪽 녹색 평판 지그 SMA와 아래쪽 RF 전류 프로브 헤드 SMA의 바깥 금속에 가는 납선을 대어 외피 귀환경로를 검증하는 벤치 실물 사진",
+      "tags": [
+        "RF 전류 프로브",
+        "VNA",
+        "3D",
+        "openEMS",
+        "원인 추적"
+      ]
+    },
+    {
       "id": "pala720-harmonic-stall",
       "title": "PALA720 회전 정지 진단",
       "summary": "돌다가 멈추는 회전구동장치에서 전류와 속도를 비교하고, 분해로 하모닉 드라이브의 뻑뻑함을 확인한 AS 진단입니다.",
