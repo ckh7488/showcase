@@ -2,6 +2,22 @@
   "version": 1,
   "reports": [
     {
+      "id": "filter-fundamentals",
+      "title": "필터의 원리 · 숫자 평균에서 RC 회로까지",
+      "summary": "이동평균의 시간 지연, 사인파로 본 주파수 응답 |H(f)|, 변수 1개 EMA와 하드웨어 RC 회로의 연결을 직접 조작하며 확인합니다.",
+      "category": "신호 처리 · 개념 학습",
+      "date": "2026-11-29",
+      "path": "reports/filter-fundamentals/",
+      "cover": "reports/filter-fundamentals/cover.png",
+      "coverAlt": "지수 이동평균의 과거 가중치 막대와 이동평균·EMA 주파수 통과율 비교 화면",
+      "tags": [
+        "신호 처리",
+        "이동평균",
+        "주파수 응답",
+        "RC 회로"
+      ]
+    },
+    {
       "id": "rf-probe-resonance",
       "title": "왜 합치면 75 MHz에서 튈까 · RF 전류 프로브",
       "summary": "지그도 프로브도 단독으론 멀쩡한데 둘을 합쳐 VNA에 물리자 75–79 MHz에서 굴곡이 튀었다. 단품 배제·openEMS 대조·납선 검증으로 동축 외피 공진을 특정한 추적 기록입니다.",
