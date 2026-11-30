@@ -37,17 +37,17 @@
     {
       "id": "pala720-harmonic-stall",
       "title": "PALA720 회전 정지 진단",
-      "summary": "돌다가 멈추는 회전구동장치에서 전류와 속도를 비교하고, 분해로 하모닉 드라이브의 뻑뻑함을 확인한 AS 진단입니다.",
+      "summary": "추가 분해에서 출력축 씰 오염과 축 마모를 확인했습니다. 씰을 먼저 교체한 뒤 1,800 rpm 명령에서 전류와 속도를 비교하는 진단 계획을 담았습니다.",
       "category": "하드웨어 · 고장 진단",
-      "date": "2026-11-26",
+      "date": "2026-11-30",
       "path": "reports/pala720-harmonic-stall/",
-      "cover": "reports/pala720-harmonic-stall/cover.png",
-      "coverAlt": "명령 1,800 rpm 대비 실제 속도가 약 1,000 rpm에서 막히고 전류가 4.0 A에 붙었다가 2.5 A로 떨어지는 그래프와 같은 시각의 ESCON 화면",
+      "cover": "reports/pala720-harmonic-stall/cover.png?v=20261130-1",
+      "coverAlt": "마모된 출력축과 오염된 주황색 씰 사진, 씰이 축에 닿는 위치를 그린 조립 단면 개념도",
       "tags": [
         "PALA720",
         "모터 전류",
         "고장 진단",
-        "분해 확인"
+        "출력축 씰"
       ]
     },
     {

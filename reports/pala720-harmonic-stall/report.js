@@ -136,7 +136,8 @@ const PHOTOS = {
   hd1:    {src: "assets/photo-hd1.jpg",    label: "HARMONIC DRIVE", meta: "각인 \"…580977-1 JAPAN\" · 매우 뻑뻑", alt: "하우징 안쪽에 드러난 하모닉 드라이브"},
   hd2:    {src: "assets/photo-hd2.jpg",    label: "HARMONIC DRIVE", meta: "다른 각도", alt: "하모닉 드라이브를 다른 각도에서 본 모습"},
   parts:  {src: "assets/photo-parts.jpg",  label: "PARTS",          meta: "모터 · 베어링 · 엔코더 · 플레이트 · 부드러움", alt: "분해한 부품: maxon EC 플랫 모터, 베어링, 엔코더 보드, 마운트 플레이트"},
-  bottom: {src: "assets/photo-bottom.jpg", label: "BOTTOM",         meta: "중공축 케이블 · 이상 없음", alt: "하부 커버를 연 모습, 중앙 중공축으로 케이블이 지나감"}
+  bottom: {src: "assets/photo-bottom.jpg", label: "BOTTOM",         meta: "중공축 케이블 · 이상 없음", alt: "하부 커버를 연 모습, 중앙 중공축으로 케이블이 지나감"},
+  shaft:  {src: "assets/photo-output-shaft-marked.jpg", label: "OUTPUT SHAFT", meta: "씰 닿는 자리 갈림 · 06에서 자세히", alt: "하모닉 출력축. 빨간 상자: 원통 둘레의 갈린 띠, 노란 상자: 밑동의 주황 가루"}
 };
 function showPhoto(key){
   const p = PHOTOS[key]; if (!p) return;

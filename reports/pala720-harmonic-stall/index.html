@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PALA720 회전 정지 · 하모닉 드라이브 | ATLAS</title>
-  <meta name="description" content="돌다가 멈추는 PALA720 회전구동장치를 모터 드라이버 전류로 재현하고, 전기 경로를 배제한 뒤 분해로 하모닉 드라이브를 특정한 AS 진단 기록입니다.">
+  <title>PALA720 회전 정지 · 씰 오염 · 하모닉 드라이브 | ATLAS</title>
+  <meta name="description" content="돌다가 멈추는 PALA720 회전구동장치를 모터 드라이버 전류로 재현하고, 전기 경로를 배제한 뒤 분해로 하모닉 드라이브와 출력축 씰을 원인 후보로 좁힌 AS 진단 기록입니다.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/theme.v1.css">
-  <link rel="stylesheet" href="report.css">
+  <link rel="stylesheet" href="report.css?v=20261130-1">
 
 </head>
 <body>
@@ -15,14 +15,14 @@
   <header class="site-header">
     <a class="brand" href="../../" aria-label="ATLAS 라이브러리로 돌아가기">← ATLAS</a>
     <span class="crumb">PALA720 / AS 진단</span>
-    <nav aria-label="보고서 목차"><a href="#intake">입고</a><a href="#repro">재현</a><a href="#escon">모터 전류</a><a href="#narrow">원인 좁히기</a><a href="#teardown">분해</a><a href="#result">결론</a></nav>
+    <nav aria-label="보고서 목차"><a href="#intake">입고</a><a href="#repro">재현</a><a href="#escon">모터 전류</a><a href="#narrow">원인 좁히기</a><a href="#teardown">분해</a><a href="#seal">씰</a><a href="#result">다음 조치</a></nav>
   </header>
 
   <main>
     <section class="intro" aria-labelledby="page-title">
       <p class="kicker">AS 진단 기록 · 2026.11.26</p>
       <h1 id="page-title">PALA720 회전 정지 진단</h1>
-      <p class="lede">돌다가 갑자기 멈추는 회전구동장치. 모터 드라이버 전류로 현상을 확인하고, 전기 경로를 하나씩 지운 뒤 분해해 원인 부품을 찾은 기록.</p>
+      <p class="lede">돌다가 갑자기 멈추는 회전구동장치. 모터 드라이버 전류로 현상을 확인하고, 전기 경로를 하나씩 지운 뒤 분해해 원인 후보(하모닉 드라이브, 출력축 씰)를 좁힌 기록.</p>
       <dl class="intro-facts">
         <div><dt>대상</dt><dd>PALA720 회전구동장치<br>(Ouster 라이다 탑재)</dd></div>
         <div><dt>구동부</dt><dd>maxon EC 모터 + 홀센서<br>→ 하모닉 드라이브 감속</dd></div>
@@ -72,7 +72,7 @@
             <g class="node strong"><rect x="340" y="20" width="170" height="56" rx="8"/><text x="425" y="44" class="t1">ESCON 50/5</text><text x="425" y="64" class="t2">모터 드라이버 (속도 제어)</text></g>
             <g class="node strong"><rect x="340" y="160" width="170" height="56" rx="8"/><text x="425" y="184" class="t1">STM32 제어보드</text><text x="425" y="204" class="t2">속도 명령 생성</text></g>
             <g class="node strong"><rect x="560" y="20" width="120" height="56" rx="8"/><text x="620" y="44" class="t1">EC 모터</text><text x="620" y="64" class="t2">홀센서 3개</text></g>
-            <g class="node fault"><rect x="705" y="20" width="95" height="56" rx="8"/><text x="752" y="44" class="t1">하모닉</text><text x="752" y="64" class="t2">감속기</text></g>
+            <g class="node fault"><rect x="705" y="20" width="95" height="56" rx="8"/><text x="752" y="44" class="t1">하모닉</text><text x="752" y="64" class="t2">감속기 · 씰</text></g>
             <g class="node"><rect x="820" y="20" width="72" height="56" rx="8"/><text x="856" y="44" class="t1">팬 헤드</text><text x="856" y="64" class="t2">+ 라이다</text></g>
             <g class="node"><rect x="560" y="160" width="120" height="56" rx="8"/><text x="620" y="184" class="t1">전원공급기</text><text x="620" y="204" class="t2 mono">24.0 V</text></g>
             <g class="wires">
@@ -173,7 +173,8 @@
           <button type="button" class="part" data-photo="parts" aria-pressed="false"><span>모터 · 베어링 · 엔코더 · 플레이트</span><b class="ok">부드러움</b></button>
           <button type="button" class="part" data-photo="bottom" aria-pressed="false"><span>하부 · 배선 · 중공축 케이블</span><b class="ok">이상 없음</b></button>
           <button type="button" class="part hit" data-photo="hd1" aria-pressed="true"><span><strong>하모닉 드라이브</strong> (감속기)</span><b class="bad">매우 뻑뻑</b></button>
-          <p class="aside">03에서 본 "회전을 막는 부하"가 여기임. 항목을 누르면 해당 사진으로 바뀜.</p>
+          <button type="button" class="part hit" data-photo="shaft" aria-pressed="false"><span><strong>출력축 씰</strong> · 씰이 닿는 축</span><b class="bad">오염 · 갈림</b></button>
+          <p class="aside">03에서 본 "회전을 막는 부하"의 후보. 항목을 누르면 해당 사진으로 바뀜. 씰은 06에서 자세히 봄.</p>
         </div>
         <figure class="panel photo-viewer">
           <div class="panel-topline"><span id="pv-label">HARMONIC DRIVE</span><span id="pv-meta">각인 "…580977-1 JAPAN"</span></div>
@@ -183,27 +184,103 @@
             <button type="button" data-photo="hd2" aria-pressed="false"><img src="assets/photo-hd2.jpg" alt="하모닉 드라이브 다른 각도"></button>
             <button type="button" data-photo="parts" aria-pressed="false"><img src="assets/photo-parts.jpg" alt="분해한 부품"></button>
             <button type="button" data-photo="bottom" aria-pressed="false"><img src="assets/photo-bottom.jpg" alt="하부 개방"></button>
+            <button type="button" data-photo="shaft" aria-pressed="false"><img src="assets/photo-output-shaft-marked.jpg" alt="출력축 갈린 자리"></button>
           </div>
         </figure>
       </div>
     </section>
 
     <!-- 06 -->
+    <section id="seal" class="case-section" aria-labelledby="seal-title">
+      <div class="section-heading">
+        <div><p class="kicker">06 / 추가 분해 · 씰</p><h2 id="seal-title">씰이 크게 오염되고,<br>씰이 닿던 축 자리가 갈려 있음.</h2></div>
+        <p>하모닉 드라이브를 하우징에서 빼 보니, 하우징 구멍에 박힌 씰(주황색)과 그 씰이 감싸던 출력축이 드러남.</p>
+      </div>
+      <div class="seal-grid">
+        <figure class="panel">
+          <div class="panel-topline"><span>① OUTPUT SHAFT</span><span>하모닉 출력축</span></div>
+          <p class="look"><b class="k-red">빨간 상자</b>: 둘레를 따라 반짝이는 띠 = 갈린 자리.<br><b class="k-yel">노란 상자</b>: 축 밑동에 쌓인 주황 가루.</p>
+          <button type="button" class="zoom ov-wrap" data-full="assets/photo-output-shaft.jpg"><img src="assets/photo-output-shaft.jpg" alt="하모닉 출력축. 원통 둘레 가운데에 반짝이는 갈린 띠가 있고, 밑동에 주황 가루가 쌓여 있음" loading="lazy">
+            <svg class="ov" viewBox="0 0 825 1100" aria-hidden="true"><rect class="ov-red" x="128" y="596" width="364" height="68" rx="6"/><rect class="ov-yel" x="122" y="702" width="376" height="58" rx="6"/></svg></button>
+        </figure>
+        <figure class="panel">
+          <div class="panel-topline"><span>② SEAL IN HOUSING</span><span>하우징 쪽 씰</span></div>
+          <p class="look"><b class="k-red">빨간 테두리</b>: 하우징 구멍에 박힌 주황색 씰.<br>안쪽 입술(립)과 주변이 주황 가루로 덮여 있음.</p>
+          <button type="button" class="zoom ov-wrap" data-full="assets/photo-output-seal.jpg"><img src="assets/photo-output-seal.jpg" alt="하우징 구멍 안쪽에 박힌 주황색 씰. 씰 안쪽과 주변이 주황 가루로 심하게 오염됨" loading="lazy">
+            <svg class="ov" viewBox="0 0 825 1100" aria-hidden="true"><ellipse class="ov-red" cx="412" cy="551" rx="258" ry="314"/></svg></button>
+        </figure>
+        <figure class="panel">
+          <div class="panel-topline"><span>③ ASSEMBLED</span><span>조립 상태 단면 · 개념도</span></div>
+          <p class="look">①과 ②를 다시 끼운 모습을 반으로 잘라 본 그림. <b>씰 입술이 축을 감싸 문 높이 = 갈린 띠의 높이</b>.</p>
+          <div class="xs-pad">
+          <svg class="xs" viewBox="0 0 360 430" role="img" aria-label="조립 단면 개념도. 하우징 구멍에 박힌 씰의 입술이 회전하는 출력축을 감싸 물고, 그 높이에 축이 갈린 띠가 생김. 아래 하모닉 출력 플랜지 위에 주황 가루가 떨어져 있음">
+            <defs>
+              <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" class="h-bg"/><line x1="0" y1="0" x2="0" y2="7" class="h-ln"/></pattern>
+              <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#7f8b90"/><stop offset=".35" stop-color="#d5dcdf"/><stop offset=".6" stop-color="#aab4b8"/><stop offset="1" stop-color="#6f7b80"/></linearGradient>
+              <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="lead-head"/></marker>
+            </defs>
+            <!-- harmonic + output bearing -->
+            <rect x="30" y="342" width="300" height="70" rx="6" class="hd"/>
+            <rect x="78" y="318" width="204" height="26" rx="3" class="fl"/>
+            <!-- shaft -->
+            <rect x="136" y="70" width="88" height="106" fill="url(#metal)"/>
+            <g class="thread"><line x1="136" x2="224" y1="80" y2="80"/><line x1="136" x2="224" y1="90" y2="90"/><line x1="136" x2="224" y1="100" y2="100"/><line x1="136" x2="224" y1="110" y2="110"/><line x1="136" x2="224" y1="120" y2="120"/><line x1="136" x2="224" y1="130" y2="130"/><line x1="136" x2="224" y1="140" y2="140"/></g>
+            <rect x="120" y="176" width="120" height="142" fill="url(#metal)"/>
+            <rect x="120" y="236" width="120" height="14" class="groove"/><line x1="120" x2="240" y1="236" y2="236" class="gl"/><line x1="120" x2="240" y1="250" y2="250" class="gl"/>
+            <!-- housing (section) + seal -->
+            <rect x="14" y="200" width="86" height="88" fill="url(#hatch)" class="hs"/>
+            <rect x="260" y="200" width="86" height="88" fill="url(#hatch)" class="hs"/>
+            <path d="M100,214 H114 V232 L121,236 V250 L114,254 V272 H100 Z" class="seal"/>
+            <path d="M260,214 H246 V232 L239,236 V250 L246,254 V272 H260 Z" class="seal"/>
+            <circle cx="108" cy="243" r="3.2" class="spring"/><circle cx="252" cy="243" r="3.2" class="spring"/>
+            <!-- debris -->
+            <g class="debris"><circle cx="112" cy="313" r="2.6"/><circle cx="104" cy="315" r="2"/><circle cx="96" cy="314" r="1.6"/><circle cx="248" cy="313" r="2.6"/><circle cx="256" cy="315" r="2"/><circle cx="265" cy="314" r="1.6"/><circle cx="124" cy="298" r="1.6"/><circle cx="236" cy="290" r="1.6"/><circle cx="124" cy="270" r="1.4"/></g>
+            <!-- rotation -->
+            <path d="M150,58 A30,8 0 1 0 210,58" class="rot" marker-end="url(#ar2)"/>
+            <!-- leaders -->
+            <g class="lead">
+              <path d="M58,190 V200" marker-end="url(#ar2)"/><text x="14" y="184" class="lt">하우징 (고정)</text>
+              <path d="M70,318 L104,246" marker-end="url(#ar2)"/><text x="14" y="332" class="lt or">씰</text>
+              <path d="M310,168 L238,240" marker-end="url(#ar2)"/><text x="346" y="150" class="lt fc end">씰 입술이 문 자리</text><text x="346" y="164" class="lt fc end">= 갈린 띠</text>
+              <path d="M304,304 L262,313" marker-end="url(#ar2)"/><text x="346" y="300" class="lt or end">주황 가루</text>
+              <text x="180" y="40" class="lt mid">출력축 (회전)</text>
+              <text x="180" y="384" class="lt mid w">하모닉 드라이브 + 출력 베어링</text>
+            </g>
+            <text x="346" y="426" class="note end">개념도 · 치수·형상 아님</text>
+          </svg>
+          </div>
+        </figure>
+      </div>
+      <p class="aside">씰은 하우징에 고정되어 있고 축만 돎. 그래서 씰 입술이 축을 세게 물고 있으면, 축이 돌 때마다 그 자리가 쓸려 반짝이는 띠가 생기고 그만큼 회전에 마찰이 더해짐. 05에서 하모닉을 하우징에 끼운 채 손으로 돌렸다면, 그때 느낀 뻑뻑함에는 이 씰 마찰도 섞여 있었을 수 있음.</p>
+    </section>
+
+    <!-- 07 -->
     <section id="result" class="case-section result" aria-labelledby="result-title">
       <div class="section-heading">
-        <div><p class="kicker">06 / 결론</p><h2 id="result-title">하모닉 드라이브 교체로<br>마무리함.</h2></div>
+        <div><p class="kicker">07 / 다음 조치</p><h2 id="result-title">하모닉보다 먼저<br>씰부터 교체해 봄.</h2></div>
+        <p>씰은 하모닉보다 싸고 빨리 바꿀 수 있음. 먼저 바꿔 보고, 03과 같은 조건의 모터 전류로 판정.</p>
       </div>
       <div class="verdict panel">
-        <span class="tag">조치</span>
-        <strong>하모닉 드라이브 교체</strong>
-        <p>전기 계통(제어보드 명령, 드라이버, 홀센서, 전원)은 정상. 하모닉 드라이브가 뻑뻑해 모터가 최고 전류로도 속도를 못 내고, 과열 보호가 걸리면 멈춤.</p>
+        <span class="tag">조치 계획</span>
+        <strong>씰 교체 → 전류로 판정</strong>
+        <p>전기 계통(제어보드 명령, 드라이버, 홀센서, 전원)은 정상. 회전을 막는 후보는 둘: 뻑뻑한 하모닉 드라이브(05), 오염된 채 축을 물고 있던 씰(06). 씰을 바꿔서 풀리면 씰이 원인, 안 풀리면 하모닉 교체.</p>
+      </div>
+      <div class="plan" role="list" aria-label="교체 순서">
+        <article class="panel step" role="listitem"><span class="n">1</span><h3>지금 상태로 손 감각</h3><small>공짜 · 바로 가능</small><p>하모닉이 씰에서 빠진 지금, 출력축을 손으로 돌려 봄. 하우징에 끼워 돌렸을 때보다 확연히 가벼우면 씰 몫이 컸다는 뜻.</p></article>
+        <article class="panel step" role="listitem"><span class="n">2</span><h3>씰 교체</h3><small>주황색 씰 · 새것</small><p>주변 주황 가루를 닦아 내고 새 씰을 넣은 뒤 재조립.</p></article>
+        <article class="panel step" role="listitem"><span class="n">3</span><h3>전류 재기록</h3><small>03과 같은 조건</small><p>PWM 57 % = 1,800 rpm 명령으로 ESCON 전류·속도를 다시 녹화해 03 그래프와 나란히 비교.</p></article>
+        <div class="step-out" role="listitem">
+          <article class="panel out ok"><strong>1,800 rpm 따라감 · 전류 평소 수준</strong><p>씰이 원인. 하모닉은 그대로 사용.</p></article>
+          <article class="panel out bad"><strong>여전히 4 A에 붙음</strong><p>하모닉 드라이브 교체.</p></article>
+        </div>
       </div>
       <h3 class="sub-title">남은 확인</h3>
       <div class="todo-grid">
-        <article class="panel todo"><span>01</span><div><strong>교체 후 전류 재기록</strong><p>같은 조건(1,800 rpm)에서 ESCON 전류를 교체 전후로 비교. 손 감각을 숫자로 바꾸는 근거.</p></div></article>
-        <article class="panel todo"><span>02</span><div><strong>정상 장비 기준 전류</strong><p>"평소 2.5 A도 안 감"은 운용 경험. 한 번 기록해 두면 다음 AS는 화면만 보고 판정.</p></div></article>
-        <article class="panel todo"><span>03</span><div><strong>하모닉 내부 원인</strong><p>그리스·이물·베어링·치형·조립 편심 중 무엇인지 미확인. 단품으로도 뻑뻑하면 부품 불량, 아니면 체결 문제.</p></div></article>
-        <article class="panel todo"><span>04</span><div><strong>그래프 정밀도</strong><p>화면 표시값(약 1초 갱신)을 녹화에서 읽은 값. 정밀 파형이 필요하면 Data Recorder로 기록.</p></div></article>
+        <article class="panel todo"><span>01</span><div><strong>교체 전후 전류 비교</strong><p>같은 조건(1,800 rpm)에서 ESCON 전류를 씰 교체 전후로 비교. 손 감각을 숫자로 바꾸는 근거.</p></div></article>
+        <article class="panel todo"><span>02</span><div><strong>갈린 축 위의 새 씰</strong><p>새 씰 입술이 갈린 띠 위에 그대로 올라감. 손톱으로 띠를 긁어 걸리는 홈이면 새 씰도 금방 닳거나 샐 수 있음 → 걸리면 축 수리용 슬리브를 씌우거나 씰 압입 깊이를 살짝 바꿔 입술 자리를 옮기는 방법이 있음.</p></div></article>
+        <article class="panel todo"><span>03</span><div><strong>주황 가루가 어디까지 갔나</strong><p>가루 색이 씰과 같음. 출력 베어링·하모닉 안쪽까지 들어갔으면 하모닉 뻑뻑함과도 이어질 수 있어, 씰 교체로 안 풀릴 때 하모닉 쪽 원인(이물·그리스·치형·조립 편심)을 볼 첫 단서.</p></div></article>
+        <article class="panel todo"><span>04</span><div><strong>정상 장비 기준 전류</strong><p>"평소 2.5 A도 안 감"은 운용 경험. 한 번 기록해 두면 다음 AS는 화면만 보고 판정.</p></div></article>
+        <article class="panel todo"><span>05</span><div><strong>그래프 정밀도</strong><p>화면 표시값(약 1초 갱신)을 녹화에서 읽은 값. 정밀 파형이 필요하면 Data Recorder로 기록.</p></div></article>
       </div>
       <details class="sources">
         <summary>근거 자료</summary>
@@ -211,6 +288,7 @@
           <li>ESCON Studio 2.2 컨트롤러 모니터 화면 녹화 · 2026.11.26 18:01 · 31 s (그래프 값은 녹화 프레임의 화면 숫자를 읽은 측정값)</li>
           <li>실험실 재현 영상 · 2026.11.26 18:06 · 22 s (움직임 그래프는 영상에서 계산한 값)</li>
           <li>현물 사진 8장 · 2026.11.26 17:55 – 18:35 (분해 시 뻑뻑함은 손으로 돌려 본 정성 판단)</li>
+          <li>추가 분해 사진 2장 (씰 오염·축 갈림은 육안 관찰. 단면도는 사진을 바탕으로 그린 개념도)</li>
         </ul>
       </details>
     </section>
@@ -220,6 +298,6 @@
     <button type="button" class="lb-close" id="lb-close">닫기 ✕</button>
     <div class="lb-body" id="lb-body"></div>
   </div>
-<script src="report.js"></script>
+<script src="report.js?v=20261130-1"></script>
 </body>
 </html>
