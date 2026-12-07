@@ -180,10 +180,10 @@
     },
     {
       "id": "vna-calibration-fixture",
-      "title": "CM 프로브 교정지그 · A03",
-      "summary": "CM 전류 프로브의 기준 전류와 전달 임피던스를 구하는 지그. 실제 PCB의 전류 경로, 단계별 연결, 전용 BOM과 1–500 MHz 출력 기준 교정을 살펴봅니다.",
+      "title": "평판 교정지그 · A03",
+      "summary": "신호와 귀환을 분리하는 A03 평판 지그 단독 보고서. 실제 PCB 동박 경로와 프로브 미장착 빈 지그의 1–500 MHz openEMS 해석·VNA 실측(Sim→Real) 대조를 살펴봅니다.",
       "category": "하드웨어 · 측정 도구",
-      "date": "2026-09-27",
+      "date": "2026-12-07",
       "path": "reports/vna-calibration-fixture/",
       "cover": "reports/vna-calibration-fixture/cover.png",
       "coverAlt": "A03 실제 PCB의 중앙 SIG와 바깥 GND 귀환 동박을 탐색하는 화면",
@@ -191,8 +191,8 @@
         "VNA",
         "A03",
         "PCB",
-        "교정",
-        "BOM"
+        "openEMS",
+        "Sim→Real"
       ]
     },
     {
