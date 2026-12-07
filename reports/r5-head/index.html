@@ -3,49 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="R5 B25 해골 로봇의 6축 구동, 171단계 조립, 배선과 A5 회로를 보는 제작 자료.">
-  <title>R5 · 얼굴을 따라보는 로봇 헤드 | ATLAS</title>
+  <meta name="description" content="지나가는 사람을 따라보도록 설계한 R5 V2 해골 로봇. 공간 지도부터 통합 CAD 검사까지, 전시 시점 6장과 장면 영상, 3D 뷰어로 살펴봅니다.">
+  <title>R5 V2 · 사람을 따라보는 해골 로봇 | ATLAS</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/theme.v1.css">
-  <link rel="stylesheet" href="report.css">
+  <link rel="stylesheet" href="report.css?v=20261207">
+  <script src="report-v2.js" defer></script>
 </head>
 <body>
   <header class="page-frame report-head">
     <a class="back" href="../../" aria-label="ATLAS 라이브러리로 돌아가기">← ATLAS</a>
-    <nav aria-label="보고서 목차"><a href="#views">뷰어</a><a href="#build">제작 자료</a></nav>
+    <nav aria-label="보고서 목차"><a href="#process">설계 과정</a><a href="#views">결과</a><a href="#build">시험 출력</a></nav>
   </header>
   <main class="page-frame">
     <section class="intro" aria-labelledby="report-title">
       <div class="intro-copy">
-        <h1 id="report-title">R5 · 얼굴을 따라보는 로봇 헤드</h1>
-        <p>코에 숨긴 카메라로 사람을 찾고 눈과 목을 움직이는 6축 전시용 해골입니다. B25 기구와 A5 허브의 초도 제작 자료를 모았습니다.</p>
+        <p class="status">설계 완료 · 1차 시험 출력 대기</p>
+        <h1 id="report-title">R5 V2 · 사람을 따라보는 해골 로봇</h1>
+        <p>코의 카메라로 지나가는 사람을 찾아 눈으로 먼저 따라보고 목을 돌리는 1.3배 해골입니다. 눈을 깜빡이고 턱을 딱딱거리도록 설계했습니다.</p>
         <div class="actions">
-          <a class="action primary" href="demo/">3D 구동 열기</a>
-          <a class="action" href="assembly/">조립 순서 열기</a>
+          <a class="action primary" href="v2/viewer.html">V2 3D 뷰어 열기</a>
+          <a class="action" href="#scenes">장면 영상 보기</a>
         </div>
       </div>
-      <figure class="hero"><img src="r5-b25.webp" alt="조립된 R5 B25 해골 헤드와 받침의 FreeCAD 렌더링" width="1050" height="820"></figure>
+      <figure class="hero">
+        <img src="v2/views/01-front.png" alt="전시용 받침 위에 조립된 R5 V2 해골 로봇의 정면 CAD 렌더링" width="830" height="784" fetchpriority="high">
+        <figcaption>V2 최종 설계 · 전시 정면</figcaption>
+      </figure>
     </section>
-    <section id="views" aria-labelledby="views-title">
-      <h2 id="views-title">조립·구동·전장</h2>
-      <ul class="viewer-list">
-        <li><a href="demo/"><strong>3D 구동</strong><span>눈·눈꺼풀·목·턱을 움직이며 외장 안쪽을 봅니다.</span></a></li>
-        <li><a href="assembly/"><strong>171단계 조립</strong><span>부품이 들어가는 방향과 체결 순서를 봅니다.</span></a></li>
-        <li><a href="wiring/diagram/"><strong>핀별 배선도</strong><span>선을 눌러 핀 번호, 커넥터, 색과 재단 길이를 봅니다.</span></a></li>
-        <li><a href="wiring/"><strong>3D 배선과 정비</strong><span>배선 위치와 하부 덮개를 30 mm 내리는 경로를 봅니다.</span></a></li>
-        <li><a href="a5/"><strong>A5 회로도·PCB</strong><span>회로도, 동박 네 층, 3D 기판과 발주 파일을 봅니다.</span></a></li>
+
+    <section class="section" aria-labelledby="why-title">
+      <h2 id="why-title">왜 안쪽을 다시 설계했나</h2>
+      <p>해골 안을 비워도 모터와 베어링의 크기는 정해져 있습니다. 눈을 올리거나 턱을 열 때 부품이 지나는 자리도 필요합니다. 그래서 시선 추적과 깜빡임 같은 움직임을 먼저 정하고, 그 움직임을 만들 수 있는 구조와 치수를 찾아갔습니다.</p>
+    </section>
+
+    <section id="process" class="section" aria-labelledby="process-title">
+      <h2 id="process-title">움직임에서 부품까지</h2>
+      <ol class="process-grid">
+        <li><figure>
+          <a href="v2/process/space-map.png"><img src="v2/process/space-map.png" alt="옆에서 자른 해골 안쪽을 격자로 나눠 뼈와 기구가 들어갈 공간을 표시한 지도" loading="lazy"></a>
+          <figcaption><h3>공간 지도</h3><p>해골 내부를 작은 칸으로 나눠 뼈가 있는 곳과 기구를 놓을 수 있는 곳을 구분했습니다.</p></figcaption>
+        </figure></li>
+        <li><figure>
+          <a href="v2/process/pitch-guide.png"><img src="v2/process/pitch-guide.png" alt="두 눈을 함께 올리고 내리는 원호 가이드 후보의 구조와 부품 배치" loading="lazy"></a>
+          <figcaption><h3>구조 후보</h3><p>두 눈을 함께 올리고 내릴 방법을 비교해, 받침이 둥근 레일을 따라 움직이는 구조를 골랐습니다.</p></figcaption>
+        </figure></li>
+        <li><figure>
+          <a href="v2/process/motor-curves.png"><img src="v2/process/motor-curves.png" alt="모터를 돌린 각도에 따른 눈 좌우, 눈 상하, 눈꺼풀 각도의 계산 곡선" loading="lazy"></a>
+          <figcaption><h3>MuJoCo 치수 탐색</h3><p>모터 위치와 연결 팔 길이를 바꿔 보며 원하는 눈과 눈꺼풀 각도가 나오는 조합을 찾았습니다.</p></figcaption>
+        </figure></li>
+        <li><figure>
+          <a href="v2/process/walking-simulation.png"><img src="v2/process/walking-simulation.png" alt="보행 목표를 향해 움직이는 가상 로봇의 MuJoCo 시뮬레이션 화면" loading="lazy"></a>
+          <figcaption><h3>장면 시뮬레이션 6개</h3><p>보행 추적, 깜빡임, 턱 개폐를 가상 로봇으로 확인했습니다. 그림의 ‘합격’은 가상 보행 장면에서 시선이 움직이는 기준을 통과했다는 뜻입니다.</p></figcaption>
+        </figure></li>
+        <li><figure>
+          <a href="v2/process/eye-cad.png"><img src="v2/process/eye-cad.png" alt="외피 안쪽에 들어가는 눈과 눈꺼풀 구동부를 표시한 최종 CAD 조립 그림" loading="lazy"></a>
+          <figcaption><h3>CAD 자동 생성</h3><p>정한 치수로 눈 받침과 연결 팔의 3D 부품을 만들고, 시험 출력에 쓰는 파일을 뽑았습니다.</p></figcaption>
+        </figure></li>
+        <li><figure>
+          <a href="v2/process/cradle-entry.png"><img src="v2/process/cradle-entry.png" alt="오른쪽 눈 받침을 머리 아래에서 회전시켜 넣는 일곱 가지 연속 자세" loading="lazy"></a>
+          <figcaption><h3>통합 검사</h3><p>최종 부품의 3D 형상으로 간격과 조립 경로를 확인했습니다. 그림 속 오른쪽 눈 받침은 임시 위치까지 올린 상태입니다. 왼쪽 뼈대를 넣고 나서 받침을 최종 위치에 끼웁니다. <a href="https://github.com/ckh7488/head/blob/70b05f53c60a7e4340922834bccf8cf7bd3cfa4a/mechanical/revisions/v2/release/print/ASSEMBLY.md">그림 조립 순서</a></p></figcaption>
+        </figure></li>
+      </ol>
+    </section>
+
+    <section id="views" class="section" aria-labelledby="views-title">
+      <h2 id="views-title">전시 모습과 움직임</h2>
+      <p>총 <strong>57,053개 자세</strong>에서 부품 쌍마다 간격을 검사했습니다. 기준 미달은 <strong>0쌍</strong>이고 간격 하한이 미확인인 부품 쌍은 <strong>2쌍</strong>입니다. 아래 그림은 전시 높이에서 본 CAD 렌더링입니다.</p>
+      <div class="results-grid">
+        <figure class="exhibit">
+          <img id="exhibit-image" src="v2/views/01-front.png" alt="정면 0°에서 본 R5 V2 해골 로봇" width="830" height="784" loading="lazy">
+          <figcaption id="exhibit-caption" aria-live="polite">정면 0°</figcaption>
+        </figure>
+        <div class="results-controls">
+          <h3>전시 시점 6개</h3>
+          <ul class="angles" aria-label="전시 시점 고르기">
+            <li><a href="v2/views/01-front.png" aria-current="true"><img src="v2/views/01-front.png" alt="" loading="lazy"><span>정면 0°</span></a></li>
+            <li><a href="v2/views/02-left-45.png"><img src="v2/views/02-left-45.png" alt="" loading="lazy"><span>왼쪽 사선 −45°</span></a></li>
+            <li><a href="v2/views/03-right-45.png"><img src="v2/views/03-right-45.png" alt="" loading="lazy"><span>오른쪽 사선 +45°</span></a></li>
+            <li><a href="v2/views/04-left-90.png"><img src="v2/views/04-left-90.png" alt="" loading="lazy"><span>왼쪽 옆 −90°</span></a></li>
+            <li><a href="v2/views/05-right-90.png"><img src="v2/views/05-right-90.png" alt="" loading="lazy"><span>오른쪽 옆 +90°</span></a></li>
+            <li><a href="v2/views/06-rear-left-45.png"><img src="v2/views/06-rear-left-45.png" alt="" loading="lazy"><span>왼쪽 뒤 −135°</span></a></li>
+          </ul>
+          <a class="action primary" href="v2/viewer.html">V2 3D 뷰어 열기</a>
+          <p class="minor">모델을 돌려 보거나 조립 순서와 가상 동작을 재생할 수 있습니다. 약 24 MB입니다.</p>
+        </div>
+      </div>
+      <div id="scenes" class="scenes">
+        <h3>장면 시뮬레이션 영상</h3>
+        <div class="video-grid">
+          <details><summary>보행 추적</summary><video controls playsinline preload="none" aria-label="보행 추적 시뮬레이션" src="v2/scenes/S01.mp4"></video></details>
+          <details><summary>목 40° 회전</summary><video controls playsinline preload="none" aria-label="목 40도 회전 시뮬레이션" src="v2/scenes/S01b.mp4"></video></details>
+          <details><summary>올려보기</summary><video controls playsinline preload="none" aria-label="고개와 눈을 들어 올려보기 시뮬레이션" src="v2/scenes/S02.mp4"></video></details>
+          <details><summary>양쪽 눈 50회 깜빡임</summary><video controls playsinline preload="none" aria-label="양쪽 눈 깜빡임 시뮬레이션" src="v2/scenes/S03.mp4"></video></details>
+          <details><summary>턱 열고 닫기</summary><video controls playsinline preload="none" aria-label="세 목 각도에서 턱 열고 닫기 시뮬레이션" src="v2/scenes/S04.mp4"></video></details>
+          <details><summary>여러 축을 동시에 움직이기</summary><video controls playsinline preload="none" aria-label="여러 축의 최악 동시 동작 시뮬레이션" src="v2/scenes/worst.mp4"></video></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="build" class="section" aria-labelledby="build-title">
+      <h2 id="build-title">첫 출력에서 확인할 것</h2>
+      <ul class="test-list">
+        <li><strong>턱 처짐</strong> · 0.1 N·m에서 연결봉 핀의 해석값은 1.481 mm로 기준 0.3392 mm를 넘었습니다. 출력품에서 다시 잽니다.</li>
+        <li><strong>뼈대 결합</strong> · 좌우 두 조각이 맞닿고 안쪽에서 나사 두 개를 조일 수 있는지 확인합니다.</li>
+        <li><strong>오른쪽 눈 받침 반입</strong> · 아래에서 돌려 넣는 경로의 CAD 간격 하한은 0.357 mm입니다. 출력품에서 0.30 mm 여유를 확인합니다.</li>
+      </ul>
+      <ul class="source-links">
+        <li><a href="https://github.com/ckh7488/head/blob/70b05f53c60a7e4340922834bccf8cf7bd3cfa4a/mechanical/revisions/v2/release/README.md">V2 제작·검사 근거</a></li>
+        <li><a href="https://github.com/ckh7488/head/blob/70b05f53c60a7e4340922834bccf8cf7bd3cfa4a/mechanical/revisions/v2/release/print/TRIALS.md">1차 시험 출력 안내</a></li>
       </ul>
     </section>
-    <section id="build" class="build" aria-labelledby="build-title">
-      <h2 id="build-title">초도 제작</h2>
-      <p>P2S PETG HF 18판·57개 기준입니다. 15번 링크와 13번 턱부터 확인합니다. 조립·구동 화면은 CAD 기반이며 완성품은 실물 시험으로 판정합니다.</p>
-      <ul class="sources">
-        <li><a href="guide/">제작 안내</a></li>
-        <li><a href="guide/status/">검사 결과와 범위</a></li>
-        <li><a href="https://github.com/ckh7488/head/tree/r5-b25-a5-prototype">GitHub 초도 제작 태그</a></li>
-        <li><a href="https://github.com/ckh7488/head/blob/r5-b25-a5-prototype/web/README.md#모델과-자료-출처">모델 출처와 라이선스</a></li>
-      </ul>
-    </section>
+
+    <footer class="resources">
+      <details>
+        <summary>이전 설계 B25 자료</summary>
+        <ul class="source-links">
+          <li><a href="demo/">3D 구동</a></li>
+          <li><a href="assembly/">171단계 조립</a></li>
+          <li><a href="wiring/diagram/">핀별 배선도</a></li>
+          <li><a href="wiring/">3D 배선과 정비</a></li>
+          <li><a href="a5/">A5 회로도·PCB</a></li>
+          <li><a href="guide/">제작 안내</a></li>
+          <li><a href="guide/status/">검사 결과와 범위</a></li>
+          <li><a href="https://github.com/ckh7488/head/tree/r5-b25-a5-prototype">GitHub 초도 제작 태그</a></li>
+          <li><a href="https://github.com/ckh7488/head/blob/r5-b25-a5-prototype/web/README.md#모델과-자료-출처">모델 출처와 라이선스</a></li>
+        </ul>
+      </details>
+      <p class="minor">외피와 아래턱은 BoneHub의 <em>Visible Human Full-Skeleton 3D Bone Models</em> 중 두개골·아래턱 스캔을 정합하고 가공한 파생물입니다. <a href="https://github.com/ckh7488/head/blob/70b05f53c60a7e4340922834bccf8cf7bd3cfa4a/mechanical/inputs/anatomy/README.md">원본과 가공 기록</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    </footer>
   </main>
 </body>
 </html>

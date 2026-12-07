@@ -68,18 +68,17 @@
     },
     {
       "id": "r5-head",
-      "title": "R5 · 얼굴을 따라보는 로봇 헤드",
-      "summary": "B25 해골의 6축 구동과 171단계 조립, 핀별 배선도와 A5 회로를 직접 살펴봅니다.",
+      "title": "R5 V2 · 사람을 따라보는 해골 로봇",
+      "summary": "1.3배 해골에 눈·눈꺼풀·목·턱의 움직임을 설계했습니다. 설계 과정, 전시 시점 6장, 장면 영상과 3D 뷰어를 살펴봅니다.",
       "category": "로봇 · 기구와 전장",
-      "date": "2026-11-26",
+      "date": "2026-12-07",
       "path": "reports/r5-head/",
-      "cover": "reports/r5-head/cover.webp",
-      "coverAlt": "3D 구동 화면에서 본 R5 해골 헤드와 받침",
+      "cover": "reports/r5-head/v2/views/01-front.png",
+      "coverAlt": "전시 시점 정면에서 본 R5 V2 해골 로봇과 받침",
       "tags": [
         "3D",
-        "조립",
-        "배선",
-        "PCB"
+        "시뮬레이션",
+        "조립"
       ]
     },
     {
