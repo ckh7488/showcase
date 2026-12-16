@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RF 전류 프로브 신뢰성 검증 결과 | ATLAS</title>
+  <meta name="description" content="케이블에서 관측한 전원·회전 상태별 전압 차이와 지그에서 확인한 재장착 편차, 입력 변화에 대한 응답을 비교합니다. 전류 환산에 필요한 추가 시험을 구분합니다.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/theme.v1.css">
+  <link rel="stylesheet" href="report.css">
+  <script defer src="data.js"></script>
+  <script defer src="report.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#article">본문으로</a>
+<header>
+  <div class="bar">
+    <a href="../../" aria-label="ATLAS 라이브러리로 돌아가기">← ATLAS</a>
+    <a class="project" href="../../?project=rf-probe">RF 전류 프로브</a>
+    <nav aria-label="목차">
+      <a href="#field">케이블</a><a href="#repeat">재장착</a><a href="#level">입력 변화</a><a href="#current">전류 환산</a><a href="#decision">결론</a>
+    </nav>
+  </div>
+</header>
+<main id="article">
+  <div class="intro">
+    <p class="meta">2026. 12. 16 <span>10. 28 ~ 12. 10 실측 재분석</span></p>
+    <h1>RF 전류 프로브 신뢰성 검증 결과</h1>
+    <p class="lead">케이블을 감싼 프로브의 출력 전압으로 <strong>센서 전원과 모터 회전 상태를 구별했다.</strong> <br>다시 끼워도 같은 값이 나오는지, 전류가 몇 mA였는지는 추가 확인이 필요하다.</p>
+    <div class="goals" aria-label="1~150 MHz 검증 목표와 판정">
+      <a href="#field"><span>실제 케이블에서 상태 구별</span><b>두 시험 모두 구별</b><small>센서 전원 · 모터 회전</small></a>
+      <a href="#repeat"><span>재장착 목표 ±1 dB · 1~150 MHz</span><b>최대 3.346 → 0.545 dB</b><small>정렬 후 4회로 횟수 부족</small></a>
+      <a href="#current"><span>전류 정확도 목표 ±2 dB · 1~150 MHz</span><b>전류 환산 보류</b><small>로드 반사·장착 K 미확인</small></a>
+    </div>
+  </div>
+  <noscript><p>대화형 그래프를 보려면 자바스크립트를 켜세요. <a href="results.csv">시험별 결과표 내려받기</a></p></noscript>
+
+  <section id="field">
+    <p class="eyebrow">01　실제 케이블 · 10월 30일</p>
+    <h2>데이터 송신을 유지하고 모터를 멈추자 전압이 줄었다</h2>
+    <figure class="paper" id="spectra">
+      <div class="tools">
+        <h3>주파수별 전압 비교</h3>
+        <div class="options" aria-label="실효 전압을 계산할 주파수 범위" role="group" id="bands">
+          <button type="button" value="all" aria-pressed="true">1~150 MHz</button>
+          <button type="button" value="low" aria-pressed="false">1~3 MHz</button>
+          <button type="button" value="peak" aria-pressed="false">70~86 MHz</button>
+          <button type="button" value="skip" aria-pressed="false">70~86 제외</button>
+        </div>
+      </div>
+      <div class="halves">
+        <div class="case" id="sensor">
+          <div class="pair"><h4>센서 전원</h4><strong></strong></div>
+          <div class="bars"></div>
+          <svg class="spectrum" role="img" aria-label="센서 전원을 켜기 전과 후의 주파수별 전압 스펙트럼"></svg>
+        </div>
+        <div class="case" id="motor">
+          <div class="pair"><h4>모터 회전 <span>데이터 송신 유지</span></h4><strong></strong></div>
+          <div class="bars"></div>
+          <svg class="spectrum" role="img" aria-label="모터 회전과 정지 상태의 주파수별 전압 스펙트럼"></svg>
+        </div>
+      </div>
+      <p class="take" id="bandNote" role="status"></p>
+      <figcaption>두 시험은 따로 진행했다. 막대는 선택한 대역의 실효 전압(mV RMS), 곡선은 주파수별 평균 스펙트럼(dBµV/√Hz)이다. 10 dB 감쇠기 뒤 스코프에서 읽었고 잡음은 빼지 않았다.</figcaption>
+    </figure>
+    <details id="records">
+      <summary>회전·정지 6개 기록의 간격 <span>1~150 MHz 고정</span></summary>
+      <div class="inside">
+        <svg id="gap" role="img" aria-label="개별 기록에서 정지 최대 0.555 mV와 회전 최소 0.950 mV 사이의 간격이 4.67 dB다."></svg>
+        <div id="samples"></div>
+        <p>상태마다 40 µs씩 3회 기록했다. <b>4.67 dB</b>는 이 여섯 기록 사이의 최소 간격이다. 다른 상황에서 검출할 수 있는 최소 변화량은 아직 모른다.</p>
+      </div>
+    </details>
+    <div class="links"><a href="../rf-probe-use/">케이블과 파형 보기 ↗</a><a href="field.csv" download>대역별 전압 CSV ↓</a></div>
+  </section>
+
+  <section id="repeat">
+    <p class="eyebrow">02　시험판에 다시 장착 · 10월 29일</p>
+    <h2>코어 위치를 맞춰 닫자 75&nbsp;MHz 부근의 편차가 줄었다</h2>
+    <div class="assembly">
+      <div class="photos">
+        <figure><img src="open.webp" width="770" height="758" alt="초록색 시험판의 두 구멍에 보이는 아래 코어의 양쪽 끝"><figcaption>위쪽을 들어 낸 모습</figcaption></figure>
+        <figure><img src="closed.webp" width="507" height="454" alt="위쪽 코어를 닫아 시험판의 가운데 길을 감싼 검은 프로브"><figcaption>두 반쪽을 닫은 모습</figcaption></figure>
+      </div>
+      <p>초록색 시험판(지그)에 같은 신호를 보냈다. 프로브 안의 검은 고리(코어)를 열었다 닫으며 <b>처음 열기 전과의 차이</b>를 쟀다. 정렬할 때는 위아래 두 반쪽의 접합면을 맞췄다.<small>구조 설명용 사진 · 11월 개폐 시험</small></p>
+    </div>
+    <figure class="paper" id="reseats">
+      <div class="tools">
+        <h3>기준에서 벗어난 크기 <span>목표 1 dB 이내</span></h3>
+        <div class="options" role="group" aria-label="재장착 측정 범위" id="ranges">
+          <button type="button" value="all" aria-pressed="true">1~150 MHz</button>
+          <button type="button" value="zoom" aria-pressed="false">72~80 MHz</button>
+          <button type="button" value="low" aria-pressed="false">1~3 MHz</button>
+        </div>
+      </div>
+      <div class="keys"><b class="first">처음 5회</b><b class="after">정렬 후 4회</b><span id="count"></span></div>
+      <svg id="curve" class="pick" role="img" aria-label="측정한 각 주파수에서 정렬 전후 최대 절대 편차"></svg>
+      <div class="readout">
+        <label for="frequency" id="point"></label>
+        <span class="first" id="beforeVal"></span><span class="after" id="afterVal"></span>
+      </div>
+      <div class="slide">
+        <input id="frequency" type="range" min="0" max="1197" step="1" aria-label="주파수별 측정점 선택">
+        <button id="worst" type="button">최대 편차로</button>
+      </div>
+      <p class="take"><b>1~150 MHz 최대 편차는 3.346&nbsp;dB에서 0.545&nbsp;dB로 줄었다.</b> 정렬 후에는 4회만 열고 닫아, 목표인 5회 이상을 채우지 못했다.</p>
+      <figcaption>두 묶음 모두 첫 재장착 전 기록을 기준으로 다시 계산했다. 1~150 MHz에 들어온 1,198점만 표시했다. 선을 누르거나 슬라이더로 실제 측정점을 고를 수 있다.</figcaption>
+    </figure>
+    <details>
+      <summary>기준을 바꿔도 처음 5회가 목표를 넘는 이유</summary>
+      <div class="inside">
+        <p>다섯 값이 모두 ±1 dB 안에 들려면 가장 큰 값과 작은 값의 차이가 2 dB 이하여야 한다. 74.754375~75.998125 MHz의 <b>11개 점</b>이 이 폭을 넘었다.</p>
+        <p>전체 폭은 처음 5회에서 최대 <b>3.563 dB</b>, 정렬 후 4회에서 최대 <b>0.110 dB</b>였다. 움직이지 않고 다시 잰 파일은 개폐 횟수에서 제외했다.</p>
+        <a href="plan.html#calc">처음 5회로 편차 계산해 보기 ↗</a>
+      </div>
+    </details>
+    <div class="links"><a href="sweep.csv" download>재장착 9회와 지그 손실 1,198점 CSV ↓</a></div>
+  </section>
+
+  <section id="level">
+    <p class="eyebrow">03　지그에서 입력 세기 변경 · 10월 29일</p>
+    <h2>발생기 설정을 10 dB 올리면 출력은 10.29~10.95 dB 올랐다</h2>
+    <figure class="paper">
+      <div class="tools">
+        <h3>스코프에서 읽은 증가량 <span>목표 9~11 dB</span></h3>
+        <label for="step">측정점 <select id="step"></select></label>
+      </div>
+      <div class="keys"><b class="pre">−30 → −20 dBm</b><b class="after">−20 → −10 dBm</b></div>
+      <svg id="dots" class="pick" role="img" aria-label="주파수 12개에서 측정한 출력 증가량 14개와 목표 구간"></svg>
+      <div class="readout" id="levelVal" role="status"></div>
+      <p class="take"><b>14번 모두 목표 이내.</b> 세 가지 세기로 시험한 주파수는 1·10 MHz 두 곳이다. 나머지 열 곳은 두 가지 세기로만 시험했다.</p>
+      <figcaption>점 하나가 신호 세기를 한 번 바꾼 결과다. 발생기 설정과 출력 전압의 관계를 봤다. 이때 도체를 흐른 전류는 별도로 측정하지 않았다.</figcaption>
+    </figure>
+    <div class="links"><a href="steps.csv" download>입력 변화 14회 CSV ↓</a></div>
+  </section>
+
+  <section id="current">
+    <p class="eyebrow">04　전류 환산의 한계 · 10월 29일 ~ 12월 10일</p>
+    <h2>같은 전류가 몇 mV로 보이는지부터 확인해야 한다</h2>
+    <p>10월에는 <b>① 헤드를 장착한 지그의 통과 신호와 ② 헤드 출력</b>을 모두 쟀다. 재장착 전 기준에서 ①로 나눠도 75 MHz 부근에 <b>+3.245 dB</b>의 상승이 남았다. 로드 반사와 중앙 전류비를 보정하기 전의 결과다.</p>
+    <div class="paper" id="layout">
+      <div class="halves">
+        <div class="case">
+          <h3>수신 장비를 바꿨을 때</h3>
+          <p class="condition">10월 29일　74.10 → 75.75 MHz</p>
+          <div id="paths"></div>
+          <p>회로망 분석기(VNA)에서 보인 상승이 스코프의 두 측정점에서는 보이지 않았다. 두 경로의 감쇠 조건이 같았는지는 불확실하다.</p>
+        </div>
+        <div class="case">
+          <h3>지그 입력 방향과 선 배치가 달라졌을 때</h3>
+          <p class="condition">12월 10일　79.225 MHz · 미교정</p>
+          <div id="connections"></div>
+          <p>R1이 F1보다 <b>6.061 dB</b> 높았다. 다섯 회 모두 ②만 있어 ①로 나눈 뒤에도 골이 남는지는 알 수 없다.</p>
+        </div>
+      </div>
+      <p class="take">10월의 봉우리와 12월의 골이 같은 원인인지 확인되지 않았다. <b>지그에서 얻은 보정값을 케이블에 그대로 적용하면 전류를 잘못 읽을 수 있다.</b></p>
+      <figcaption>왼쪽의 10월 VNA 값은 재장착 전 기준과 다른 회차다. 위치를 맞춘 뒤 두 주파수에서 복소 전달값을 보간했다. 스코프는 기본파 실측값이다. 11월 6일에도 동축 배치에 따라 최저점이 78.125에서 79.2125 MHz로 옮겨갔다.</figcaption>
+    </div>
+    <div class="links"><a href="../rf-probe-resonance/#october">10월 ①·②와 전달비 ↗</a><a href="../rf-probe-resonance/">결선 사진과 12월 5회 비교 ↗</a><a href="layout.csv" download>11·12월 결선별 결과 CSV ↓</a></div>
+  </section>
+
+  <section id="decision">
+    <p class="eyebrow">05　결론과 다음 실험</p>
+    <h2>지금은 같은 결선에서 큰 변화가 생겼는지 살피는 데 쓴다</h2>
+    <p>이번 케이블 기록은 상태별 전압이 뚜렷이 갈렸다. <b>1~150 MHz 전체의 비교 성능과 전류 정확도는 미확정</b>이다. 패킷 누락의 원인도 이 시험만으로 알 수 없다.</p>
+    <div class="paper actions">
+      <div><b>먼저, 기존 지그</b><p>외피 조건 3종에서 배치마다 <strong>①·②와 로드 반사</strong>를 잰다. 70~86 MHz의 감도 곡선을 비교한 뒤 배치를 고정해 재장착을 5회 이상 반복한다.</p><a href="plan.html">재시험 절차와 빈 기록지 →</a></div>
+      <div><b>다음, 지그 밖 전선</b><p>정지 때 줄어든 평균제곱 전압의 81.8%가 1~3 MHz에 몰렸다. 새 PCB 없이 <strong>1·2·3 MHz</strong>에서 두 채널로 전류를 대조한다. 공통 오차는 남는다.</p><a href="../rf-probe-crosscheck/">두 채널 교차검증 제안 →</a></div>
+    </div>
+    <details id="ledger">
+      <summary>시험별 판정과 남은 확인 사항 <span>16개 항목</span></summary>
+      <div class="audit">
+        <div class="test-list" role="group" aria-label="기록 선택" id="tests"></div>
+        <div id="facts" role="status"></div>
+      </div>
+    </details>
+    <div class="downloads">
+      <a class="primary" href="results.csv" download>시험별 결과표 CSV ↓</a>
+      <span>백서 12항목 + 현장·결선 4항목</span>
+      <button type="button" id="print">인쇄 / PDF 저장</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="../../?project=rf-probe">← RF 흐름도</a>
+  <a href="basis.md">측정 근거와 계산법 ↗</a>
+  <a href="#top">맨 위로 ↑</a>
+</footer>
+</body>
+</html>

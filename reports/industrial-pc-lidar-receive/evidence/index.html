@@ -19,7 +19,7 @@
   <main class="wrap evidence">
     <header class="report-intro">
       <h1>라이다 수신 시험 근거</h1>
-      <p class="story-copy">2026년 10월 20일 기존 랜카드 수신 시험의 기록이다. 공백 직전 패킷, 공백 뒤에 몰려 읽힌 37개, 그다음에 읽힌 패킷까지 프로그램이 읽은 순서대로 뽑았다.</p>
+      <p class="story-copy">2026년 10월 20일 내장 랜카드 수신 시험의 기록이다. 공백 직전 패킷, 공백 뒤에 몰려 읽힌 37개, 그다음에 읽힌 패킷까지 프로그램이 읽은 순서대로 뽑았다.</p>
       <p class="evidence-files">
         <a href="timing.csv" download>상대 시각 CSV (39행)</a>
         <a href="verify_timing.py" download>검산 스크립트 (Python)</a>
@@ -45,14 +45,16 @@
 
     <section class="chapter" aria-labelledby="verify-title">
       <h2 id="verify-title">같은 숫자 다시 계산하기</h2>
-      <p class="story-copy">두 파일을 같은 폴더에 두고 Python 3으로 실행한다.</p>
+      <p class="story-copy">두 파일을 같은 폴더에 두고 Python 3으로 실행한다. 아래 행 번호는 제목 줄을 제외한 <code>packet_order</code> 기준이다.</p>
       <pre><code>python verify_timing.py</code></pre>
-      <p class="story-copy">PC가 다음 패킷을 읽기까지 <strong>97.1586 ms</strong> 비었다. 이어 읽은 <strong>37개</strong>의 첫 기록과 마지막 기록 사이는 라이다에서 <strong>56.316229 ms</strong>, PC에서 <strong>0.7649 ms</strong>였다.</p>
+      <p class="story-copy"><strong>공백 전후 두 패킷</strong>은 1행과 2행이다. 두 행의 시각 차이는 라이다에서 1.559370 ms, PC에서 97.1586 ms였다.</p>
+      <p class="story-copy"><strong>몰아서 읽은 37개</strong>는 2행부터 38행까지다. 각 열에서 38행의 값에서 2행의 값을 빼면 라이다는 56.316229 ms, PC는 0.7649 ms다. 그래프는 2행을 각 줄의 0 ms로 둔다.</p>
+      <p class="story-copy">이 구간의 <code>missing_before</code>는 모두 0이다. 그다음인 39행에서 21이 나온다.</p>
     </section>
 
     <section class="chapter" aria-labelledby="scope-title">
       <h2 id="scope-title">함께 본 진단 기록</h2>
-      <p class="story-copy">기존 랜카드 시험에서 프로그램은 37개를 읽은 뒤 다음 순번을 보고 21개 누락을 표시했다. 같은 시험에서 Windows 인터페이스의 누적 수신 폐기 수는 관측한 1,260개 표본 모두 2였다. 새로 기록된 폐기는 0건이었다.</p>
+      <p class="story-copy">내장 랜카드 시험에서 Windows 인터페이스의 누적 수신 폐기 수는 관측한 1,260개 표본 모두 2였다. 새로 기록된 폐기는 0건이었다.</p>
       <p class="story-copy">별도 USB 랜카드 시험에서는 순번이 빠진 구간을 포함한 11초 동안 스위치의 라이다 쪽 입력과 PC 쪽 출력이 대형 조각 26,413개, 중형 조각 6,610개로 각각 일치했다. 이 집계로 개별 패킷이 PC에 도착한 시각이나 지연이 시작된 위치까지는 확인할 수 없다.</p>
     </section>
   </main>

@@ -1,0 +1,435 @@
+{
+  "sourceCommit": "2a78b3e84ad9f5ba41dde81403b184abee7a1a67",
+  "source": "scripts/probe_allocations.csv",
+  "printManifest": "reviews/base_a19_20260930/PRINT_MANIFEST.json",
+  "quantityBasis": "purchased",
+  "receiptBasis": "2026-10-21",
+  "items": [
+    {
+      "id": "E01",
+      "group": "E",
+      "label": "분할 페라이트 코어",
+      "spec": "Fair-Rite 2644181281 · 44 재료",
+      "quantity": 2,
+      "unit": "반쪽",
+      "note": "위아래 반쪽을 합쳐 한 쌍"
+    },
+    {
+      "id": "E02",
+      "group": "E",
+      "label": "헤드 PCB",
+      "spec": "Head A04 SMA R2 · 36 × 28 × 1.6 mm",
+      "quantity": 5,
+      "unit": "장",
+      "note": "헤드 1장과 예비 4장"
+    },
+    {
+      "id": "E03",
+      "group": "E",
+      "label": "평판 교정 PCB",
+      "spec": "Fixture A03 SMA R2 · 144 × 92.7 × 1.6 mm",
+      "quantity": 5,
+      "unit": "장",
+      "note": "지그 1장과 예비 4장"
+    },
+    {
+      "id": "E04",
+      "group": "E",
+      "label": "수직 SMA 암 커넥터",
+      "spec": "GCT RFPC-SMA28-F",
+      "quantity": 4,
+      "unit": "개",
+      "note": "설계 기준은 헤드 1개와 지그 2개"
+    },
+    {
+      "id": "BALUN-SMA",
+      "group": "E",
+      "label": "직각 SMA 암 커넥터",
+      "spec": "Samtec SMA-J-P-H-RA-TH1",
+      "quantity": 10,
+      "unit": "개",
+      "note": "발룬용 8개. 나머지 2개는 지그 시험용으로 선정. 실제 장착품은 회차별 확인"
+    },
+    {
+      "id": "E05",
+      "group": "E",
+      "label": "에나멜선",
+      "spec": "UEW Type 0.3mm×95g",
+      "quantity": 1,
+      "unit": "롤",
+      "note": "코어 권선용"
+    },
+    {
+      "id": "E06",
+      "group": "E",
+      "label": "폴리이미드 절연 테이프",
+      "spec": "SMG-A 5mm×33m",
+      "quantity": 1,
+      "unit": "롤",
+      "note": "권선 절연용"
+    },
+    {
+      "id": "F01",
+      "group": "F",
+      "label": "헤드 PCB 나사",
+      "spec": "Essentra 50M020040P012 · PA66 M2×12",
+      "quantity": 5,
+      "unit": "개",
+      "note": "설치 2개와 예비 3개"
+    },
+    {
+      "id": "F02",
+      "group": "F",
+      "label": "헤드 PCB 너트",
+      "spec": "Essentra 04M020040HN · PA66 M2",
+      "quantity": 5,
+      "unit": "개",
+      "note": "설치 2개와 예비 3개"
+    },
+    {
+      "id": "F03",
+      "group": "F",
+      "label": "코어 고정바 나사",
+      "spec": "Essentra 50M030050P035 · PA66 M3×35",
+      "quantity": 5,
+      "unit": "개",
+      "note": "설치 4개와 예비 1개"
+    },
+    {
+      "id": "F04+F14",
+      "group": "F",
+      "label": "M3 육각너트",
+      "spec": "Essentra 04M030050HNDIN34814 · PA66 M3",
+      "quantity": 10,
+      "unit": "개",
+      "note": "고정바 4개와 지그 4개. 예비 2개"
+    },
+    {
+      "id": "F05",
+      "group": "F",
+      "label": "개폐용 전나사 볼트",
+      "spec": "SUS304 M4×0.7×60",
+      "quantity": 2,
+      "unit": "개",
+      "note": "머리 아래에 F24 와셔 사용"
+    },
+    {
+      "id": "F06",
+      "group": "F",
+      "label": "손나사",
+      "spec": "CRKW4-20 · M4×20",
+      "quantity": 10,
+      "unit": "개",
+      "note": "바닥 6개와 가로대 4개"
+    },
+    {
+      "id": "F07",
+      "group": "F",
+      "label": "M4 사각너트",
+      "spec": "19501-55704",
+      "quantity": 20,
+      "unit": "개",
+      "note": "1팩. 설치 16개와 예비 4개"
+    },
+    {
+      "id": "F09",
+      "group": "F",
+      "label": "M6 사각 구동너트",
+      "spec": "19501-55706",
+      "quantity": 10,
+      "unit": "개",
+      "note": "1팩. 설치 2개와 예비 8개"
+    },
+    {
+      "id": "F12",
+      "group": "F",
+      "label": "어깨볼트",
+      "spec": "LIXIU WJ1084E · 어깨 Ø5×20 · M4×8",
+      "quantity": 5,
+      "unit": "개",
+      "note": "1팩. 설치 4개와 예비 1개. 유격이 있어 클램프 사용 보류"
+    },
+    {
+      "id": "F13",
+      "group": "F",
+      "label": "교정 PCB 고정 나사",
+      "spec": "Essentra 50M030050P012 · PA66 M3×12",
+      "quantity": 5,
+      "unit": "개",
+      "note": "지그 고정 4개와 예비 1개"
+    },
+    {
+      "id": "F15",
+      "group": "F",
+      "label": "구동축 전나사 볼트",
+      "spec": "SUS304 M6×1.0×100",
+      "quantity": 2,
+      "unit": "개",
+      "note": "클램프 구동축용. 고정 상태 재확인 필요"
+    },
+    {
+      "id": "F18",
+      "group": "F",
+      "label": "분할 바닥 연결 나사",
+      "spec": "Essentra 50M040070P020 · PA66 M4×20",
+      "quantity": 5,
+      "unit": "개",
+      "note": "설치 4개와 예비 1개"
+    },
+    {
+      "id": "F19",
+      "group": "F",
+      "label": "몸체·뚜껑 연결 나사",
+      "spec": "Essentra 50M040070P030 · PA66 M4×30",
+      "quantity": 10,
+      "unit": "개",
+      "note": "몸체 4개와 뚜껑 2개. 예비 4개"
+    },
+    {
+      "id": "F20",
+      "group": "F",
+      "label": "M4 육각너트",
+      "spec": "Essentra 04M040070HNDIN34814 · PA66 M4",
+      "quantity": 15,
+      "unit": "개",
+      "note": "설치 10개와 예비 5개"
+    },
+    {
+      "id": "F21+F24",
+      "group": "F",
+      "label": "M4 평와셔",
+      "spec": "Essentra 17M04DIN34815 · PA66 M4",
+      "quantity": 25,
+      "unit": "개",
+      "note": "연결부 20개와 개폐부 2개. 예비 3개"
+    },
+    {
+      "id": "R01",
+      "group": "R",
+      "label": "SMA 수–수 케이블",
+      "spec": "CSE-SGAM-305-SGAM · 305 mm · 50 Ω",
+      "quantity": 1,
+      "unit": "개",
+      "note": "VNA에서 지그와 헤드에 각각 한 가닥씩 연결. 이번에 1개 추가 구매"
+    },
+    {
+      "id": "R02",
+      "group": "R",
+      "label": "SMA 수 종단기",
+      "spec": "TE 2467938-1 · 50 Ω",
+      "quantity": 7,
+      "unit": "개",
+      "note": "프로브 교정용 1개와 발룬용 6개"
+    },
+    {
+      "id": "R05",
+      "group": "R",
+      "label": "10 dB 감쇠기",
+      "spec": "Mini-Circuits VAT-10A+ · 50 Ω",
+      "quantity": 1,
+      "unit": "개",
+      "note": "새 현장이나 새 케이블의 첫 측정에 사용"
+    },
+    {
+      "id": "R06",
+      "group": "R",
+      "label": "SMA–BNC 케이블",
+      "spec": "SparkFun 27480 · 1 m · 50 Ω",
+      "quantity": 1,
+      "unit": "개",
+      "note": "오실로스코프 연결용"
+    },
+    {
+      "id": "SHARED-FLUX",
+      "group": "T",
+      "label": "무세척 플럭스",
+      "spec": "Chip Quik SMD291-10M · 10 mL",
+      "quantity": 2,
+      "unit": "개",
+      "note": "납땜용"
+    },
+    {
+      "id": "TIP-1.6D",
+      "group": "T",
+      "label": "인두팁 1.6D",
+      "spec": "HAKKO 900M-T-1.6D",
+      "quantity": 1,
+      "unit": "개",
+      "note": "936/907용"
+    },
+    {
+      "id": "TIP-2.4D",
+      "group": "T",
+      "label": "인두팁 2.4D",
+      "spec": "HAKKO 900M-T-2.4D",
+      "quantity": 1,
+      "unit": "개",
+      "note": "936/907용"
+    },
+    {
+      "id": "P01",
+      "group": "P",
+      "label": "프로브 아래 중앙 몸체",
+      "spec": "LowerCenter_A14_DRAFT.stl",
+      "quantity": 1,
+      "unit": "개",
+      "note": "3201PA-F Nylon",
+      "file": "files/parts/LowerCenter_A14_DRAFT.stl",
+      "sha256": "bfc6b32c6e7be167b0908f91b0d0fa07581f472301412f922693d503b7777353"
+    },
+    {
+      "id": "P02",
+      "group": "P",
+      "label": "프로브 왼쪽 뚜껑",
+      "spec": "UpperLeft_A14_DRAFT.stl",
+      "quantity": 1,
+      "unit": "개",
+      "note": "3201PA-F Nylon",
+      "file": "files/parts/UpperLeft_A14_DRAFT.stl",
+      "sha256": "33c6917d76ab4290d491c76cbf92f39b1b000e456917197b16d9abc9e8956211"
+    },
+    {
+      "id": "P03",
+      "group": "P",
+      "label": "아래 코어 고정바",
+      "spec": "LowerKeeper_FREE_DRAFT.stl",
+      "quantity": 1,
+      "unit": "개",
+      "note": "3201PA-F Nylon",
+      "file": "files/parts/LowerKeeper_FREE_DRAFT.stl",
+      "sha256": "178cc4b861b3578b68d134eaaa5b24c906b6e820e7283d3c8997f598a31f200c"
+    },
+    {
+      "id": "P04",
+      "group": "P",
+      "label": "위 코어 고정바",
+      "spec": "UpperKeeper_FREE_DRAFT.stl",
+      "quantity": 1,
+      "unit": "개",
+      "note": "3201PA-F Nylon",
+      "file": "files/parts/UpperKeeper_FREE_DRAFT.stl",
+      "sha256": "7a9238360fef5088b8bcc252fb72cfc2d20c59e782aa1c06b27c3cec39f95cad"
+    },
+    {
+      "id": "P05",
+      "group": "P",
+      "label": "공통 바닥 가운데",
+      "spec": "BaseCenter_A19_DRAFT.stl",
+      "quantity": 1,
+      "unit": "개",
+      "note": "9600 Resin",
+      "file": "files/parts/BaseCenter_A19_DRAFT.stl",
+      "sha256": "982f987314e1de008b8b52df25178f2f2f736b9c80a380d95ea5253a70261d69"
+    },
+    {
+      "id": "P06",
+      "group": "P",
+      "label": "클램프 고정틀",
+      "spec": "C10_Frame_DRAFT.stl",
+      "quantity": 2,
+      "unit": "개",
+      "note": "9600 Resin",
+      "file": "files/parts/C10_Frame_DRAFT.stl",
+      "sha256": "0573aa61947a964f5e2f5eb0e175b293fa1e46fd24aff2bda242d501ffefdcfe"
+    },
+    {
+      "id": "P07",
+      "group": "P",
+      "label": "클램프 연결틀",
+      "spec": "C07_DriveYoke_DRAFT.stl",
+      "quantity": 2,
+      "unit": "개",
+      "note": "9600 Resin",
+      "file": "files/parts/C07_DriveYoke_DRAFT.stl",
+      "sha256": "8bed8235b55fcb8f6ffa9182ad031c43cec80a77c70bc72ccfb1fa1110a93868"
+    },
+    {
+      "id": "P08",
+      "group": "P",
+      "label": "클램프 가로대·위 턱",
+      "spec": "C07_TopBridgeJaw_DRAFT.stl",
+      "quantity": 2,
+      "unit": "개",
+      "note": "9600 Resin",
+      "file": "files/parts/C07_TopBridgeJaw_DRAFT.stl",
+      "sha256": "46a284515d61f4bf7b3134a6dcedd5d5f0af36cbed1698a831445530edf38b36"
+    },
+    {
+      "id": "P09",
+      "group": "P",
+      "label": "아래 왼쪽 턱",
+      "spec": "C07_Jaw1_DRAFT.stl",
+      "quantity": 2,
+      "unit": "개",
+      "note": "3201PA-F Nylon",
+      "file": "files/parts/C07_Jaw1_DRAFT.stl",
+      "sha256": "49cc91a2fdbb6efb1b4a3368edf535df3927171beb0e7b3c939a4f2408cd0fe6"
+    },
+    {
+      "id": "P10",
+      "group": "P",
+      "label": "아래 오른쪽 턱",
+      "spec": "C07_Jaw2_DRAFT.stl",
+      "quantity": 2,
+      "unit": "개",
+      "note": "3201PA-F Nylon",
+      "file": "files/parts/C07_Jaw2_DRAFT.stl",
+      "sha256": "35cd0f5320cec7596fcd31e1c385168b7d82897c6d302644b3c9afa8f23cf8b0"
+    },
+    {
+      "id": "P11",
+      "group": "P",
+      "label": "프로브 아래 왼팔",
+      "spec": "LowerArmLeft_A14_DRAFT.stl",
+      "quantity": 1,
+      "unit": "개",
+      "note": "9600 Resin",
+      "file": "files/parts/LowerArmLeft_A14_DRAFT.stl",
+      "sha256": "33c5f3c9a00b302090f6a2cd49e394cc2c4503219de38c150ce064c4c9af4449"
+    },
+    {
+      "id": "P12",
+      "group": "P",
+      "label": "프로브 아래 오른팔",
+      "spec": "LowerArmRight_A14_DRAFT.stl",
+      "quantity": 1,
+      "unit": "개",
+      "note": "9600 Resin",
+      "file": "files/parts/LowerArmRight_A14_DRAFT.stl",
+      "sha256": "290adebcb95725a36c461ac2f1a94c1880c141a50409dec644721598aeedb670"
+    },
+    {
+      "id": "P13",
+      "group": "P",
+      "label": "프로브 오른쪽 뚜껑",
+      "spec": "UpperRight_A14_DRAFT.stl",
+      "quantity": 1,
+      "unit": "개",
+      "note": "3201PA-F Nylon",
+      "file": "files/parts/UpperRight_A14_DRAFT.stl",
+      "sha256": "a0ba5e16168e59a429124aa15f7c61df35ed67524cfe18e1442b5ab760229caa"
+    },
+    {
+      "id": "P14",
+      "group": "P",
+      "label": "공통 바닥 앞쪽",
+      "spec": "BaseFront_A18_DRAFT.stl",
+      "quantity": 1,
+      "unit": "개",
+      "note": "9600 Resin",
+      "file": "files/parts/BaseFront_A18_DRAFT.stl",
+      "sha256": "933969d564ddafae4f961ae90d5c8436ce28cc2b66ec26ee26e4167430ed6067"
+    },
+    {
+      "id": "P15",
+      "group": "P",
+      "label": "공통 바닥 뒤쪽",
+      "spec": "BaseRear_A18_DRAFT.stl",
+      "quantity": 1,
+      "unit": "개",
+      "note": "9600 Resin",
+      "file": "files/parts/BaseRear_A18_DRAFT.stl",
+      "sha256": "f6d2d7093b6b3d077c1d69f5a31cc0f7997359a8c14b39571e56159f4114b557"
+    }
+  ]
+}

@@ -8,15 +8,19 @@
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="../../">R5 <span>B25</span></a>
+  <a class="brand" href="../../guide/">R5 <span>B25</span></a>
   <nav aria-label="보기 선택">
     <a href="../../demo/">구동</a><a href="../../assembly/">조립</a>
     <a href="../../wiring/diagram/">배선도</a><a href="../../guide/" aria-current="page">문서</a>
   </nav>
 </header>
 <main class="container guide">
-  <div class="guide-header"><nav class="guide-nav" aria-label="제작"><a href="../../guide/start/">제작 순서</a><a href="../../guide/print/" aria-current="page">출력과 후가공</a><a href="../../guide/before/">먼저 살 부품</a><a href="../../guide/gauge/">맞춤 게이지</a><a href="../../guide/after/">시험 뒤 살 부품</a><a href="../../guide/assembly/">조립 절차</a></nav><nav class="guide-nav" aria-label="통전·구동"><a href="../../guide/electronics/">A5 발주·첫 통전</a><a href="../../guide/service/">J2 잠금·정비</a><a href="../../guide/control/">구동과 보정</a><a href="../../guide/bench/">실물 시험</a><a href="../../guide/records/">검수 기록</a></nav><nav class="guide-nav" aria-label="판정과 기준"><a href="../../guide/status/">검사 결과와 범위</a><a href="../../guide/intent/">사람 요구사항</a><a href="../../guide/conditions/">검사 조건</a><a href="../../guide/requirements/">동작 인수 기준</a></nav></div>
-  <article><h1 id="1-출력과-후가공-1회-일괄-출력-기준">1. 출력과 후가공 (1회 일괄 출력 기준)</h1>
+  <div class="edition"><p><strong>이전 설계 · B25</strong> 18판·57점과 A5 배선 기준입니다. V2의 조립 순서와 제어값은 달라졌습니다.</p><a href="../../#limits">V2 제작 검토 ↗</a></div>
+  <div class="guide-tools">
+    <details><summary>B25 문서 목록</summary><nav class="guide-pages" aria-label="B25 자료"><div><h3>제작</h3><a href="../../guide/start/">제작 순서</a><a href="../../guide/print/" aria-current="page">출력과 후가공</a><a href="../../guide/before/">먼저 살 부품</a><a href="../../guide/gauge/">맞춤 게이지</a><a href="../../guide/after/">시험 뒤 살 부품</a><a href="../../guide/assembly/">조립 절차</a></div><div><h3>통전·구동</h3><a href="../../guide/electronics/">A5 발주·첫 통전</a><a href="../../guide/service/">J2 잠금·정비</a><a href="../../guide/control/">구동과 보정</a><a href="../../guide/bench/">실물 시험</a><a href="../../guide/records/">검수 기록</a></div><div><h3>판정과 기준</h3><a href="../../guide/status/">검사 결과와 범위</a><a href="../../guide/intent/">사람 요구사항</a><a href="../../guide/conditions/">검사 조건</a><a href="../../guide/requirements/">동작 인수 기준</a></div></nav></details>
+    <details><summary>이 글의 목차</summary><nav class="guide-pages local-sections" aria-label="이 글의 목차"><a href="#1회-일괄-출력">1회 일괄 출력</a><a href="#출력물-후가공과-건식-맞춤">출력물 후가공과 건식 맞춤</a><a href="#다회-출력용-맞춤-게이지">다회 출력용 맞춤 게이지</a></nav></details>
+  </div>
+  <article><h1 id="1-출력과-후가공-1회-일괄-출력-기준">출력과 후가공</h1>
 <p><strong>R5-B25-P2S.3mf</strong>를 Bambu Studio에서 프로젝트로 열어 <strong>18판·57개</strong>를 출력합니다. 예상 합계는 <strong>약 68시간 20분, 1.278 kg</strong>입니다. Bambu PETG HF 1 kg 두 롤을 준비합니다. 바닥 접지가 좁은 링크·눈꺼풀·안구를 단독 판으로 배치했습니다. <a href="https://raw.githubusercontent.com/ckh7488/head/670bf00821622ae8154d403bdf18999c5263ffa5/mechanical/revisions/b25/R5-B25-P2S.3mf">PETG HF 3MF</a> · <a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/mechanical/revisions/b25/print-hf.json">판별 슬라이스 기록</a></p>
 <h2 id="1회-일괄-출력">1회 일괄 출력</h2>
 <p>P2S, 0.4 mm 노즐, 0.20 mm 층, Textured PEI와 **<code>R5 B15 Bambu PETG HF 14 mm3/s @ P2S</code>**를 확인합니다. PETG HF는 <strong>65 °C에서 4–6시간</strong> 건조합니다. 재출력과 맞춤 게이지에도 같은 재료를 씁니다. <a href="../../guide/conditions/#1-제조-오차와-표준-재료">표준 출력 조건</a></p>
@@ -180,7 +184,7 @@
 <h2 id="다회-출력용-맞춤-게이지">다회 출력용 맞춤 게이지</h2>
 <p>두 번 이상 출력할 수 있으면 <strong>R5-B25-Fit-Gauge.3mf</strong>를 먼저 출력해 교체 치수를 고릅니다. 게이지와 본품은 같은 PETG HF로 출력합니다. <a href="https://raw.githubusercontent.com/ckh7488/head/670bf00821622ae8154d403bdf18999c5263ffa5/mechanical/revisions/b25/R5-B25-Fit-Gauge.3mf">PETG HF 게이지 3MF</a> · <a href="../../guide/gauge/">교체 파일</a> · <a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/mechanical/revisions/b25/fit-gauge-slice.json">게이지 기록</a></p>
 </article>
-  <footer class="guide-footer"><a href="https://github.com/ckh7488/head/tree/670bf00821622ae8154d403bdf18999c5263ffa5">이 안내의 저장소 버전</a></footer>
+  <footer class="guide-footer"><a href="../../guide/">B25 제작 순서</a> · <a href="../../">V2 설계와 제작 검토</a> · <a href="https://github.com/ckh7488/head/tree/670bf00821622ae8154d403bdf18999c5263ffa5">이 안내의 저장소 버전</a></footer>
 </main>
 </body>
 </html>

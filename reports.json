@@ -2,6 +2,39 @@
   "version": 1,
   "reports": [
     {
+      "id": "rf-probe-crosscheck",
+      "title": "전류 프로브 교차검증 계획",
+      "summary": "교정지그를 빼고 짧은 전선에 신호를 흘리는 시험안입니다. 코어를 통과하는 선을 바꿔 보고 스코프 두 채널에서 구한 전류를 비교합니다.",
+      "category": "하드웨어 · RF 측정",
+      "date": "2026-12-16",
+      "path": "reports/rf-probe-crosscheck/",
+      "cover": "reports/rf-probe-crosscheck/cover.png",
+      "coverAlt": "신호선만 코어를 지나 스코프 CH2로 가고, 프로브는 감쇠기를 거쳐 CH1에 연결된 그림",
+      "tags": ["RF 전류 프로브", "교차검증", "오실로스코프", "3D", "시험 계획"],
+      "kind": "resource",
+      "planned": true
+    },
+    {
+      "id": "rf-communication",
+      "kind": "main",
+      "title": "라이다 통신 장애 추적",
+      "summary": "9월에 정한 조사 목표에서 출발해 PC가 늦게 읽은 패킷과 수신 기록에서 빠진 패킷을 구분하고, 케이블 파형을 저장한 시각과 대조했습니다.",
+      "category": "센서 · 통신 진단",
+      "date": "2026-12-15",
+      "path": "reports/rf-communication/",
+      "cover": "reports/rf-communication/cover.png",
+      "coverAlt": "프로그램이 패킷을 읽은 간격과 라이다가 측정한 간격을 비교한 화면",
+      "tags": [
+        "RF 전류 프로브",
+        "통신 장애",
+        "라이다",
+        "패킷",
+        "엔코더",
+        "PC 수신 정체",
+        "회전"
+      ]
+    },
+    {
       "id": "filter-fundamentals",
       "title": "필터의 원리 · 숫자 평균에서 RC 회로까지",
       "summary": "이동평균의 시간 지연, 사인파로 본 주파수 응답 |H(f)|, 변수 1개 EMA와 하드웨어 RC 회로의 연결을 직접 조작하며 확인합니다.",
@@ -18,21 +51,44 @@
       ]
     },
     {
-      "id": "rf-probe-resonance",
-      "title": "왜 합치면 75 MHz에서 튈까 · RF 전류 프로브",
-      "summary": "지그도 프로브도 단독으론 멀쩡한데 둘을 합쳐 VNA에 물리자 75–79 MHz에서 굴곡이 튀었다. 단품 배제·openEMS 대조·납선 검증으로 동축 외피 공진을 특정한 추적 기록입니다.",
+      "id": "rf-probe-reliability",
+      "title": "RF 전류 프로브 신뢰성 검증 결과",
+      "summary": "센서 전원을 켜면 수신 전압이 19.46 dB 올랐고, 모터를 멈추면 5.84 dB 내렸습니다. 케이블 실측과 재장착 9회, 입력 변화 14회를 대조해 지금 비교할 수 있는 범위와 전류 환산에 남은 과제를 확인합니다.",
       "category": "하드웨어 · RF 측정",
-      "date": "2026-11-29",
+      "date": "2026-12-16",
+      "path": "reports/rf-probe-reliability/",
+      "cover": "reports/rf-probe-reliability/cover.png",
+      "coverAlt": "센서 전원을 켰을 때와 모터를 멈췄을 때의 전압 막대와 실측 스펙트럼",
+      "tags": [
+        "RF 전류 프로브",
+        "VNA",
+        "재장착",
+        "전달 임피던스",
+        "신뢰성",
+        "실측 결과"
+      ],
+      "kind": "main"
+    },
+    {
+      "id": "rf-probe-resonance",
+      "title": "프로브 교정 중 발견한 79 MHz 신호 저하",
+      "summary": "10월의 75 MHz 봉우리는 헤드 전달을 장착 통과로 나눠도 남았습니다. 12월의 79 MHz 골은 헤드 전달만 기록해 상쇄 여부를 알 수 없습니다. 동축 배치와 외피 연결의 영향을 살펴봅니다.",
+      "category": "하드웨어 · RF 측정",
+      "date": "2026-12-15",
       "path": "reports/rf-probe-resonance/",
-      "cover": "reports/rf-probe-resonance/cover.webp",
-      "coverAlt": "위쪽 녹색 평판 지그 SMA와 아래쪽 RF 전류 프로브 헤드 SMA의 바깥 금속에 가는 납선을 대어 외피 귀환경로를 검증하는 벤치 실물 사진",
+      "cover": "reports/rf-probe-resonance/reverse.jpg",
+      "coverAlt": "지그 왼쪽 J2에 동축이 꽂혀 있고 두 파란 동축이 양쪽으로 벌어진 역방향 배치",
       "tags": [
         "RF 전류 프로브",
         "VNA",
         "3D",
         "openEMS",
+        "전송선",
+        "공진",
+        "동축 외피",
         "원인 추적"
-      ]
+      ],
+      "kind": "main"
     },
     {
       "id": "pala720-harmonic-stall",
@@ -69,7 +125,7 @@
     {
       "id": "r5-head",
       "title": "R5 V2 · 사람을 따라보는 해골 로봇",
-      "summary": "1.3배 해골에 눈·눈꺼풀·목·턱의 움직임을 설계했습니다. 설계 과정, 전시 시점 6장, 장면 영상과 3D 뷰어를 살펴봅니다.",
+      "summary": "눈이 먼저 움직이고 목이 따라가는 6축 로봇입니다. 턱 나사를 안쪽에서 조이도록 바꾸고, 눈 브리지와 턱을 먼저 맞춰 볼 시험판 네 장을 준비했습니다.",
       "category": "로봇 · 기구와 전장",
       "date": "2026-12-07",
       "path": "reports/r5-head/",
@@ -146,53 +202,186 @@
     },
     {
       "id": "rf-current-probe",
-      "title": "RF 전류 프로브 · 구조와 사용",
-      "summary": "분할 코어와 수동 권선으로 케이블의 RF 합전류를 관측하는 시제품 설계. 3D 구조, 46단계 조립절차, 부품 규격과 Fixture A03의 500 MHz 보정 원리와 측정 순서를 살펴봅니다.",
-      "category": "하드웨어 · 측정 도구",
-      "date": "2026-09-28",
+      "title": "RF 전류 프로브 사용 설명서",
+      "summary": "감싸는 선을 바꿔 합전류를 비교하고 교정지그와 실제 케이블의 차이, 스코프 연결을 확인합니다.",
+      "category": "하드웨어 · RF 측정",
+      "date": "2026-12-15",
       "path": "reports/rf-current-probe/",
-      "cover": "reports/rf-current-probe/cover-a14.png",
-      "coverAlt": "A14 분할 바닥 위 RF 프로브와 앞뒤 케이블 클램프의 CAD 형상",
+      "cover": "reports/rf-current-probe/views/model-1.png",
+      "coverAlt": "RF 전류 프로브의 분할 코어, 5턴 권선과 헤드 출력 단자",
       "tags": [
-        "3D 조립절차",
+        "3D",
+        "구조",
+        "코어",
+        "권선",
+        "케이블",
+        "클램프",
+        "A04",
+        "A19",
+        "C10",
+        "설명서"
+      ],
+      "kind": "main"
+    },
+    {
+      "id": "rf-probe-bom",
+      "title": "구매 부품표 44종과 출력 STL",
+      "summary": "시판품 27종, PCB 2종, 출력물 15종의 구매 수량과 배정 내역을 확인하고 STL을 내려받을 수 있습니다.",
+      "category": "하드웨어 · RF 측정",
+      "date": "2026-12-15",
+      "path": "reports/rf-probe-bom/",
+      "cover": "reports/rf-probe-bom/cover.png",
+      "coverAlt": "RF 프로브와 지그의 품목별 구매 수량과 배정 내역",
+      "tags": [
         "BOM",
-        "RF 전류",
-        "캘리브레이션",
-        "시제품 설계"
+        "구매",
+        "제작",
+        "부품표",
+        "STL",
+        "PCB",
+        "SMA",
+        "출력물"
+      ],
+      "kind": "resource"
+    },
+    {
+      "id": "rf-probe-assembly",
+      "kind": "resource",
+      "owner": "rf-current-probe",
+      "title": "RF 전류 프로브 조립서 · 16단계",
+      "summary": "헤드 기판의 납땜부터 A19 받침과 A03 지그까지 단계별 3D로 확인합니다. 유격이 보고된 클램프는 설치에서 제외했습니다.",
+      "category": "하드웨어 · 조립 자료",
+      "date": "2026-12-15",
+      "path": "reports/rf-current-probe/assembly-steps.html",
+      "cover": "reports/rf-current-probe/assembly-guide-cover.png",
+      "coverAlt": "코어 맞댐면과 아래쪽 권선 위치를 보여 주는 조립서의 3D 화면",
+      "tags": [
+        "조립서",
+        "조립절차서",
+        "16단계",
+        "A19",
+        "A18",
+        "A03",
+        "A04",
+        "권선",
+        "3D"
       ]
     },
     {
-      "id": "ethernet-vna-fixture",
-      "title": "VNA 케이블 지그 · SMA↔Ethernet",
-      "summary": "50 Ω VNA와 100 Ω Ethernet 페어를 잇는 발룬 보드. 제작 PCB와 실제 3D 해석 형상, 네 구성의 1–200 MHz 예측값을 살펴봅니다.",
+      "id": "rf-probe-use",
+      "title": "문제 케이블 실측 · 전원과 회전",
+      "summary": "센서를 켰을 때와 회전을 멈췄을 때 프로브 출력 전압이 얼마나 바뀌었는지 비교합니다.",
       "category": "하드웨어 · RF 측정",
-      "date": "2026-11-20",
+      "date": "2026-12-15",
+      "path": "reports/rf-probe-use/",
+      "cover": "reports/rf-probe-use/cover.png",
+      "coverAlt": "전원과 회전 상태별 스코프 전압을 같은 눈금에 놓은 그래프",
+      "tags": [
+        "하네스",
+        "센서",
+        "전원",
+        "회전",
+        "라이다",
+        "실측",
+        "전압",
+        "스코프",
+        "잡음"
+      ],
+      "kind": "main"
+    },
+    {
+      "id": "ethernet-balun-check",
+      "title": "이더넷 발룬 보드 실측 · B-RJ2",
+      "summary": "랜선 양쪽에 발룬 보드를 연결해 13회 측정했습니다. D쌍 재납땜과 A쌍 랜선 교체 전후의 신호 손실을 비교합니다.",
+      "date": "2026-12-16",
+      "category": "하드웨어 · RF 측정",
+      "path": "reports/ethernet-balun-check/",
+      "cover": "reports/ethernet-balun-check/cover.png",
+      "coverAlt": "100 MHz에서 D쌍의 재납땜 전 세 차례 측정과 재납땜 후 전달 손실 비교",
+      "tags": [
+        "이더넷",
+        "발룬",
+        "B-RJ2",
+        "VNA",
+        "랜선",
+        "S21"
+      ],
+      "kind": "main"
+    },
+    {
+      "id": "ethernet-vna-fixture",
+      "title": "이더넷 발룬 보드 설계 · B-RJ2",
+      "summary": "50 Ω 동축과 랜선의 100 Ω 차동 신호를 연결합니다. 네 쌍의 배선과 제작 조건, 보드 한 장의 openEMS 해석을 볼 수 있습니다.",
+      "category": "하드웨어 · RF 측정",
+      "date": "2026-12-16",
       "path": "reports/ethernet-vna-fixture/",
-      "cover": "reports/ethernet-vna-fixture/cover.png?v=20261120-2",
-      "coverAlt": "최종 PCB의 네 층 동박 3D와 개방 반사·PCB 결합·100 Ω 정합·루프백 전달의 100 MHz 예측값",
+      "cover": "reports/ethernet-vna-fixture/cover.png?v=20261216",
+      "coverAlt": "이더넷 B-RJ2 보드의 배선과 발룬 네 개의 연결 모습",
       "tags": [
         "3D",
         "openEMS",
         "PCB 설계",
-        "실측 전 예측"
-      ]
+        "발룬",
+        "이더넷",
+        "B-RJ2"
+      ],
+      "kind": "resource"
+    },
+    {
+      "id": "vna-fixture-check",
+      "title": "평판 지그 실측 · A03",
+      "summary": "프로브를 뺀 지그에서 1~150 MHz 전달 크기를 측정했습니다. 직각형 SMA를 적용한 해석과의 차이는 최대 약 0.13 dB였습니다.",
+      "category": "하드웨어 · RF 측정",
+      "date": "2026-12-16",
+      "path": "reports/vna-fixture-check/",
+      "cover": "reports/vna-fixture-check/cover.png",
+      "coverAlt": "빈 지그를 통과한 신호의 실측값과 openEMS 해석값을 150 MHz에서 비교한 그래프",
+      "tags": [
+        "RF 전류 프로브",
+        "A03",
+        "VNA",
+        "openEMS",
+        "빈 지그",
+        "S21"
+      ],
+      "kind": "main"
+    },
+    {
+      "id": "rf-probe-simulation",
+      "title": "프로브와 지그 시뮬레이션",
+      "summary": "VNA 두 결선으로 지그 출구 전류와 헤드 전압을 구하고, 전류비 K로 프로브 감도를 계산하는 과정을 보여 줍니다. openEMS로 코어와 5턴 권선 장착 전후와 두 지그, SMA 단자를 비교합니다.",
+      "category": "하드웨어 · RF 측정",
+      "date": "2026-12-16",
+      "path": "reports/rf-probe-simulation/",
+      "cover": "reports/rf-probe-simulation/cover.png",
+      "coverAlt": "A03 중앙 도체를 감싼 코어와 아래쪽 5턴 권선, 입구와 출구를 표시한 해석 모델",
+      "tags": [
+        "RF 전류 프로브",
+        "openEMS",
+        "A03",
+        "B01",
+        "전류비 K"
+      ],
+      "kind": "resource"
     },
     {
       "id": "vna-calibration-fixture",
-      "title": "평판 교정지그 · A03",
-      "summary": "신호와 귀환을 분리하는 A03 평판 지그 단독 보고서. 실제 PCB 동박 경로와 프로브 미장착 빈 지그의 1–500 MHz openEMS 해석·VNA 실측(Sim→Real) 대조를 살펴봅니다.",
+      "title": "평판 지그 설계 · A03",
+      "summary": "신호선만 코어 안에 넣는 구조와 제작 부품을 확인하고, openEMS로 계산한 중앙과 출구의 전류를 비교합니다.",
       "category": "하드웨어 · 측정 도구",
-      "date": "2026-12-07",
+      "date": "2026-12-16",
       "path": "reports/vna-calibration-fixture/",
       "cover": "reports/vna-calibration-fixture/cover.png",
-      "coverAlt": "A03 실제 PCB의 중앙 SIG와 바깥 GND 귀환 동박을 탐색하는 화면",
+      "coverAlt": "A03 도면에 표시한 중앙 신호선과 바깥 귀환 경로, 코어 단면 개념도",
       "tags": [
-        "VNA",
+        "RF 전류 프로브",
         "A03",
-        "PCB",
+        "교정 지그",
         "openEMS",
-        "Sim→Real"
-      ]
+        "PCB",
+        "부품표"
+      ],
+      "kind": "resource"
     },
     {
       "id": "embedding-first-steps",
@@ -304,6 +493,196 @@
         "openEMS",
         "1–150 MHz",
         "배선 비교"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "rf-probe",
+      "title": "RF 전류 프로브",
+      "category": "하드웨어 · RF 측정",
+      "summary": "라이다 통신 장애를 추적하며 전류 프로브를 만들고, 문제 현장의 케이블 신호와 측정 경로의 공진을 조사했습니다.",
+      "intro": [
+        "라이다 수신이 끊기는 순간 케이블 잡음도 커지는지 확인하려고 전류 프로브를 만들었습니다."
+      ],
+      "folders": [
+        {
+          "id": "build",
+          "title": "설계·제작",
+          "summary": "프로브·평판 지그·발룬 보드 설계와 시뮬레이션, 조립 자료",
+          "intro": [
+            "케이블을 감싸는 프로브와 시험 전류가 흐르는 평판 교정지그를 만들었습니다. 조립 모델에서 코어와 권선을, 지그 도면에서 전류가 들어가고 돌아오는 길을 볼 수 있습니다. 시뮬레이션에서는 프로브를 끼웠을 때 중앙과 출구의 전류가 어떻게 달라지는지 비교합니다. 구매 부품표에는 주문한 부품과 실제 출력 파일을 모았습니다."
+          ],
+          "members": [
+            "rf-current-probe",
+            "vna-calibration-fixture",
+            "rf-probe-simulation",
+            "ethernet-vna-fixture",
+            "rf-probe-bom",
+            "rf-probe-assembly"
+          ]
+        },
+        {
+          "id": "after",
+          "title": "제작 후 시험·활용",
+          "summary": "지그·발룬 보드 점검, 케이블 실측, 공진 조사와 신뢰성 검증 결과",
+          "intro": [
+            "발룬 보드와 빈 지그를 점검한 뒤, 전원과 회전 상태에 따른 케이블 신호의 차이를 확인했습니다. 재장착과 입력 변화 시험 결과를 모아 어떤 비교가 가능한지 정리했습니다. 전류 환산은 지그 밖의 전선에서도 대조할 계획입니다."
+          ],
+          "members": [
+            "rf-probe-reliability",
+            "rf-probe-crosscheck",
+            "rf-probe-resonance",
+            "rf-probe-use",
+            "vna-fixture-check",
+            "ethernet-balun-check"
+          ]
+        }
+      ],
+      "members": [
+        "rf-communication"
+      ],
+      "flow": {
+        "steps": [
+          {
+            "name": "통신 장애",
+            "icon": "signal",
+            "entries": [
+              {
+                "id": "rf-communication",
+                "title": "통신 장애 추적",
+                "caption": "라이다 수신과 케이블 잡음"
+              }
+            ]
+          },
+          {
+            "name": "프로브 제작",
+            "icon": "probe",
+            "entries": [
+              {
+                "id": "rf-probe-bom",
+                "title": "BOM",
+                "caption": "부품 44종 · STL"
+              },
+              {
+                "id": "rf-probe-assembly",
+                "title": "조립서",
+                "caption": "3D · 16단계"
+              },
+              {
+                "id": "rf-current-probe",
+                "title": "설명서",
+                "caption": "원리와 연결"
+              },
+              {
+                "id": "vna-calibration-fixture",
+                "title": "평판 지그 설계",
+                "caption": "구조와 부품"
+              },
+              {
+                "id": "rf-probe-simulation",
+                "title": "시뮬레이션",
+                "caption": "전류비 K와 교정 결선"
+              },
+              {
+                "id": "ethernet-vna-fixture",
+                "title": "발룬 보드 설계",
+                "caption": "배선과 제작"
+              }
+            ]
+          },
+          {
+            "name": "실물 점검",
+            "icon": "bench",
+            "entries": [
+              {
+                "id": "ethernet-balun-check",
+                "title": "발룬 보드 실측",
+                "caption": "보드 2장과 랜선"
+              },
+              {
+                "id": "vna-fixture-check",
+                "title": "평판 지그 실측",
+                "caption": "빈 지그와 해석 비교"
+              },
+              {
+                "id": "rf-probe-resonance",
+                "title": "공진 조사",
+                "caption": "75 MHz 봉우리와 79 MHz 골"
+              }
+            ]
+          },
+          {
+            "name": "문제 케이블 실측",
+            "icon": "wave",
+            "entries": [
+              {
+                "id": "rf-probe-use",
+                "title": "케이블 전압",
+                "caption": "전원과 회전 비교"
+              },
+              {
+                "id": "rf-communication",
+                "anchor": "reception",
+                "title": "수신 기록",
+                "caption": "패킷 누락과 시각"
+              }
+            ]
+          },
+          {
+            "name": "신뢰성 검증",
+            "icon": "check",
+            "entries": [
+              {
+                "id": "rf-probe-reliability",
+                "title": "신뢰성 검증 결과",
+                "caption": "재장착과 입력 변화"
+              },
+              {
+                "id": "rf-probe-crosscheck",
+                "title": "교차검증 계획",
+                "caption": "지그 밖 두 채널 비교"
+              }
+            ]
+          }
+        ],
+        "branch": {
+          "after": 2,
+          "name": "PC 수신 정체",
+          "id": "industrial-pc-lidar-receive"
+        }
+      }
+    },
+    {
+      "id": "pala720",
+      "title": "PALA720",
+      "category": "하드웨어 · 고장 진단",
+      "summary": "회전 정지와 드라이버 소켓 파손, PortA 통신 경로를 실물 관찰과 설계 자료로 살펴봅니다.",
+      "members": [
+        "pala720-harmonic-stall",
+        "pala720-socket-pin-damage",
+        "porta-pcb"
+      ]
+    },
+    {
+      "id": "lidar-timing",
+      "title": "라이다 수신과 시간 동기",
+      "category": "센서 · 실시간 시스템",
+      "summary": "패킷 수신 공백과 각도 오차를 재생하고, 측정 시각과 기준 시계를 맞추는 방법을 살펴봅니다.",
+      "members": [
+        "industrial-pc-lidar-receive",
+        "rotating-lidar-timing",
+        "ptp-clock-recovery"
+      ]
+    },
+    {
+      "id": "jib",
+      "title": "지브 위치와 각도 추적",
+      "category": "센서 · 실시간 시스템",
+      "summary": "라이다 점군에서 지브 위치를 찾고 정지 중 관제 화면의 각도 흔들림을 줄이는 과정을 살펴봅니다.",
+      "members": [
+        "jib1-lidar",
+        "jib-display-stability"
       ]
     }
   ]

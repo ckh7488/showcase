@@ -8,14 +8,18 @@
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="../../">R5 <span>B25</span></a>
+  <a class="brand" href="../../guide/">R5 <span>B25</span></a>
   <nav aria-label="보기 선택">
     <a href="../../demo/">구동</a><a href="../../assembly/">조립</a>
     <a href="../../wiring/diagram/">배선도</a><a href="../../guide/" aria-current="page">문서</a>
   </nav>
 </header>
 <main class="container guide">
-  <div class="guide-header"><nav class="guide-nav" aria-label="제작"><a href="../../guide/start/">제작 순서</a><a href="../../guide/print/">출력과 후가공</a><a href="../../guide/before/">먼저 살 부품</a><a href="../../guide/gauge/">맞춤 게이지</a><a href="../../guide/after/">시험 뒤 살 부품</a><a href="../../guide/assembly/" aria-current="page">조립 절차</a></nav><nav class="guide-nav" aria-label="통전·구동"><a href="../../guide/electronics/">A5 발주·첫 통전</a><a href="../../guide/service/">J2 잠금·정비</a><a href="../../guide/control/">구동과 보정</a><a href="../../guide/bench/">실물 시험</a><a href="../../guide/records/">검수 기록</a></nav><nav class="guide-nav" aria-label="판정과 기준"><a href="../../guide/status/">검사 결과와 범위</a><a href="../../guide/intent/">사람 요구사항</a><a href="../../guide/conditions/">검사 조건</a><a href="../../guide/requirements/">동작 인수 기준</a></nav></div>
+  <div class="edition"><p><strong>이전 설계 · B25</strong> 18판·57점과 A5 배선 기준입니다. V2의 조립 순서와 제어값은 달라졌습니다.</p><a href="../../#limits">V2 제작 검토 ↗</a></div>
+  <div class="guide-tools">
+    <details><summary>B25 문서 목록</summary><nav class="guide-pages" aria-label="B25 자료"><div><h3>제작</h3><a href="../../guide/start/">제작 순서</a><a href="../../guide/print/">출력과 후가공</a><a href="../../guide/before/">먼저 살 부품</a><a href="../../guide/gauge/">맞춤 게이지</a><a href="../../guide/after/">시험 뒤 살 부품</a><a href="../../guide/assembly/" aria-current="page">조립 절차</a></div><div><h3>통전·구동</h3><a href="../../guide/electronics/">A5 발주·첫 통전</a><a href="../../guide/service/">J2 잠금·정비</a><a href="../../guide/control/">구동과 보정</a><a href="../../guide/bench/">실물 시험</a><a href="../../guide/records/">검수 기록</a></div><div><h3>판정과 기준</h3><a href="../../guide/status/">검사 결과와 범위</a><a href="../../guide/intent/">사람 요구사항</a><a href="../../guide/conditions/">검사 조건</a><a href="../../guide/requirements/">동작 인수 기준</a></div></nav></details>
+    <details><summary>이 글의 목차</summary><nav class="guide-pages local-sections" aria-label="이 글의 목차"><a href="#조립-순서">조립 순서</a><a href="#받침과-목-좌우축">받침과 목 좌우축</a><a href="#모터와-케이스">모터와 케이스</a><a href="#전원-커넥터와-배선">전원 커넥터와 배선</a><a href="#눈-상하-핀">눈 상하 핀</a><a href="#눈-좌우-타이바-15">눈 좌우 타이바 15</a><a href="#턱-모듈-세-점-고정">턱 모듈 세 점 고정</a><a href="#뒤-외장-나사">뒤 외장 나사</a><a href="#m3-인서트">M3 인서트</a><a href="#카메라-usb-선재">카메라 USB 선재</a></nav></details>
+  </div>
   <article><h1 id="r5-b25-조립-절차">R5 B25 조립 절차</h1>
 <p>출력 부품 57개를 18판에 배치한 B25 P2S PETG HF 프로젝트와 A5 허브를 사용합니다. <a href="https://raw.githubusercontent.com/ckh7488/head/670bf00821622ae8154d403bdf18999c5263ffa5/mechanical/revisions/b25/R5-B25-P2S.3mf">P2S 프로젝트</a> · <a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/mechanical/revisions/b25/print-hf.json">출력판 대조</a> · <a href="../../guide/print/">출력과 후가공</a> · <a href="../../guide/before/">시험 전 준비품</a> · <a href="../../guide/after/">시험 뒤 발주</a></p>
 <p>현재 3D 조립 미리보기는 171단계의 부품·공구 위치 예시입니다. 이전 통합본 <code>14014ec</code>의 146단계 강체 검사에서는 이전 카메라 플러그 삽입 모델을 사용했고 막힘은 0건이었습니다. 현재 Eaton 접합, A5와 J2 체결, 턱 세 점 고정은 항목별 CAD 기록과 P01–P08 실물 시험을 확인합니다. <a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/web/README.md#오프라인-조립-html-만들기">3D 미리보기 생성</a> · <a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/mechanical/revisions/b25/alignment-checks.json">조립 검사 범위</a> · <a href="../../guide/bench/#b25-실물-시험">실물 시험</a></p>
@@ -89,7 +93,7 @@
 <li>PC에 연결하기 전에 네 선의 도통, 핀 사이와 VBUS–셸의 단락 여부를 확인합니다. 순정 실드의 연결 상태도 기록합니다. 덮개를 닫기 전 전시에 쓸 해상도·프레임률의 UVC 영상과 High-Speed를 확인합니다. Windows USBView에서 High-Speed, Linux <code>lsusb -t</code>에서 카메라의 <code>480M</code>을 확인합니다. 조립 후 P02 인장과 P07 목 좌우 <strong>100회</strong> 왕복 중·종료 후 USB 인식을 기록합니다. <a href="https://assets.tripplite.com/product-pdfs/en/u040b03c2.pdf">Eaton 사양</a> · <a href="https://www.digikey.kr/ko/products/detail/eaton-tripp-lite/U040-B03-C-2/29534619">판매처 규격</a> · <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/usbview">USBView</a> · <a href="../../guide/bench/#b25-실물-시험">실물 시험</a></li>
 </ol>
 </article>
-  <footer class="guide-footer"><a href="https://github.com/ckh7488/head/tree/670bf00821622ae8154d403bdf18999c5263ffa5">이 안내의 저장소 버전</a></footer>
+  <footer class="guide-footer"><a href="../../guide/">B25 제작 순서</a> · <a href="../../">V2 설계와 제작 검토</a> · <a href="https://github.com/ckh7488/head/tree/670bf00821622ae8154d403bdf18999c5263ffa5">이 안내의 저장소 버전</a></footer>
 </main>
 </body>
 </html>

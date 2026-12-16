@@ -18,13 +18,13 @@ const link = label => `<div class="link"><span>${label}</span></div>`;
 
 function connection() {
   const p = pairs[pair];
-  const balun = node('발룬 보드', `SMA ${p.sma} → RJ45`);
+  const balun = node('발룬 보드', 'SMA '+p.sma+' ↔ RJ45');
   $('connection').innerHTML = [
     node('VNA', 'Port 1', 'end'), link('SMA 케이블'), balun, link(''),
     node('이더넷 케이블', `페어 ${pair} (${p.pins[0]}, ${p.pins[1]}번 선)`, 'dut'),
     link(''), balun, link('SMA 케이블'), node('VNA', 'Port 2', 'end')
   ].join('');
-  $('pairSummary').innerHTML = `<b>페어 ${pair}</b>는 양쪽 보드 모두 SMA <b>${p.sma}</b>에 VNA 케이블을 꽂습니다. 신호는 발룬(${p.balun})을 거쳐 RJ45 <b>${p.pins[0]}번(+), ${p.pins[1]}번(−)</b>으로 나갑니다.`;
+  $('pairSummary').innerHTML = `<b>${pair}쌍</b>　${p.sma} → ${p.balun} → RJ45 ${p.pins[0]}번(+), ${p.pins[1]}번(−)`;
   $('pairRows').innerHTML = Object.entries(pairs).map(([k, v]) =>
     `<tr${k === pair ? ' class="on"' : ''}><td>${k}</td><td>${v.sma}</td><td>${v.balun}</td><td>${v.pins.join(' / ')}</td></tr>`).join('');
   document.querySelectorAll('[data-pair]').forEach(e => e.setAttribute('aria-pressed', String(e.dataset.pair === pair)));

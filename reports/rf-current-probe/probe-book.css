@@ -1,0 +1,155 @@
+/* Manual and work instructions share the ATLAS report styles. */
+.bar nav a[aria-current]{font-weight:750;text-underline-offset:6px}
+a.go,.go,#next{border-radius:8px;padding:10px 18px;background:var(--sc-accent);color:white;font-weight:700}
+a.go:hover,#next:hover{background:var(--sc-ink);text-decoration:none}
+.manual .intro{grid-template-columns:minmax(0,.89fr) minmax(0,1.2fr);gap:4.5%;padding-block:42px}
+.story .links{margin-top:24px}
+.story p{max-width:41ch}
+.manual h1{line-height:1.29;font-size:clamp(32px,3.6vw,48px)}
+.manual .model{padding:16px}
+.manual #scene{height:clamp(285px,27vw,375px)}
+.manual .model figcaption{min-height:44px}
+.manual .model .switch button{flex:auto;padding-inline:8px}
+.manual .example,.manual .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:5%}
+.manual .example{padding:26px 32px}
+.manual .cross{color:var(--sc-muted);font-size:13px;text-align:center;line-height:1.45}
+.manual svg{display:block;margin:auto;width:100%;max-width:385px;text-anchor:middle;font-size:15px;font-weight:650}
+.manual .math{font-size:clamp(25px,2.7vw,34px);font-weight:750;margin:12px 0 2px;color:var(--sc-accent)}
+#reason{min-height:3.6em}
+.manual .picture b,.manual .picture a{display:block}
+.manual .picture b{font-size:18px;color:var(--sc-ink);margin-bottom:6px}
+.manual .picture a{margin-top:6px}
+.field ol{padding-left:21px}
+.field li{padding-left:6px;margin-bottom:12px}
+.field li::marker{color:var(--sc-accent);font-weight:700}
+#fit,.hold{background:#fff4e9;color:#924215;font-size:14px;border-radius:8px;padding:12px 16px}
+#fit a{color:inherit;font-weight:700;text-decoration:underline}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;gap:34px;padding:0;margin:0 0 22px}
+.chain li{background:var(--sc-surface);border:1px solid var(--sc-line);border-radius:10px;padding:14px 20px;position:relative;font-weight:700}
+.chain small{display:block;font-weight:550;font-size:13px;color:var(--sc-muted)}
+.chain li:nth-child(2){border-color:var(--sc-accent);background:var(--sc-accent-soft)}
+.chain li+li:before{position:absolute;left:-29px;top:50%;transform:translateY(-50%);content:"→";color:var(--sc-accent);font-size:21px}
+.guide-head,.tools,.pager,.step-top,.chapters{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.guide-head{padding-block:24px 20px}
+.guide-head h1{font-size:clamp(24px,2.9vw,34px);margin:0}
+.hold{padding:6px 11px;font-size:13px;font-weight:650}
+.chapters{gap:0;counter-reset:chapter;background:var(--sc-surface);border-radius:10px;overflow:hidden;border:1px solid var(--sc-line);margin-bottom:14px}
+.chapters button{counter-increment:chapter;flex:1;padding:12px 4px}
+.chapters button:before{content:counter(chapter,decimal-leading-zero);font-weight:500;margin-right:8px;opacity:.75}
+.chapters button+button{border-left:1px solid var(--sc-line)}
+.chapters button[aria-pressed=true]{background:var(--sc-ink);color:white}
+.chapters button:focus-visible{outline-offset:-3px}
+.work{scroll-margin-top:72px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"drawing step" "drawing task" "drawing pager";column-gap:30px;padding:22px 26px 22px 22px}
+.drawing{grid-area:drawing;min-width:0;align-self:start}
+.step-top{grid-area:step;align-self:start;gap:10px}
+#counter{font-size:14px;color:var(--sc-accent);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+#pick{font-size:14px;min-width:0;flex:1;padding:9px 4px;border:1px solid var(--sc-line);color:var(--sc-ink);border-radius:6px;background:white}
+.instruction{grid-area:task;min-width:0}
+#task{margin:21px 0 10px;font-size:clamp(21px,2.05vw,26px)}
+#action{line-height:1.7}
+.check{margin:16px 0 14px;background:var(--sc-accent-soft);border-radius:8px;padding:12px 15px;font-size:15px;line-height:1.65}
+.check b{display:block;color:var(--sc-accent);font-size:13px;margin-bottom:3px}
+.parts{display:flex;gap:5px;flex-wrap:wrap}
+.parts a{font-size:12px;border-radius:5px;color:var(--sc-muted);background:var(--sc-page);padding:3px 8px}
+.parts a:hover{color:var(--sc-accent)}
+#more{margin:8px 0 0;border:none;padding:0;font-size:14px}
+#more summary{color:var(--sc-accent);padding:8px 0;font-size:14px}
+#tip{padding-bottom:12px}
+.pager{grid-area:pager;border-top:1px solid var(--sc-line);padding-top:13px;margin-top:8px;font-weight:700;font-size:14px}
+.pager button:disabled{opacity:.4;cursor:default;color:var(--sc-muted)}
+.guide #scene{height:clamp(315px,43vh,439px);margin:0 0 10px;display:grid;place-items:center;background:var(--sc-page)}
+.guide #scene>*{position:absolute;inset:0;margin:auto}
+#loading{display:grid;place-items:center;color:var(--sc-muted);font-size:14px}
+.tools{font-size:13px;color:var(--sc-muted);gap:8px;justify-content:start;min-height:35px}
+.tools button{font-size:13px;color:var(--sc-accent);padding:4px}
+#key{margin-right:auto}
+#key.highlight:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:#ed762c;margin-right:6px}
+#explode{display:flex;align-items:center;gap:12px;font-size:13px}
+#spread{min-width:20px;flex:1;height:32px;cursor:pointer;accent-color:var(--sc-accent)}
+.guidance{margin:14px 0 18px;max-width:none}
+.guide footer{margin-top:26px}
+@media(max-width:930px){
+  .manual .intro,.manual .example,.manual .pair{grid-template-columns:1fr;gap:24px}
+  .manual .intro{padding-block:30px}
+  .manual .story p{max-width:62ch}
+  .manual h1 br{display:none}
+  .manual #scene{height:340px}
+  .work{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:18px;padding:16px}
+  .chain{grid-template-columns:1fr 1fr;gap:12px}
+  .chain li+li:before{display:none}
+  .chain{counter-reset:port}
+  .chain small:before{counter-increment:port;content:counter(port) " · "}
+}
+@media(max-width:760px){
+  .guide-head{display:block;padding:14px 0}
+  .hold{display:inline-block;margin-top:6px;padding:2px 6px}
+  .guide .bar,.guide main{padding-inline:14px}
+  .work{grid-template-columns:1fr;grid-template-areas:"step" "drawing" "task" "pager";padding:12px}
+  .guide #scene{height:clamp(175px,30vh,305px);margin:10px 0 2px}
+  .chapters{margin-bottom:10px}
+  .chapters button{padding:10px 1px;font-size:13px}
+  .chapters button:before{display:none}
+  #pick{padding:6px 1px;font-size:13px}
+  .step-top{gap:6px}
+  #task{margin:10px 0 6px;font-size:21px}
+  #action{line-height:1.6}
+  .check{padding:10px 12px;margin:10px 0}
+  .check b{display:inline;margin-right:7px}
+  .tools{gap:3px}
+  .tools button,#resetCamera,#key{font-size:12px}
+  .manual .example{padding:15px;gap:18px}
+  .manual #scene{height:250px}
+  .manual .model{padding:11px}
+  .manual .switch button{font-size:13px;padding:7px 8px}
+  .manual .model .switch button{padding-inline:4px}
+  .manual .story .links{gap:16px}
+  .chain li{font-size:14px;padding:11px}
+  .manual .math{margin-block:8px 0}
+  #reason{min-height:0}
+}
+@media(max-width:395px){
+  .chapters button,.manual .switch button{font-size:12px}
+  .manual .model .switch button{padding-inline:3px}
+  .manual .story .links{font-size:13px;gap:12px}
+  .manual .example{padding:12px}
+  .manual .example button{padding:6px}
+  .guide .bar,.guide main{padding-inline:10px}
+  .work{padding:10px}
+}
+
+#scene .cad-tag{
+  position:absolute;pointer-events:none;white-space:nowrap;line-height:1.55;
+  right:auto;bottom:auto;margin:0;transform:translate(-50%,calc(-100% - 18px));
+  color:white;background:var(--sc-ink);border-radius:5px;padding:2px 7px;font-size:12px;font-weight:bold;
+  box-shadow:0 0 0 1px white
+}
+#scene .cad-tag:before{content:"";position:absolute;left:50%;width:1.5px;height:18px;background:var(--sc-ink);top:100%;box-shadow:0 0 0 .6px white}
+#scene .cad-tag.below{transform:translate(-50%,18px)}
+#scene .cad-tag.below:before{top:auto;bottom:100%}
+.manual #reason+.note{margin-top:12px}
+@media(max-width:760px){
+  .manual h1 br{display:initial}
+  .guide .bar{min-height:48px}
+  .guide-head{padding-block:10px}
+  .guide #scene{height:clamp(162px,27vh,290px)}
+  .guide .pager{margin-top:4px;padding-top:9px}
+  .guide .chapters button{padding-block:8px}
+}
+
+#solderTools{display:flex;gap:6px;justify-content:space-between;align-items:center;margin-bottom:9px}
+#solderTools .switch{gap:4px}
+#solderTools button{font-size:13px;padding:7px 12px}
+#connector button{padding-inline:11px}
+#scene .cad-tag.joint{--line:clamp(16px,3vw,44px);transform:translate(var(--line),-50%)}
+#scene .cad-tag.joint.left{transform:translate(calc(-100% - var(--line)),-50%)}
+#scene .cad-tag.joint:before{width:var(--line);height:1.5px;top:50%;left:auto;right:100%}
+#scene .cad-tag.joint.left:before{right:auto;left:100%}
+#scene .cad-tag.joint:after{content:"";position:absolute;width:5px;height:5px;top:calc(50% - 2px);right:calc(100% + var(--line) - 2px);border-radius:50%;background:var(--sc-ink);box-shadow:0 0 0 1px white}
+#scene .cad-tag.joint.left:after{right:auto;left:calc(100% + var(--line) - 2px)}
+@media(max-width:930px){
+  #solderTools button{font-size:12px;padding:6px 8px}
+  #scene .cad-tag.joint{font-size:11px;padding:2px 5px;--line:14px}
+}
+@media(max-width:365px){
+  #solderTools button{padding-inline:6px}
+}

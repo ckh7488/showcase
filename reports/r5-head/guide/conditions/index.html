@@ -8,15 +8,19 @@
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="../../">R5 <span>B25</span></a>
+  <a class="brand" href="../../guide/">R5 <span>B25</span></a>
   <nav aria-label="보기 선택">
     <a href="../../demo/">구동</a><a href="../../assembly/">조립</a>
     <a href="../../wiring/diagram/">배선도</a><a href="../../guide/" aria-current="page">문서</a>
   </nav>
 </header>
 <main class="container guide">
-  <div class="guide-header"><nav class="guide-nav" aria-label="제작"><a href="../../guide/start/">제작 순서</a><a href="../../guide/print/">출력과 후가공</a><a href="../../guide/before/">먼저 살 부품</a><a href="../../guide/gauge/">맞춤 게이지</a><a href="../../guide/after/">시험 뒤 살 부품</a><a href="../../guide/assembly/">조립 절차</a></nav><nav class="guide-nav" aria-label="통전·구동"><a href="../../guide/electronics/">A5 발주·첫 통전</a><a href="../../guide/service/">J2 잠금·정비</a><a href="../../guide/control/">구동과 보정</a><a href="../../guide/bench/">실물 시험</a><a href="../../guide/records/">검수 기록</a></nav><nav class="guide-nav" aria-label="판정과 기준"><a href="../../guide/status/">검사 결과와 범위</a><a href="../../guide/intent/">사람 요구사항</a><a href="../../guide/conditions/" aria-current="page">검사 조건</a><a href="../../guide/requirements/">동작 인수 기준</a></nav></div>
-  <article><h1 id="2층-스펙-엔지니어링-검사-조건-고정">2층 스펙: 엔지니어링 검사 조건 (고정)</h1>
+  <div class="edition"><p><strong>이전 설계 · B25</strong> 18판·57점과 A5 배선 기준입니다. V2의 조립 순서와 제어값은 달라졌습니다.</p><a href="../../#limits">V2 제작 검토 ↗</a></div>
+  <div class="guide-tools">
+    <details><summary>B25 문서 목록</summary><nav class="guide-pages" aria-label="B25 자료"><div><h3>제작</h3><a href="../../guide/start/">제작 순서</a><a href="../../guide/print/">출력과 후가공</a><a href="../../guide/before/">먼저 살 부품</a><a href="../../guide/gauge/">맞춤 게이지</a><a href="../../guide/after/">시험 뒤 살 부품</a><a href="../../guide/assembly/">조립 절차</a></div><div><h3>통전·구동</h3><a href="../../guide/electronics/">A5 발주·첫 통전</a><a href="../../guide/service/">J2 잠금·정비</a><a href="../../guide/control/">구동과 보정</a><a href="../../guide/bench/">실물 시험</a><a href="../../guide/records/">검수 기록</a></div><div><h3>판정과 기준</h3><a href="../../guide/status/">검사 결과와 범위</a><a href="../../guide/intent/">사람 요구사항</a><a href="../../guide/conditions/" aria-current="page">검사 조건</a><a href="../../guide/requirements/">동작 인수 기준</a></div></nav></details>
+    <details><summary>이 글의 목차</summary><nav class="guide-pages local-sections" aria-label="이 글의 목차"><a href="#0-원칙">0. 원칙</a><a href="#1-제조-오차와-표준-재료">1. 제조 오차와 표준 재료</a><a href="#2-틈과-끼움">2. 틈과 끼움</a><a href="#3-하중">3. 하중</a><a href="#4-물리-시뮬레이션-조건">4. 물리 시뮬레이션 조건</a><a href="#5-모터">5. 모터</a><a href="#6-동작-범위">6. 동작 범위</a><a href="#7-유격-입력을-고정하고-출력을-양방향으로-밀었을-때-움직이는-양-조립접착-후">7. 유격 (입력을 고정하고 출력을 양방향으로 밀었을 때 움직이는 양, 조립·접착 후)</a><a href="#8-힘-전달각-링크경사-홈">8. 힘 전달각 (링크·경사 홈)</a><a href="#9-강도">9. 강도</a><a href="#10-체결">10. 체결</a><a href="#11-케이블-고정">11. 케이블 고정</a><a href="#12-움직이는-축을-지나는-배선">12. 움직이는 축을 지나는 배선</a><a href="#13-조립">13. 조립</a><a href="#14-전원과-환경">14. 전원과 환경</a><a href="#15-새-기구를-설계할-때-움직이거나-무언가를-잡는-부분">15. 새 기구를 설계할 때 (움직이거나 무언가를 잡는 부분)</a><a href="#16-메쉬-건전성과-fdm-출력-가능-형상">16. 메쉬 건전성과 FDM 출력 가능 형상</a><a href="#17-기구-고착체결-금지-구조-fdm-기구-dfm">17. 기구 고착·체결 금지 구조 (FDM 기구 DFM)</a></nav></details>
+  </div>
+  <article><h1 id="2층-스펙-엔지니어링-검사-조건-고정">기구와 전장 검사 조건</h1>
 <blockquote>
 <p><strong>2층 구조 안내</strong>: 제작자의 원래 의도·환경·예산·협업 규칙은 **1층 스펙(<a href="../../guide/intent/">user-spec.md</a>)**에 있습니다. 이 문서는 1층을 만족시키기 위한 <strong>2층 엔지니어링 수치 기준</strong>입니다. 여기서 기준끼리 충돌해 수정이 막히면 AI가 혼자 국소 패치를 반복하지 말고 <a href="../../guide/intent/#6-ai와의-협업-규칙-무한-수정-방지-프로토콜">user-spec.md 6절</a>에 따라 1층으로 올라와 사람과 상의합니다.</p>
 </blockquote>
@@ -151,7 +155,7 @@
 </ul>
 <p><a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/spec/review.md">검토와 판정 절차</a> · <a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/spec/fdm-pitfalls.md">실수 모음집</a> · <a href="../../guide/bench/#b25-실물-시험">B25 실물 시험</a></p>
 </article>
-  <footer class="guide-footer"><a href="https://github.com/ckh7488/head/tree/670bf00821622ae8154d403bdf18999c5263ffa5">이 안내의 저장소 버전</a></footer>
+  <footer class="guide-footer"><a href="../../guide/">B25 제작 순서</a> · <a href="../../">V2 설계와 제작 검토</a> · <a href="https://github.com/ckh7488/head/tree/670bf00821622ae8154d403bdf18999c5263ffa5">이 안내의 저장소 버전</a></footer>
 </main>
 </body>
 </html>

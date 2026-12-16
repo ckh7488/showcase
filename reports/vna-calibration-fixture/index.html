@@ -3,136 +3,144 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="평판 교정지그 A03 단독 보고서. 실제 PCB 전류 경로, 프로브 미장착 빈 지그의 1–500 MHz openEMS 해석과 VNA 실측(Sim→Real) 대조, 차이 원인 분석과 단품 BOM.">
-  <title>평판 교정지그 · A03 | ATLAS</title>
+  <title>평판 지그 설계 · A03 | ATLAS</title>
+  <meta name="description" content="평판 지그의 2층 구조와 전류 경로를 살펴보고 openEMS로 계산한 코어 위치와 출구의 전류를 비교합니다.">
   <link rel="icon" href="../../assets/favicon.svg">
   <link rel="stylesheet" href="../../assets/theme.v1.css">
-  <link rel="stylesheet" href="report.css?v=20261207-1">
+  <link rel="stylesheet" href="report.css?v=20261216-stack1">
+  <link rel="stylesheet" href="model.css?v=20261216">
+  <script defer src="openems.js"></script>
+  <script defer src="model.js?v=20261216"></script>
+  <script defer src="fixture-r2.js?v=20261216-1"></script>
+  <script defer src="app.js?v=20261216-stack2"></script>
 </head>
-<body>
+<body id="top">
 <header>
-  <a class="atlas-back" href="../../" aria-label="ATLAS 라이브러리로 돌아가기">← ATLAS</a>
-  <a class="brand" href="./">평판 교정지그 <span>A03</span></a>
-  <nav aria-label="보고서 목차">
-    <a href="#structure">구조</a>
-    <a href="#sim2real">Sim→Real</a>
-    <a href="#gap">차이 원인</a>
-    <a href="#bom">제작·BOM</a>
+  <nav aria-label="문서 이동">
+    <a class="brand" href="../../">← ATLAS</a>
+    <a href="../../?project=rf-probe">RF 흐름도</a>
+    <a class="push" href="#structure">구조</a>
+    <a href="#simulation">해석</a>
+    <a href="#bom">부품표</a>
+    <a href="../vna-fixture-check/">실물 점검 →</a>
   </nav>
 </header>
-
 <main>
-  <section class="intro">
-    <p class="eyebrow">FIXTURE A03 · STANDALONE SIM → REAL · 2026.12.07</p>
-    <h1>신호와 귀환을 분리하는 평판 지그</h1>
-    <p class="lead">프로브 없이 <strong>빈 지그 A03 단독</strong>의 PCB 전류 경로와 1–500 MHz S-파라미터를 openEMS 해석과 VNA 실측으로 대조합니다.</p>
-    <div class="facts">
-      <div class="fact"><b>144 × 92.7 mm</b>2층 FR-4 · 1.6 mm</div>
-      <div class="fact"><b>SMA × 2</b>IN / OUT (실장: 직각)</div>
-      <div class="fact"><b>≤ 0.13 dB 차</b>빈 지그 |S21| (1–150 MHz)</div>
-      <div class="fact"><b>1–500 MHz</b>openEMS 풀 복소 기준선</div>
-    </div>
-    <p class="state"><span class="dot"></span>1–150 MHz 빈 지그 |S21| 실측 대조 완료 · 1–500 MHz 풀 2포트(.s2p) 재측정 예정</p>
-  </section>
-
-  <section id="structure" class="sheet">
-    <div class="section-heading">
-      <div><p class="eyebrow">01 / PCB 구조</p><h2>신호는 코어 안, 귀환은 코어 밖</h2></div>
-      <span class="tag">A03 실제 PCB 좌표</span>
-    </div>
-    <div class="board-layout">
-      <div class="board-panel">
-        <div class="toolbar" role="group" aria-label="PCB 표시층">
-          <button type="button" data-layer="F.Cu" aria-pressed="true">앞면</button>
-          <button type="button" data-layer="B.Cu" aria-pressed="false">뒷면</button>
-          <span class="separator"></span>
-          <button type="button" id="zoom-board" aria-pressed="false">중앙 확대</button>
-          <button type="button" id="reset-board">전체 보기</button>
+  <article id="structure">
+    <p class="label">프로브 제작　/　A03 SMA R2　·　동박 2층</p>
+    <h1>평판 지그 설계</h1>
+    <p class="lead">지그에 흘린 전류와 프로브의 출력 전압을 비교해 감도를 구합니다.</p>
+    <div class="viewer" id="viewer" data-mode="overview" data-net="all">
+      <figure>
+        <div class="tools board-modes" role="group" aria-label="기판 보기">
+          <button id="overview" type="button" data-mode="overview" aria-pressed="true">전체 구조</button>
+          <button id="stack" type="button" data-mode="stack" aria-pressed="false">기판 적층</button>
+          <button id="layers" type="button" data-mode="layers" aria-pressed="false">층별 배선</button>
         </div>
-        <div class="board-stage">
+        <div class="stage">
+          <div class="layer-picker" role="group" aria-label="동박층 선택" hidden>
+            <button type="button" data-layer="F.Cu" aria-pressed="true">L1 · 앞면</button>
+            <button type="button" data-layer="B.Cu" aria-pressed="false">L2 · 뒷면</button>
+          </div>
           <svg id="board" role="img" aria-labelledby="board-title board-desc">
-            <title id="board-title">A03 실제 PCB와 전류 경로</title>
-            <desc id="board-desc">중앙 신호 동박과 두 창 바깥 접지 귀환 동박, SMA 패드 및 고정 홀.</desc>
+            <title id="board-title">평판 지그 앞면</title>
+            <desc id="board-desc">두 창 사이의 중앙 신호선과 양쪽 바깥의 귀환 경로</desc>
           </svg>
         </div>
-        <div class="toolbar net-controls" role="group" aria-label="전류 경로 강조">
-          <button type="button" data-net="all" aria-pressed="true">전체 동박</button>
-          <button type="button" data-net="SIG" aria-pressed="false"><i class="swatch signal"></i>SIG · 중앙 브리지</button>
-          <button type="button" data-net="GND" aria-pressed="false"><i class="swatch ground"></i>GND · 바깥 귀환</button>
+        <figcaption id="layer-note"></figcaption>
+        <span class="sr" id="board-status" aria-live="polite"></span>
+      </figure>
+      <aside data-panel="overview">
+        <h2>코어 안에는 신호선만</h2>
+        <p>왕복 전류를 함께 감싸면 프로브가 읽는 두 전류의 합은 0이 됩니다. 그래서 귀환선은 코어 밖으로 뺐습니다.</p>
+        <svg class="cut" viewBox="0 0 320 125" role="img" aria-label="J2에서 바라본 단면. 중앙 신호선만 코어가 감싸고 양쪽 귀환선은 코어 바깥을 지납니다.">
+          <rect x="101" y="13" width="118" height="80" rx="20" fill="none" stroke="var(--sc-ink)" stroke-width="15"/>
+          <path stroke="white" stroke-width="2" d="M92 53h18m100 0h18"/>
+          <rect class="sig" x="128" y="46" width="64" height="14" rx="2"/>
+          <g class="gnd"><rect x="5" y="46" width="60" height="14" rx="2"/><rect x="255" y="46" width="60" height="14" rx="2"/></g>
+          <text x="160" y="37">코어 안</text>
+          <text x="35" y="81">귀환</text><text x="160" y="81">신호</text><text x="285" y="81">귀환</text>
+          <text class="cut-label" x="160" y="121">J2 쪽에서 본 단면 · 개념도</text>
+        </svg>
+        <div class="routes" role="group" aria-label="기판과 단면에서 강조할 경로">
+          <button type="button" data-net="all" aria-pressed="true">두 경로</button>
+          <button type="button" data-net="SIG" aria-pressed="false"><i class="sig"></i>신호</button>
+          <button type="button" data-net="GND" aria-pressed="false"><i class="gnd"></i>귀환</button>
         </div>
-        <p id="board-status" class="caption" aria-live="polite">PCB 데이터를 불러옵니다.</p>
-      </div>
-      <aside>
-        <div class="point-list">
-          <div class="point-card">
-            <b><i class="swatch signal"></i>중앙 브리지 · SIG</b>
-            <p>프로브 코어 구멍을 단독으로 통과하는 기준 전류 경로입니다.</p>
-          </div>
-          <div class="point-card">
-            <b><i class="swatch ground"></i>양쪽 창 바깥 · GND</b>
-            <p>귀환 전류를 두 창 바깥으로 우회시켜 코어 내 자기장 상쇄를 막습니다.</p>
-          </div>
-          <div class="point-card">
-            <b>좌표 범위</b>
-            <p>A03 원본 동박·외곽·홀 좌표(뒷면은 앞면 투시). 점선 코어는 개념 위치입니다.</p>
-          </div>
-        </div>
-        <a class="text-link" href="../rf-current-probe/assembly.html">프로브 장착·3D 구조 보기 →</a>
+        <p id="explain" aria-live="polite">두 창 사이로 보내고, 양쪽 가장자리로 돌려보냅니다.</p>
+        <a href="../rf-current-probe/#calibration">프로브를 끼운 모습 보기 · 3D ↗</a>
+      </aside>
+      <aside data-panel="stack" hidden>
+        <h2>동박 2층 · 전체 1.60 mm</h2>
+        <p>FR-4 절연판 양쪽에 동박이 한 장씩 있습니다. 보호막은 층수에 포함하지 않습니다.</p>
+        <dl class="stack-list" aria-label="위에서 아래로 본 적층 순서"></dl>
+        <p class="note">두께는 제작 파일의 공칭값입니다.</p>
+      </aside>
+      <aside data-panel="layers" hidden>
+        <h2 id="layer-title"></h2>
+        <p>두 면의 배선은 같습니다. 가운데 신호선끼리, 바깥 귀환면끼리 비아로 연결합니다.</p>
+        <svg class="via-section" viewBox="0 0 310 134" role="img" aria-label="앞뒷면의 같은 배선을 잇는 구리 도금 구멍 단면">
+          <rect x="46" y="32" width="88" height="60" fill="#eee2bf"/>
+          <rect x="166" y="32" width="88" height="60" fill="#eee2bf"/>
+          <path d="M130 24V100M170 24V100" stroke="#be692c" stroke-width="8"/>
+          <path class="l1" d="M46 28H134M166 28H254"/>
+          <path class="l2" d="M46 96H134M166 96H254"/>
+          <text x="8" y="33" class="l1">L1</text>
+          <text x="8" y="101" class="l2">L2</text>
+          <text x="90" y="67" text-anchor="middle">FR-4</text>
+          <path d="M171 47h34" stroke="currentColor" fill="none"/>
+          <circle cx="171" cy="47" r="2.4" fill="currentColor"/>
+          <text x="209" y="51">도금</text>
+          <text x="150" y="127" text-anchor="middle">비아 단면 · 개념도</text>
+        </svg>
+        <div class="via-count"><span><i class="sig"></i>신호 비아 <b id="sig-count"></b></span><span><i class="gnd"></i>귀환 비아 <b id="gnd-count"></b></span></div>
       </aside>
     </div>
-  </section>
-
-  <section id="sim2real" class="sheet">
-    <div class="section-heading">
-      <div><p class="eyebrow">02 / 빈 지그 SIM → REAL</p><h2>빈 지그 자체는 openEMS와 거의 일치</h2></div>
-      <span class="tag">프로브 미장착 · 2포트 단독</span>
-    </div>
-
-    <div class="controls-bar">
-      <div class="toolbar compact" role="group" aria-label="S-파라미터 항목">
-        <button type="button" data-param="s21_db" aria-pressed="true">S21 · 전달 (dB)</button>
-        <button type="button" data-param="s11_db" aria-pressed="false">S11 · 반사 (dB)</button>
-        <button type="button" data-param="s21_deg" aria-pressed="false">∠S21 · 위상 (°)</button>
-        <button type="button" data-param="k_db" aria-pressed="false">K · 전류비 (dB)</button>
-      </div>
-      <div class="toolbar compact" role="group" aria-label="표시 주파수 대역">
-        <button type="button" data-band="150" aria-pressed="true">1–150 MHz (실측 대조)</button>
-        <button type="button" data-band="500" aria-pressed="false">1–500 MHz (전체)</button>
-      </div>
-    </div>
-
-    <div class="toolbar compact freq-bar" role="group" aria-label="기준 주파수 선택">
-      <span class="bar-label">기준점</span>
-      <button type="button" data-freq="30" aria-pressed="false">30 MHz</button>
-      <button type="button" data-freq="60" aria-pressed="false">60 MHz</button>
-      <button type="button" data-freq="100" aria-pressed="true">100 MHz</button>
-      <button type="button" data-freq="150" aria-pressed="false">150 MHz</button>
-      <button type="button" data-freq="300" aria-pressed="false">300 MHz</button>
-      <button type="button" data-freq="500" aria-pressed="false">500 MHz</button>
-      <span class="separator"></span>
-      <label class="toggle-check"><input type="checkbox" id="show-vertical">수직 SMA 모델 함께 보기</label>
-    </div>
-
-    <div class="metric-grid" id="s2r-metrics" aria-live="polite"></div>
-
-    <div class="plot-layout">
-      <div>
-        <div class="legend" id="s2r-legend"></div>
-        <div class="plot-stage">
-          <svg id="s2r-plot" viewBox="0 0 700 270" role="img" aria-label="빈 A03 지그 openEMS 해석과 VNA 실측 비교 그래프"></svg>
+  </article>
+  <section id="simulation">
+    <p class="label">10월 27일　/　openEMS · 빈 지그와 SMA 단자</p>
+    <h2>코어 자리와 출구의 전류 차이</h2>
+    <p><b>K = 중앙 전류 ÷ 출구 전류</b>입니다. 출구에서 읽은 전류에 K를 곱하면 코어가 감쌀 위치의 전류가 됩니다. <a href="../rf-probe-simulation/">K 계산 예시와 프로브 장착 전후 비교 ↗</a></p>
+    <div class="explorer" id="explorer">
+      <div class="controls">
+        <div class="tools" role="group" aria-label="비교 항목">
+          <button type="button" data-param="s21_db" aria-pressed="false">전달 S21</button>
+          <button type="button" data-param="s11_db" aria-pressed="false">반사 S11</button>
+          <button type="button" data-param="s21_deg" aria-pressed="false">위상 ∠S21</button>
+          <button type="button" data-param="k_db" aria-pressed="true">전류비 K</button>
         </div>
-        <p id="s2r-caption" class="caption" aria-live="polite"></p>
+        <div class="tools" role="group" aria-label="표시 주파수 대역">
+          <button type="button" data-band="150" aria-pressed="false">1~150 MHz</button>
+          <button type="button" data-band="500" aria-pressed="true">1~500 MHz</button>
+        </div>
       </div>
-      <aside class="plot-aside">
-        <h3 id="param-heading"></h3>
-        <p id="param-desc"></p>
-        <div class="mini-callout" id="param-status"></div>
-      </aside>
+      <div class="reading">
+        <figure>
+          <div id="s2r-legend"></div>
+          <svg id="s2r-plot" role="group" aria-label="주파수에 따른 빈 지그 응답"></svg>
+          <div class="tools freq" role="group" aria-label="주파수 선택 (MHz)">
+            <button type="button" data-freq="30" aria-label="30 MHz" aria-pressed="false">30</button>
+            <button type="button" data-freq="60" aria-label="60.439 MHz" aria-pressed="false">≈60</button>
+            <button type="button" data-freq="100" aria-label="100 MHz" aria-pressed="false">100</button>
+            <button type="button" data-freq="150" aria-label="150 MHz" aria-pressed="true">150</button>
+            <button type="button" data-freq="300" aria-label="300 MHz" aria-pressed="false" hidden>300</button>
+            <button type="button" data-freq="500" aria-label="500 MHz" aria-pressed="false" hidden>500</button>
+            <span>MHz</span>
+          </div>
+        </figure>
+        <div class="numbers">
+          <div id="s2r-metrics" aria-live="polite">
+            <h2 id="point"></h2>
+            <dl id="values"></dl>
+            <p id="param-desc"></p>
+          </div>
+        </div>
+      </div>
+      <p id="s2r-caption" aria-live="polite"></p>
     </div>
-
     <details class="detail">
-      <summary>저장된 빈 지그 9개 모델 변형 (100 / 300 / 500 MHz) · 원본 JSON</summary>
-      <p>격자·유전율·포트 론치·역방향 등 9개 빈 지그 변형(PEC/무손실)의 min–max 범위입니다. 측정 불확도나 실측 완료 사양이 아닙니다.</p>
+      <summary>초기 해석 모델 9종의 계산 범위</summary>
+      <p>격자, 유전율, 포트 형상과 구동 방향을 바꾼 무손실 모델의 최솟값과 최댓값입니다. 주 그래프와는 별도 계산입니다.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>MHz</th><th>S11 (dB)</th><th>S21 (dB)</th><th>K = I<sub>core</sub>/I<sub>out</sub> (dB)</th></tr></thead>
@@ -146,88 +154,30 @@
       <p><a href="results.json" download>9개 변형 수치 JSON 내려받기</a></p>
     </details>
   </section>
-
-  <section id="gap" class="sheet">
-    <div class="section-heading">
-      <div><p class="eyebrow">03 / 차이 원인 · 다음 측정</p><h2>실측과 시뮬레이션이 달라지는 세 지점</h2></div>
-      <span class="tag">풀 2포트 재측정으로 검증 예정</span>
+  <section id="bom">
+    <div class="line">
+      <h2>지그 한 대에 쓰는 부품</h2>
+      <a href="bom.csv?v=20261215-2" download>부품표 CSV ↓</a>
     </div>
-    <div class="gap-grid">
-      <article class="gap-card">
-        <span class="gap-tag">크기 손실 · |S21|</span>
-        <h3>도체·유전체·접속 손실</h3>
-        <p>1–150 MHz 실측은 openEMS보다 최대 <b>0.13 dB</b> 더 내려갔습니다. 해석이 PEC/무손실인 반면 실물은 구리 표피 손실, FR-4 <code>tan δ</code>, SMA·납땜 손실이 누적됩니다.</p>
-      </article>
-      <article class="gap-card">
-        <span class="gap-tag">위상 · ∠S21</span>
-        <h3>FR-4 ε<sub>r</sub>와 기준면 오프셋</h3>
-        <p>1–150 MHz 위상 차이는 최대 약 <b>14°</b>였습니다. 실제 기판 유전율(모델 4.3) 편차, 직각 SMA 내부 경로 근사, 교정 어댑터의 전기적 길이가 합쳐집니다.</p>
-      </article>
-      <article class="gap-card">
-        <span class="gap-tag">반사 · S11 / 대칭</span>
-        <h3>SMA 론치와 납땜 편차</h3>
-        <p>고주파 반사(<code>S11</code>)와 양방향 대칭(<code>S11 vs S22</code>)은 직각 SMA 솔더 필렛과 패드 기생 성분에 민감합니다. 1–500 MHz 풀 스윕으로 직접 대조할 항목입니다.</p>
-      </article>
-    </div>
-    <div class="next-plan">
-      <b>다음 실측 업데이트 계획</b>
-      <span>프로브 없이 빈 A03 단독으로 <strong>1–500 MHz 2포트 SOLT</strong> 후 정방향(<code>J1→J2</code>)·역방향(<code>J2→J1</code>) <code>.s2p</code>를 재측정해 <code>S11</code>·<code>S21</code>·위상·손실(<code>1 − |S11|² − |S21|²</code>) 전체를 이 페이지에 반영합니다.</span>
+    <table>
+      <thead><tr><th>품목</th><th>규격</th><th>수량</th></tr></thead>
+      <tbody>
+        <tr><th>평판 기판</th><td>A03 SMA R2 · 144 × 92.7 × 1.6 mm · 2층 FR-4</td><td>1장</td></tr>
+        <tr><th>SMA 단자</th><td>시험용 직각형 · Samtec SMA-J-P-H-RA-TH1</td><td>2개</td></tr>
+        <tr><th>고정 나사</th><td>PA66 · M3 × 12 mm</td><td>4개</td></tr>
+        <tr><th>육각 너트</th><td>PA66 · M3 · 04M030050HNDIN34814</td><td>4개</td></tr>
+      </tbody>
+    </table>
+    <p class="note">설계용 단자는 수직형(GCT RFPC-SMA28-F), 시험용은 직각형입니다.</p>
+    <div class="refs">
+      <a href="../rf-probe-bom/#E04">구매 수량과 배정 ↗</a>
+      <a href="bom.json?v=20261215-2" download>부품표 JSON ↓</a>
+      <a href="README.md">도면과 제작 근거 ↗</a>
     </div>
   </section>
-
-  <section id="bom" class="sheet">
-    <div class="section-heading">
-      <div><p class="eyebrow">04 / 제작 · 단품 BOM</p><h2>A03 지그 1대 구성</h2></div>
-      <a class="button" href="bom.csv" download>BOM CSV</a>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>품목</th><th>규격</th><th>수량</th><th>비고</th></tr></thead>
-        <tbody>
-          <tr><td>교정 PCB</td><td>Fixture A03 SMA R2 · 144 × 92.7 × 1.6 mm · 2층 FR-4</td><td>1장</td><td>설계 원본 기준</td></tr>
-          <tr><td>IN / OUT SMA</td><td>설계: GCT RFPC-SMA28-F / 현물 실장: Samtec 직각 SMA</td><td>2개</td><td>직각·수직 ΔS21 ≤ 0.003 dB (≤150 MHz)</td></tr>
-          <tr><td>고정 나사</td><td>PA66 M3 × 12 mm</td><td>4개</td><td>비금속 고정</td></tr>
-          <tr><td>고정 날개너트</td><td>PA66 M3</td><td>4개</td><td>비금속 고정</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="sub-links">
-      <a href="bom.json" download>BOM JSON</a>
-      <a href="sources.json">원본 해시</a>
-      <a href="board-source.json">PCB 추출 근거</a>
-    </div>
-  </section>
-
-  <section class="related" aria-label="관련 ATLAS 보고서">
-    <a href="../rf-probe-resonance/">
-      <span>프로브 결합 · 원인 추적</span>
-      <h3>왜 합치면 75 MHz에서 튈까</h3>
-      <p>지그·프로브 결합 시 75–79 MHz 굴곡과 동축 외피 귀환 검증</p>
-      <b>추적 보고서 →</b>
-    </a>
-    <a href="../rf-current-probe/">
-      <span>센서 · 3D 조립</span>
-      <h3>RF 전류 프로브</h3>
-      <p>분할 코어·권선·하우징 3D 조립과 프로브 사용법</p>
-      <b>프로브 문서 →</b>
-    </a>
-    <a href="../ethernet-vna-fixture/">
-      <span>케이블 측정 · 별도 경로</span>
-      <h3>VNA 케이블 지그 · SMA↔Ethernet</h3>
-      <p>발룬 보드 기반 이더넷 페어 반사·전달 평가</p>
-      <b>이더넷 지그 →</b>
-    </a>
-  </section>
+  <a class="next" href="../vna-fixture-check/"><span>다음 · 실물 점검</span><strong>빈 지그 실측과 해석 비교 →</strong></a>
 </main>
-
-<footer>
-  <a href="../../">← ATLAS</a>
-  <span>평판 교정지그 · Fixture A03 · 2026.12.07</span>
-</footer>
-
-<noscript><p class="noscript">PCB 동박 강조와 Sim→Real 그래프 조작에는 JavaScript가 필요합니다.</p></noscript>
-<script src="board-data.js?v=20260923-1"></script>
-<script src="sim-curves.js?v=20261207-1"></script>
-<script src="app.js?v=20261207-1"></script>
+<footer><a href="../../?project=rf-probe">← RF 흐름도</a><a href="#top">맨 위로 ↑</a></footer>
+<noscript>기판에서 신호와 귀환 경로를 보려면 JavaScript가 필요합니다.</noscript>
 </body>
 </html>

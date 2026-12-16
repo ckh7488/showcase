@@ -8,14 +8,18 @@
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="../../">R5 <span>B25</span></a>
+  <a class="brand" href="../../guide/">R5 <span>B25</span></a>
   <nav aria-label="보기 선택">
     <a href="../../demo/">구동</a><a href="../../assembly/">조립</a>
     <a href="../../wiring/diagram/">배선도</a><a href="../../guide/" aria-current="page">문서</a>
   </nav>
 </header>
 <main class="container guide">
-  <div class="guide-header"><nav class="guide-nav" aria-label="제작"><a href="../../guide/start/">제작 순서</a><a href="../../guide/print/">출력과 후가공</a><a href="../../guide/before/">먼저 살 부품</a><a href="../../guide/gauge/">맞춤 게이지</a><a href="../../guide/after/">시험 뒤 살 부품</a><a href="../../guide/assembly/">조립 절차</a></nav><nav class="guide-nav" aria-label="통전·구동"><a href="../../guide/electronics/">A5 발주·첫 통전</a><a href="../../guide/service/">J2 잠금·정비</a><a href="../../guide/control/">구동과 보정</a><a href="../../guide/bench/" aria-current="page">실물 시험</a><a href="../../guide/records/">검수 기록</a></nav><nav class="guide-nav" aria-label="판정과 기준"><a href="../../guide/status/">검사 결과와 범위</a><a href="../../guide/intent/">사람 요구사항</a><a href="../../guide/conditions/">검사 조건</a><a href="../../guide/requirements/">동작 인수 기준</a></nav></div>
+  <div class="edition"><p><strong>이전 설계 · B25</strong> 18판·57점과 A5 배선 기준입니다. V2의 조립 순서와 제어값은 달라졌습니다.</p><a href="../../#limits">V2 제작 검토 ↗</a></div>
+  <div class="guide-tools">
+    <details><summary>B25 문서 목록</summary><nav class="guide-pages" aria-label="B25 자료"><div><h3>제작</h3><a href="../../guide/start/">제작 순서</a><a href="../../guide/print/">출력과 후가공</a><a href="../../guide/before/">먼저 살 부품</a><a href="../../guide/gauge/">맞춤 게이지</a><a href="../../guide/after/">시험 뒤 살 부품</a><a href="../../guide/assembly/">조립 절차</a></div><div><h3>통전·구동</h3><a href="../../guide/electronics/">A5 발주·첫 통전</a><a href="../../guide/service/">J2 잠금·정비</a><a href="../../guide/control/">구동과 보정</a><a href="../../guide/bench/" aria-current="page">실물 시험</a><a href="../../guide/records/">검수 기록</a></div><div><h3>판정과 기준</h3><a href="../../guide/status/">검사 결과와 범위</a><a href="../../guide/intent/">사람 요구사항</a><a href="../../guide/conditions/">검사 조건</a><a href="../../guide/requirements/">동작 인수 기준</a></div></nav></details>
+    <details><summary>이 글의 목차</summary><nav class="guide-pages local-sections" aria-label="이 글의 목차"><a href="#b25-실물-시험">B25 실물 시험</a><a href="#b22b24-시험-절차-기록">B22–B24 시험 절차 기록</a></nav></details>
+  </div>
   <article><h1 id="r5-실물-시험">R5 실물 시험</h1>
 <h2 id="b25-실물-시험">B25 실물 시험</h2>
 <p>시험에 쓴 B25 CAD의 SHA-256, 출력 3MF와 출력 조건, 실제 부품, 카메라 선과 A5 허브, 펌웨어와 실측 <code>Calibration.h</code>를 식별합니다. 결과는 시험한 사람이 <a href="../../guide/records/">검수 기록 형식</a>에 따라 남깁니다. <a href="../../guide/conditions/">고정 검사 조건</a> · <a href="../../guide/assembly/">B25 조립</a></p>
@@ -189,7 +193,7 @@
 <p>실제 출력물과 구매품으로 배선과 모든 체결을 끝까지 조립합니다. 전원을 끄고 뒤쪽 케이블 덮개와 하부 보드 덮개의 나사를 각각 전부 뺍니다. 두 덮개를 다시 닫을 때까지 너트가 제자리에 남는지 확인합니다. 일반 육각렌치와 스패너·소켓으로 체결부에 닿는지, 케이블이 눌리지 않고 커넥터가 끝까지 들어가는지도 봅니다.</p>
 <p><code>P08.json</code>에 사용한 공구와 걸림이 있었던 단계를 기록합니다. 합격 기록에는 전체 조립 완료 <code>full_assembly: true</code>, 절차서에 없던 추가 가공 횟수 <code>unplanned_rework_count: 0</code>, 너트가 남은 덮개 목록 <code>retained_nut_covers: ["rear-cable", "bottom-board"]</code>를 적습니다. B24의 목 체결부는 조립에 앞서 양방향 하중 및 유격 시험도 수행합니다. <a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/mechanical/revisions/b24/assembly.md">B24 조립 순서</a> · <a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/mechanical/revisions/b24/pitch-coupler.md">목 체결부 시험</a></p>
 </article>
-  <footer class="guide-footer"><a href="https://github.com/ckh7488/head/tree/670bf00821622ae8154d403bdf18999c5263ffa5">이 안내의 저장소 버전</a></footer>
+  <footer class="guide-footer"><a href="../../guide/">B25 제작 순서</a> · <a href="../../">V2 설계와 제작 검토</a> · <a href="https://github.com/ckh7488/head/tree/670bf00821622ae8154d403bdf18999c5263ffa5">이 안내의 저장소 버전</a></footer>
 </main>
 </body>
 </html>

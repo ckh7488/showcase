@@ -8,7 +8,7 @@
     {
       "id": "E03",
       "name": "Fixture A03 PCB",
-      "mpn": "RFCP_Fixture_Flat_A03_DRAFT",
+      "mpn": "RFCP_Fixture_Flat_A03_SMA_R2_DRAFT",
       "spec": "144 x 92.7 x 1.6 mm; FR4 2-layer",
       "quantity_per_fixture": 1,
       "unit": "board",
@@ -22,7 +22,7 @@
       "spec": "SMA female THT",
       "quantity_per_fixture": 2,
       "unit": "piece",
-      "note": "2 of the 3 E04 connectors in RF integrated BOM; 1 is for head"
+      "note": "Two of three design positions. Four GCT received. Two Samtec SMA-J-P-H-RA-TH1 selected from a separate lot for the fixture test. Confirm mounted parts per run."
     },
     {
       "id": "F13",
@@ -36,13 +36,13 @@
     },
     {
       "id": "F14",
-      "name": "Fixture wing nut",
-      "manufacturer": "Kang Yang",
-      "mpn": "SMO-3(N)",
-      "spec": "PA66 M3",
+      "name": "Fixture hex nut",
+      "manufacturer": "Essentra",
+      "mpn": "04M030050HNDIN34814",
+      "spec": "PA66 M3 x 0.5 mm",
       "quantity_per_fixture": 4,
       "unit": "piece",
-      "note": "RF integrated BOM F14"
+      "note": "RF integrated BOM F14, same part as F04. Do not double-count purchases."
     }
   ],
   "shared_equipment": [
@@ -51,11 +51,12 @@
     "compatible SOLT standards",
     "one external 50 ohm working load",
     "probe under calibration",
-    "BaseCenter A14 support (P05)"
+    "BaseCenter A19 support (P05)"
   ],
   "consumables": [
     "solder",
     "flux",
     "cleaning supplies"
-  ]
+  ],
+  "sourceCommit": "2a78b3e84ad9f5ba41dde81403b184abee7a1a67"
 }

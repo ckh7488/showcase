@@ -8,15 +8,19 @@
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="../../">R5 <span>B25</span></a>
+  <a class="brand" href="../../guide/">R5 <span>B25</span></a>
   <nav aria-label="보기 선택">
     <a href="../../demo/">구동</a><a href="../../assembly/">조립</a>
     <a href="../../wiring/diagram/">배선도</a><a href="../../guide/" aria-current="page">문서</a>
   </nav>
 </header>
 <main class="container guide">
-  <div class="guide-header"><nav class="guide-nav" aria-label="제작"><a href="../../guide/start/">제작 순서</a><a href="../../guide/print/">출력과 후가공</a><a href="../../guide/before/">먼저 살 부품</a><a href="../../guide/gauge/">맞춤 게이지</a><a href="../../guide/after/">시험 뒤 살 부품</a><a href="../../guide/assembly/">조립 절차</a></nav><nav class="guide-nav" aria-label="통전·구동"><a href="../../guide/electronics/">A5 발주·첫 통전</a><a href="../../guide/service/">J2 잠금·정비</a><a href="../../guide/control/">구동과 보정</a><a href="../../guide/bench/">실물 시험</a><a href="../../guide/records/">검수 기록</a></nav><nav class="guide-nav" aria-label="판정과 기준"><a href="../../guide/status/">검사 결과와 범위</a><a href="../../guide/intent/">사람 요구사항</a><a href="../../guide/conditions/">검사 조건</a><a href="../../guide/requirements/" aria-current="page">동작 인수 기준</a></nav></div>
-  <article><h1 id="r5-인수-기준-2층-동작검증-스펙">R5 인수 기준 (2층 동작·검증 스펙)</h1>
+  <div class="edition"><p><strong>이전 설계 · B25</strong> 18판·57점과 A5 배선 기준입니다. V2의 조립 순서와 제어값은 달라졌습니다.</p><a href="../../#limits">V2 제작 검토 ↗</a></div>
+  <div class="guide-tools">
+    <details><summary>B25 문서 목록</summary><nav class="guide-pages" aria-label="B25 자료"><div><h3>제작</h3><a href="../../guide/start/">제작 순서</a><a href="../../guide/print/">출력과 후가공</a><a href="../../guide/before/">먼저 살 부품</a><a href="../../guide/gauge/">맞춤 게이지</a><a href="../../guide/after/">시험 뒤 살 부품</a><a href="../../guide/assembly/">조립 절차</a></div><div><h3>통전·구동</h3><a href="../../guide/electronics/">A5 발주·첫 통전</a><a href="../../guide/service/">J2 잠금·정비</a><a href="../../guide/control/">구동과 보정</a><a href="../../guide/bench/">실물 시험</a><a href="../../guide/records/">검수 기록</a></div><div><h3>판정과 기준</h3><a href="../../guide/status/">검사 결과와 범위</a><a href="../../guide/intent/">사람 요구사항</a><a href="../../guide/conditions/">검사 조건</a><a href="../../guide/requirements/" aria-current="page">동작 인수 기준</a></div></nav></details>
+    <details><summary>이 글의 목차</summary><nav class="guide-pages local-sections" aria-label="이 글의 목차"><a href="#b25-인수-검사">B25 인수 검사</a><a href="#동작-장면">동작 장면</a><a href="#조립과-움직임">조립과 움직임</a></nav></details>
+  </div>
+  <article><h1 id="r5-인수-기준-2층-동작검증-스펙">동작과 검수 기준</h1>
 <p><a href="../../guide/intent/">1층 사용자 요구사항</a>, <a href="../../guide/conditions/">2층 고정 검사 조건</a>과 <a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/spec/criteria.toml">장면 수치 기준</a>을 B25의 CAD, 펌웨어와 실물에 적용합니다. 하드웨어 없이 모형을 확인하고, A5 첫 통전과 한 축 구동을 거쳐 P01–P08을 기록합니다. <a href="../../guide/control/">제어 설정</a> · <a href="../../guide/bench/#b25-실물-시험">실물 시험</a></p>
 <h2 id="b25-인수-검사">B25 인수 검사</h2>
 <p>저장소 루트에서 Python 3.11 이상으로 실행합니다.</p>
@@ -105,7 +109,7 @@
 <p><a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/spec/mechanisms.md">M01~M09 기구 기준</a>은 힘이 전달되는 경로를 확인합니다. M07에서 눈꺼풀 링크의 힘 전달각이 40° 미만이면 고정 조건 5·8절의 토크 한도와 P03 실물 50회 걸림 0회를 모두 확인합니다. <a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/spec/records/M07.md#b25-눈꺼풀">B25 M07</a> · <a href="../../guide/bench/#b25-실물-시험">B25 P01–P08</a></p>
 <p>실물에서 새 문제가 나오면 관찰 결과와 재현 조건을 남기고, 다음 설계에서 같은 문제가 걸리도록 측정 가능한 검사로 추가합니다.</p>
 </article>
-  <footer class="guide-footer"><a href="https://github.com/ckh7488/head/tree/670bf00821622ae8154d403bdf18999c5263ffa5">이 안내의 저장소 버전</a></footer>
+  <footer class="guide-footer"><a href="../../guide/">B25 제작 순서</a> · <a href="../../">V2 설계와 제작 검토</a> · <a href="https://github.com/ckh7488/head/tree/670bf00821622ae8154d403bdf18999c5263ffa5">이 안내의 저장소 버전</a></footer>
 </main>
 </body>
 </html>

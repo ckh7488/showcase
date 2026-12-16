@@ -8,14 +8,18 @@
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="../../">R5 <span>B25</span></a>
+  <a class="brand" href="../../guide/">R5 <span>B25</span></a>
   <nav aria-label="보기 선택">
     <a href="../../demo/">구동</a><a href="../../assembly/">조립</a>
     <a href="../../wiring/diagram/">배선도</a><a href="../../guide/" aria-current="page">문서</a>
   </nav>
 </header>
 <main class="container guide">
-  <div class="guide-header"><nav class="guide-nav" aria-label="제작"><a href="../../guide/start/">제작 순서</a><a href="../../guide/print/">출력과 후가공</a><a href="../../guide/before/">먼저 살 부품</a><a href="../../guide/gauge/">맞춤 게이지</a><a href="../../guide/after/">시험 뒤 살 부품</a><a href="../../guide/assembly/">조립 절차</a></nav><nav class="guide-nav" aria-label="통전·구동"><a href="../../guide/electronics/">A5 발주·첫 통전</a><a href="../../guide/service/" aria-current="page">J2 잠금·정비</a><a href="../../guide/control/">구동과 보정</a><a href="../../guide/bench/">실물 시험</a><a href="../../guide/records/">검수 기록</a></nav><nav class="guide-nav" aria-label="판정과 기준"><a href="../../guide/status/">검사 결과와 범위</a><a href="../../guide/intent/">사람 요구사항</a><a href="../../guide/conditions/">검사 조건</a><a href="../../guide/requirements/">동작 인수 기준</a></nav></div>
+  <div class="edition"><p><strong>이전 설계 · B25</strong> 18판·57점과 A5 배선 기준입니다. V2의 조립 순서와 제어값은 달라졌습니다.</p><a href="../../#limits">V2 제작 검토 ↗</a></div>
+  <div class="guide-tools">
+    <details><summary>B25 문서 목록</summary><nav class="guide-pages" aria-label="B25 자료"><div><h3>제작</h3><a href="../../guide/start/">제작 순서</a><a href="../../guide/print/">출력과 후가공</a><a href="../../guide/before/">먼저 살 부품</a><a href="../../guide/gauge/">맞춤 게이지</a><a href="../../guide/after/">시험 뒤 살 부품</a><a href="../../guide/assembly/">조립 절차</a></div><div><h3>통전·구동</h3><a href="../../guide/electronics/">A5 발주·첫 통전</a><a href="../../guide/service/" aria-current="page">J2 잠금·정비</a><a href="../../guide/control/">구동과 보정</a><a href="../../guide/bench/">실물 시험</a><a href="../../guide/records/">검수 기록</a></div><div><h3>판정과 기준</h3><a href="../../guide/status/">검사 결과와 범위</a><a href="../../guide/intent/">사람 요구사항</a><a href="../../guide/conditions/">검사 조건</a><a href="../../guide/requirements/">동작 인수 기준</a></div></nav></details>
+    <details><summary>이 글의 목차</summary><nav class="guide-pages local-sections" aria-label="이 글의 목차"><a href="#첫-통전-전-잠금">첫 통전 전 잠금</a><a href="#형상과-정비-순서">형상과 정비 순서</a><a href="#결선과-남은-검증">결선과 남은 검증</a><a href="#freecad-재현">FreeCAD 재현</a></nav></details>
+  </div>
   <article><h1 id="b25-j2-정비-분리">B25 J2 정비 분리</h1>
 <p>12 V는 외부 XT60 <code>12 V IN</code>에서 WAGO 두 개와 뒤 고정 XT60E-F·가동 XT60U-M의 <code>12 V SERVICE</code>를 거쳐 내부 J2로 들어옵니다. 작업대에서 A5 허브와 하부 덮개를 받치고, 첫 통전 전에 내부 J2를 잠급니다. 하부 덮개를 닫고 열 때는 받침 뒤 <code>12 V SERVICE</code>에서 두 극을 함께 분리합니다. <a href="../../guide/assembly/#전원-커넥터와-배선">B25 조립과 첫 통전</a> · <a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/mechanical/revisions/b25/j2-supply-delta.md">고정 공급선</a></p>
 <h2 id="첫-통전-전-잠금">첫 통전 전 잠금</h2>
@@ -45,7 +49,7 @@
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  mechanical/revisions/b25/R5-B25-Assembly.FCStd</span></code></pre></div>
 <p>초기 A3 정비 시안의 FreeCAD 실행법, 기존 Phoenix J2 접점 배치 및 후속 리드 검토는 개정 이력에 있습니다. A4 정비 리드의 39개 자세와 0–30 mm 연속 하강은 A4 검사 기록을 확인합니다. <a href="https://github.com/ckh7488/head/blob/2409cd6e3ec71df7926d2c4aa69efd1665a79e83/mechanical/revisions/b25/j2-disconnect.md#freecad-재현">초기 시안과 재현 명령</a> · <a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/mechanical/revisions/b25/j2-disconnect.json">초기 실행 결과</a> · <a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/mechanical/revisions/b25/j2-pigtail.md">후속 A3 시안</a> · <a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/mechanical/revisions/b25/a4-supply-recheck.json">A4 배선 검사</a></p>
 </article>
-  <footer class="guide-footer"><a href="https://github.com/ckh7488/head/tree/670bf00821622ae8154d403bdf18999c5263ffa5">이 안내의 저장소 버전</a></footer>
+  <footer class="guide-footer"><a href="../../guide/">B25 제작 순서</a> · <a href="../../">V2 설계와 제작 검토</a> · <a href="https://github.com/ckh7488/head/tree/670bf00821622ae8154d403bdf18999c5263ffa5">이 안내의 저장소 버전</a></footer>
 </main>
 </body>
 </html>

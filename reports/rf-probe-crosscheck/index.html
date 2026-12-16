@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전류 프로브 교차검증 계획 | ATLAS</title>
+  <meta name="description" content="교정지그를 빼고 짧은 전선에 신호를 흘립니다. 스코프 두 채널에서 얻은 전류 추정값을 비교하는 1~3 MHz 시험안입니다.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/theme.v1.css">
+  <link rel="stylesheet" href="report.css">
+  <script defer src="wiring.js"></script>
+  <script defer src="compare.js"></script>
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="vendor/OrbitControls.js"></script>
+  <script defer src="head.js"></script>
+  <script defer src="model.js"></script>
+</head>
+<body id="top">
+<header>
+  <div class="bar">
+    <a href="../../" aria-label="ATLAS 라이브러리로 돌아가기">← ATLAS</a>
+    <a class="project" href="../../?project=rf-probe">RF 전류 프로브</a>
+    <nav aria-label="목차"><a href="#setup">결선</a><a href="#wire">전선 위치</a><a href="#compare">전류 비교</a></nav>
+  </div>
+</header>
+<main>
+  <section id="setup">
+    <div class="meta">2026. 12. 16 <span>시험 제안 · 실측 전</span></div>
+    <h1>전류 프로브 교차검증 계획</h1>
+    <p class="lead">평판 지그에서 구한 감도가 <strong>일반 전선에서도 맞는지</strong> 스코프 두 채널로 동시에 확인한다.</p>
+    <figure class="panel bench" data-focus="both">
+      <div class="tools">
+        <div class="choices" role="group" aria-label="결선 강조">
+          <button data-path="both" aria-pressed="true">전체 결선</button>
+          <button data-path="one" aria-pressed="false">CH1 · 프로브</button>
+          <button data-path="two" aria-pressed="false">CH2 · 기준</button>
+        </div>
+        <span>결선 개념도 · 1 / 2 / 3 MHz 순서로 시험</span>
+      </div>
+      <div id="diagram"></div>
+      <figcaption id="wiringNote" aria-live="polite">신호선만 코어 안으로 통과시킨다. 귀환선은 밖으로 돌린다.</figcaption>
+    </figure>
+    <div class="why">
+      <div><b>지그를 빼는 이유</b><p>같은 지그로는 지그 자체의 오차를 찾기 어렵다. 실제 케이블에서 <a href="../rf-probe-use/">회전과 정지의 차이</a>가 컸던 1~3 MHz부터 비교한다.</p></div>
+      <div class="observed">
+        <a href="../rf-probe-resonance/#scope">이전 실측 · 74.10 MHz에서 75.75 MHz로 변경 ↗</a>
+        <div><span>VNA 전달 <b>+3.69 dB</b></span><span>스코프 기본파 <b>−0.03 dB</b></span></div>
+        <small>수신 경로에 따라 변화 폭이 달랐다. 75 MHz 부근은 별도 검증이 필요하다.</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="wire">
+    <div class="meta">01　전선 위치</div>
+    <h2>코어 안에 들어가는 선을 바꾼다</h2>
+    <p class="sub">프로브는 구멍을 지나는 전류를 방향까지 합쳐 읽는다. 같은 크기의 전류가 반대로 지나면 합은 0이다.</p>
+    <div class="panel">
+      <div class="tools">
+        <div class="choices" role="group" aria-label="코어를 지나는 전선">
+          <button data-mode="center" aria-pressed="true">중앙</button>
+          <button data-mode="edge" aria-pressed="false">가장자리</button>
+          <button data-mode="outside" aria-pressed="false">코어 밖</button>
+          <button data-mode="pair" aria-pressed="false">왕복</button>
+        </div>
+        <span class="key"><i></i>신호선<i></i>귀환선</span>
+      </div>
+      <div class="cut">
+        <div class="scene">
+          <div id="model"><img src="center.png" alt="코어의 구멍을 따라 신호선이 지나고 귀환선은 코어 밖으로 돌아가는 설계 모형"></div>
+          <div class="modelBar"><span id="how">설계 3D · 배선은 개념도</span><button id="home" hidden>시점 초기화</button></div>
+        </div>
+        <div class="modeCopy">
+          <svg viewBox="0 0 250 152" class="end" role="img" aria-label="코어 정면. 점은 앞으로 나오는 전류, 가위표는 뒤로 들어가는 전류">
+            <circle cx="125" cy="87" r="46" fill="none" stroke="var(--sc-ink)" stroke-width="25"/>
+            <path d="M61 87h34m60 0h34" stroke="var(--sc-surface)" stroke-width="2"/>
+            <g id="go"><circle r="10" fill="var(--signal)"/><circle r="3.6" fill="white"/></g>
+            <g id="back"><circle r="10" fill="var(--return)"/><path d="M-4-4L4 4M-4 4L4-4" stroke="white" stroke-width="2.5"/></g>
+          </svg>
+          <div class="direction"><span>⊙ 앞쪽으로</span><span>⊗ 뒤쪽으로</span></div>
+          <div aria-live="polite"><h3 id="testTitle">중앙에서 기준값 기록</h3><p id="testText">전류를 비교한 뒤 코어를 완전히 열고 같은 자리에 다시 닫는다. 5회 이상 반복한다.</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="guard"><b>공통 접지 주의</b>　전류 일부가 동축 외피로 돌아가면 두 선의 전류가 달라진다. 이때 남은 출력을 프로브 오차로 단정할 수 없다.</p>
+  </section>
+
+  <section id="compare">
+    <div class="meta">02　전류 비교</div>
+    <h2>두 채널이 가리키는 전류의 차이</h2>
+    <p class="sub">중앙 통과 · 1 MHz 기본파의 실효값(RMS) · 두 채널 모두 DC 결합, 내부 50 Ω</p>
+    <div class="panel calculator">
+      <div class="tools">
+        <strong id="case" role="status">계산 예시 · 가정값</strong>
+        <button type="button" id="reset">예시 복원</button>
+      </div>
+      <div class="numbers">
+        <div class="channel ch1">
+          <h3>CH1　프로브로 추정한 전류</h3>
+          <div class="row">
+            <label>프로브 경로 전압<span><input id="v1" type="number" min="0" step="any" value="1.90" aria-label="CH1 기본파 전압 밀리볼트"> mV</span></label>
+            <b>÷</b>
+            <label>전체 경로 감도<span><input id="gain" type="number" min="0" step="any" value="2.00" aria-label="전체 경로 감도 밀리볼트 매 밀리암페어"> mV/mA</span></label>
+          </div>
+          <output id="i1" for="v1 gain">0.950 mA</output>
+          <p>평판 지그에서 미리 구한 감도를 쓴다. 10 dB 감쇠기와 동축, CH1을 포함하므로 감쇠량을 다시 더하지 않는다.</p>
+        </div>
+        <div class="channel ch2">
+          <h3>CH2　기준 전류 추정</h3>
+          <div class="row">
+            <label>종단 전압<span><input id="v2" type="number" min="0" step="any" value="50.00" aria-label="CH2 기본파 전압 밀리볼트"> mV</span></label>
+            <b>÷</b>
+            <label>입력 저항<span class="fixed">50 Ω</span></label>
+          </div>
+          <output id="i2" for="v2">1.000 mA</output>
+          <p>CH2 입력이 50 Ω에 가깝고 코어를 지난 전류가 그대로 CH2에 도달할 때의 근사값이다.</p>
+        </div>
+      </div>
+      <div class="gauge">
+        <div class="reading" aria-live="polite"><b id="difference"></b><span id="ratio"></span></div>
+        <div class="ruler" aria-hidden="true">
+          <div class="target"></div><div id="pin"></div>
+          <div class="axis"><span>−4</span><span>−2</span><span>0</span><span>+2</span><span>+4 dB</span></div>
+        </div>
+        <p id="assessment">음영은 ±2 dB 설계 목표다. 기준 전류 오차를 확인해야 정확도를 판단할 수 있다.</p>
+      </div>
+    </div>
+    <div class="bottom"><p><b>첫 시험은 1 MHz부터.</b>　저출력 신호원만 사용한다. 송신을 끄고 결선을 바꾼다. 보호접지는 유지한다.</p>
+    <a href="bench.csv" download="probe-crosscheck.csv">시험 기록지 CSV ↓</a></div>
+  </section>
+</main>
+<footer><a href="basis.md">계산식 · 결선 조건 · 근거 ↗</a><a href="#top">맨 위로 ↑</a></footer>
+</body>
+</html>

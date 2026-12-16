@@ -1,0 +1,67 @@
+.explorer{background:white;border:var(--line);border-radius:var(--sc-radius);margin-top:22px}
+.controls,.explorer .tools,#s2r-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.controls{justify-content:space-between;padding:18px 22px;border-bottom:var(--line);gap:12px}
+.reading{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(286px,1fr)}
+#simulation figure,.numbers{padding:22px;min-width:0}
+#s2r-legend{font-size:14px;gap:8px 20px;font-weight:600;min-height:25px}
+.ra{--trace:var(--sc-accent);--type:solid}
+.vt{--trace:var(--sc-phy);--type:dashed}
+#s2r-legend span:before,#values dt:before{content:"";display:inline-block;vertical-align:middle;width:21px;border-top:3px var(--type) var(--trace);margin-right:7px}
+#s2r-plot{display:block;width:100%;margin:8px 0 13px;overflow:visible}
+#s2r-plot text{font:13px var(--sc-font);fill:var(--sc-muted)}
+#s2r-plot text.selected{fill:var(--sc-accent);font-weight:700}
+#s2r-plot g{cursor:pointer}
+#s2r-plot g:hover circle,#s2r-plot g:focus-visible circle{stroke-width:3.5}
+.freq{justify-content:center;color:var(--sc-muted);font-size:14px}
+.freq button{padding:5px 12px;min-width:52px;min-height:34px;color:var(--sc-ink)}
+.freq button[aria-pressed=true]{color:white}
+.numbers{border-left:var(--line);display:flex;flex-direction:column;gap:18px;justify-content:center}
+.numbers h2{font-size:26px;margin-bottom:12px}
+#values div{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;padding:10px 0;border-bottom:var(--line)}
+#values dt{font-size:14px}
+#values dd{font-weight:700;font-size:18px;white-space:nowrap}
+#values .delta{border:0;color:var(--sc-accent);font-weight:700}
+#values .delta #values dt:before,#values .delta dd{font-size:21px}
+#param-desc{font-size:15px;margin-top:14px;color:var(--sc-ink)}
+#s2r-caption{border-top:var(--line);font-size:14px;color:var(--sc-muted);padding:12px 22px}
+details{font-size:14px;margin-top:16px}
+summary{color:var(--sc-accent);cursor:pointer;font-weight:700}
+details p{margin:10px 0}
+.table-wrap{overflow:auto}
+.table-wrap table{white-space:nowrap}
+@media(max-width:860px){
+  .reading{grid-template-columns:minmax(0,1fr)}
+  .numbers{border-left:0;border-top:var(--line);gap:12px}
+  #s2r-metrics{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+  #values{grid-row:1/3;grid-column:2}
+  .numbers h2{margin:0}
+}
+@media(max-width:620px){
+  .controls,#simulation figure,.numbers,#s2r-caption{padding:14px}
+  .controls{flex-direction:column;align-items:stretch}
+  .explorer .tools{gap:5px}
+  .explorer .tools button{flex:1;padding:6px 3px}
+  .freq button{min-width:30px;padding-inline:1px}
+  #s2r-plot text{font-size:11px}
+  #s2r-legend{gap:5px 12px;font-size:12px}
+  #s2r-legend span:before{width:14px;margin-right:4px}
+  #s2r-metrics{display:block}
+  #values div{padding:6px 0}
+  #values dd,#values .delta dd{font-size:17px}
+  .numbers h2{font-size:21px;margin-bottom:6px}
+  #param-desc{font-size:14px;margin-top:8px}
+    }
+@media(max-width:379px){
+  .explorer .tools:first-child{display:grid;grid-template-columns:1fr 1fr}
+  .controls,#simulation figure,.numbers,#s2r-caption{padding:11px}
+  #s2r-legend{gap:6px}
+}
+
+#simulation h2{margin:5px 0 10px}
+#simulation figure{align-self:center}
+#simulation .numbers{align-self:stretch}
+#simulation .tools{margin-top:0}
+#simulation .freq{margin-top:10px}
+#simulation .numbers p{font-size:15px}
+#simulation .label{margin-bottom:5px}
+@media(max-width:370px){nav{gap:6px}nav a{font-size:11px}.brand{padding-right:3px}}

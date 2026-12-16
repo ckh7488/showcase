@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>이더넷 발룬 보드 실측 · B-RJ2 | ATLAS</title>
+  <meta name="description" content="랜선 양 끝에 B-RJ2 보드를 연결해 네 쌍의 전달 손실을 측정했습니다. D쌍의 재납땜 전후와 A쌍의 랜선 교체 전후를 비교합니다.">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/theme.v1.css">
+  <link rel="stylesheet" href="report.css">
+  <script defer src="sweeps.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="문서 이동">
+    <a class="brand" href="../../">← ATLAS</a>
+    <a href="../../?project=rf-probe">RF 흐름도</a>
+    <a class="push" href="../ethernet-vna-fixture/">발룬 보드 설계 ↗</a>
+  </nav>
+</header>
+<main>
+  <p class="label">실물 점검　/　B-RJ2　·　2026. 10. 22</p>
+  <h1>이더넷 발룬 보드 실측</h1>
+  <p class="lead">랜선 양 끝에 발룬 보드를 연결했습니다. 재납땜 후 D쌍의 100 MHz 손실이 <b>30.886&nbsp;dB</b>에서 <b>1.314&nbsp;dB</b>로 줄었습니다.</p>
+  <article id="panel">
+    <div class="cases" role="group" aria-label="시험 선택">
+      <button data-case="solder">D쌍 · 재납땜</button>
+      <button data-case="cable">A쌍 · 랜선 교체</button>
+      <button data-case="pairs">B·C쌍 · 비교</button>
+      <button data-case="fext">D → C · 누화</button>
+    </div>
+    <div class="path" id="path"></div>
+    <div class="grid">
+      <div>
+        <h2 id="metric"></h2>
+        <div id="runs" role="group" aria-label="주파수별로 볼 측정 선택"></div>
+        <small id="scale"></small>
+      </div>
+      <figure>
+        <figcaption id="legend"></figcaption>
+        <svg id="plot" role="img"></svg>
+      </figure>
+    </div>
+    <p class="result" id="result" aria-live="polite"></p>
+  </article>
+  <p class="note">보드 두 장과 랜선, 어댑터를 함께 측정해 설계 편의 보드 한 장 해석과 직접 비교할 수 없습니다. 임시 SOLT 교정을 사용해 랜선의 규격 적합성은 판단하지 않았습니다.</p>
+  <div class="refs">
+    <a href="at_100MHz.csv" download>100 MHz 측정값 13건 ↓</a>
+    <a href="https://github.com/ckh7488/rf_current_probe/tree/4028d78b1ad690d71b36f915cca259af8fec1c29/measurements/bench-2026/ethernet">원본과 결선 기록 ↗</a>
+  </div>
+  <a class="next" href="../vna-fixture-check/"><span>다음 실물 점검　/　10. 28</span><strong>평판 지그 실측 →</strong></a>
+</main>
+<footer><a href="../ethernet-vna-fixture/">← 발룬 보드 설계</a><a href="../../?project=rf-probe">RF 흐름도</a></footer>
+</body>
+</html>

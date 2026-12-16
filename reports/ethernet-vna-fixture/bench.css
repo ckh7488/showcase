@@ -1,0 +1,48 @@
+.follow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin:24px 0}
+.follow a{font-size:14px;color:var(--sc-accent);font-weight:700;text-decoration:none}
+.follow a:hover{text-decoration:underline;text-underline-offset:4px}
+.follow .next-link{border:1px solid var(--sc-line);padding:15px 18px;background:var(--sc-accent-soft);border-radius:var(--sc-radius);font-size:16px}
+.top nav a:last-child{color:var(--sc-accent);font-weight:700}
+@media(max-width:620px){.top nav{flex-basis:100%;justify-content:space-between}.follow .next-link{font-size:14px}}
+
+body{word-break:keep-all}
+main{max-width:1160px}
+.top{background:var(--sc-page)}
+main .intro{padding:30px 0 0;margin:0 0 20px}
+main .intro h1{font-size:clamp(30px,4vw,42px);line-height:1.28;margin:6px 0 12px;letter-spacing:-.04em}
+main .intro .lead{font-size:clamp(16px,1.8vw,18px);line-height:1.65;margin:0;max-width:none}
+main .intro .eyebrow{margin:0;font-size:14px;color:var(--sc-accent);letter-spacing:0}
+.harness{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-radius:var(--sc-radius);border:1px solid var(--sc-line);background:white}
+.harness>div{min-width:0;padding:22px}
+.harness .board-stage{height:auto;aspect-ratio:1.22;margin:12px 0 8px}
+.harness #pcb{width:100%;height:100%;max-height:420px;display:block}
+.harness .controls{margin:0;gap:6px 14px}
+.harness .controls button,.harness .controls select{font-size:13px;min-height:33px;padding:5px 9px}
+.harness .caption,.harness .pins p,#setup p{font-size:14px;line-height:1.65;margin:0;color:var(--sc-muted)}
+.harness .pins{border-left:1px solid var(--sc-line);display:grid;align-content:center;gap:16px;padding:28px}
+.pins h2,#setup h3{margin:0;font-size:24px;letter-spacing:-.035em}
+.harness .pair-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0}
+.harness .pair-buttons button{min-height:38px;padding:6px}
+.harness .pins #pairSummary{padding:11px 13px;border-radius:7px;background:var(--sc-accent-soft);font-size:15px;color:var(--sc-ink)}
+.harness .pin-table{margin:0;width:100%;font-size:15px}
+.harness #setup{grid-column:1/-1;border-top:1px solid var(--sc-line)}
+#setup h3{font-size:19px}
+#setup .chain{margin:16px 0}
+#setup p b{color:var(--sc-ink)}
+#board,#setup,#assembly,#simulation{scroll-margin-top:92px}
+@media(max-width:850px){
+  .harness{grid-template-columns:1fr}
+  .harness .pins{border:0;border-bottom:1px solid var(--sc-line);grid-row:1;padding:16px;gap:9px}
+  .harness .pins h2{font-size:19px}
+  .harness .pins p:last-child{display:none}
+  .harness .pin-table td,.harness .pin-table th{font-size:13px;padding:6px 4px}
+  .harness>div{padding:14px}
+  .harness .board-stage{aspect-ratio:auto}
+  .harness #pcb{aspect-ratio:1.06;height:auto}
+}
+@media(max-width:480px){
+  main .intro .eyebrow{font-size:12px}
+  .harness .pins #pairSummary{font-size:13px;padding:8px}
+  .harness .controls{gap:5px 10px}
+  .harness .controls label{font-size:12px}
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>구매 부품표 44종과 출력 STL | ATLAS</title>
+  <meta name="description" content="RF 전류 프로브와 평판 교정지그의 구매 수량, 배정 내역과 출력용 STL 15종입니다.">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/theme.v1.css">
+  <link rel="stylesheet" href="project.css?v=20261215-6">
+  <script defer src="parts.js"></script>
+</head>
+<body id="top">
+<header>
+  <div class="bar">
+    <a href="../../" aria-label="ATLAS 라이브러리로 돌아가기">← ATLAS</a>
+    <nav aria-label="상위 컬렉션"><a href="../../?project=rf-probe">RF 전류 프로브</a><a href="../../?project=rf-probe&amp;folder=build">설계·제작</a></nav>
+  </div>
+</header>
+<main>
+<section id="parts">
+  <div class="label">A19 · A18 · C10 &nbsp; / &nbsp; 2026.12.15</div>
+  <h1>구매 부품표 44종과 출력 STL</h1>
+  <div id="bom">
+  <p>2026년 9~10월에 구매·제작한 <strong>시판품 27종, PCB 2종, 출력물 15종(20개)</strong>입니다. 공용 부품은 구매한 총수량과 프로브에 배정한 수량을 구분했습니다.</p>
+  <div class="tools">
+    <label>부품 찾기 <input type="search" id="findPart" placeholder="예: 코어, F14, SMA"></label>
+    <div class="links"><a href="parts.csv?v=20261215-4" download>구매 CSV ↓</a><a href="parts.json?v=20261215-4" download>JSON · STL 해시 ↓</a></div>
+  </div>
+  <noscript>검색과 분류에는 JavaScript가 필요합니다. 위의 CSV에서 전체 품목을 확인할 수 있습니다.</noscript>
+  <div id="groups" class="switch" role="group" aria-label="부품 종류"></div>
+  <p class="note" id="partInfo" role="status"></p>
+  <table aria-label="RF 프로브와 지그의 구매 품목별 수량">
+    <thead><tr><th>ID</th><th>품목 · 규격</th><th>구매 수량</th><th>배정 · 용도</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="note">출력 파일 15종은 실제 제작 명세와 대조했습니다. 파일명에 A14, C07, DRAFT가 남은 부품도 이번 제작에 쓰였습니다. 중앙 받침(P05)은 A19입니다.</p>
+  <p class="note">예비 수량은 설계 기준으로 계산했습니다. 현재 재고는 별도로 확인해야 합니다.</p>
+</div>
+</section>
+<footer><a href="../rf-current-probe/">프로브 구조와 조립 ↗</a><a href="../vna-calibration-fixture/">평판 교정지그 A03 ↗</a><a href="#top">맨 위로 ↑</a></footer>
+</main>
+</body>
+</html>

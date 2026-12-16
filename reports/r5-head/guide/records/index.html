@@ -8,14 +8,18 @@
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="../../">R5 <span>B25</span></a>
+  <a class="brand" href="../../guide/">R5 <span>B25</span></a>
   <nav aria-label="보기 선택">
     <a href="../../demo/">구동</a><a href="../../assembly/">조립</a>
     <a href="../../wiring/diagram/">배선도</a><a href="../../guide/" aria-current="page">문서</a>
   </nav>
 </header>
 <main class="container guide">
-  <div class="guide-header"><nav class="guide-nav" aria-label="제작"><a href="../../guide/start/">제작 순서</a><a href="../../guide/print/">출력과 후가공</a><a href="../../guide/before/">먼저 살 부품</a><a href="../../guide/gauge/">맞춤 게이지</a><a href="../../guide/after/">시험 뒤 살 부품</a><a href="../../guide/assembly/">조립 절차</a></nav><nav class="guide-nav" aria-label="통전·구동"><a href="../../guide/electronics/">A5 발주·첫 통전</a><a href="../../guide/service/">J2 잠금·정비</a><a href="../../guide/control/">구동과 보정</a><a href="../../guide/bench/">실물 시험</a><a href="../../guide/records/" aria-current="page">검수 기록</a></nav><nav class="guide-nav" aria-label="판정과 기준"><a href="../../guide/status/">검사 결과와 범위</a><a href="../../guide/intent/">사람 요구사항</a><a href="../../guide/conditions/">검사 조건</a><a href="../../guide/requirements/">동작 인수 기준</a></nav></div>
+  <div class="edition"><p><strong>이전 설계 · B25</strong> 18판·57점과 A5 배선 기준입니다. V2의 조립 순서와 제어값은 달라졌습니다.</p><a href="../../#limits">V2 제작 검토 ↗</a></div>
+  <div class="guide-tools">
+    <details><summary>B25 문서 목록</summary><nav class="guide-pages" aria-label="B25 자료"><div><h3>제작</h3><a href="../../guide/start/">제작 순서</a><a href="../../guide/print/">출력과 후가공</a><a href="../../guide/before/">먼저 살 부품</a><a href="../../guide/gauge/">맞춤 게이지</a><a href="../../guide/after/">시험 뒤 살 부품</a><a href="../../guide/assembly/">조립 절차</a></div><div><h3>통전·구동</h3><a href="../../guide/electronics/">A5 발주·첫 통전</a><a href="../../guide/service/">J2 잠금·정비</a><a href="../../guide/control/">구동과 보정</a><a href="../../guide/bench/">실물 시험</a><a href="../../guide/records/" aria-current="page">검수 기록</a></div><div><h3>판정과 기준</h3><a href="../../guide/status/">검사 결과와 범위</a><a href="../../guide/intent/">사람 요구사항</a><a href="../../guide/conditions/">검사 조건</a><a href="../../guide/requirements/">동작 인수 기준</a></div></nav></details>
+    <details><summary>이 글의 목차</summary><nav class="guide-pages local-sections" aria-label="이 글의 목차"><a href="#m01m09-기구-검수">M01–M09 기구 검수</a><a href="#p01p08-실물-시험">P01–P08 실물 시험</a></nav></details>
+  </div>
   <article><h1 id="검수-기록">검수 기록</h1>
 <p>B25의 기구 기록은 <code>spec/records/M01.json</code>–<code>M09.json</code>, 실물 기록은 <code>P01.json</code>–<code>P08.json</code>에 남깁니다. 공통 필드는 <code>revision</code>(<code>B25</code>), 시험에 사용한 CAD의 <code>cad_sha256</code>과 <code>status</code>입니다. B25 CAD 파일의 SHA-256을 구한 뒤 실제 근거를 연결합니다. 보관 중인 M02·M07·M09 JSON은 B22 기록입니다. <a href="https://raw.githubusercontent.com/ckh7488/head/670bf00821622ae8154d403bdf18999c5263ffa5/mechanical/revisions/b25/R5-B25-Assembly.FCStd">B25 조립 CAD</a></p>
 <p>시험자가 결과에 따라 <code>PASS</code> 또는 <code>FAIL</code>을 적습니다. M07은 근거가 남았을 때 <code>UNVERIFIED</code>도 사용할 수 있습니다. 기록이 없거나 리비전·해시·필드가 맞지 않으면 검사 결과는 <code>UNVERIFIED</code>입니다. <a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/spec/review.md">판정 절차</a></p>
@@ -105,7 +109,7 @@
 </table></div>
 <p>저장소 루트에서 <code>python spec/verify.py --revision B25</code>로 전체 판정표를 봅니다. <code>python spec/verify.py --b25-physical</code>은 P06과 P07만 표시합니다. 수치 필드 자동 검사는 기록된 값을 읽으므로 증거 파일과 현장 결과는 시험자가 대조합니다. <a href="../../guide/requirements/#b25-인수-검사">인수 검사 범위</a> · <a href="https://github.com/ckh7488/head/blob/670bf00821622ae8154d403bdf18999c5263ffa5/spec/records_check.py">검사 구현</a></p>
 </article>
-  <footer class="guide-footer"><a href="https://github.com/ckh7488/head/tree/670bf00821622ae8154d403bdf18999c5263ffa5">이 안내의 저장소 버전</a></footer>
+  <footer class="guide-footer"><a href="../../guide/">B25 제작 순서</a> · <a href="../../">V2 설계와 제작 검토</a> · <a href="https://github.com/ckh7488/head/tree/670bf00821622ae8154d403bdf18999c5263ffa5">이 안내의 저장소 버전</a></footer>
 </main>
 </body>
 </html>

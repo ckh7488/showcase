@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>평판 지그 실측 · A03 | ATLAS</title>
+  <meta name="description" content="프로브를 뺀 평판 지그 A03의 1~150 MHz 전달 특성을 VNA로 측정하고 openEMS 해석과 비교했습니다.">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/theme.v1.css">
+  <link rel="stylesheet" href="report.css?v=20261216">
+  <script defer src="sim-curves.js"></script>
+  <script defer src="app.js?v=20261216"></script>
+</head>
+<body id="top">
+<header>
+  <nav aria-label="문서 이동">
+    <a class="brand" href="../../">← ATLAS</a>
+    <a href="../../?project=rf-probe">RF 흐름도</a>
+    <a class="push" href="../vna-calibration-fixture/">지그 설계</a>
+    <a href="#sim2real">실측</a>
+    <a href="#gap">해석 범위</a>
+  </nav>
+</header>
+<main>
+  <article id="sim2real">
+    <p class="label">실물 점검　/　A03 SMA R2　·　2026. 10. 28 측정</p>
+    <h1>평판 지그 실측</h1>
+    <p class="lead"><strong>빈 지그</strong>의 양 끝을 네트워크 분석기(VNA)에 연결했습니다.<br>1~150 MHz에서 전달 크기(S21)의 실측값과 직각형 SMA 해석값은 <strong>최대 약 0.13 dB</strong> 차이가 났습니다.</p>
+    <div class="explorer" id="explorer">
+      <div class="reading">
+        <figure>
+          <div id="s2r-legend"></div>
+          <svg id="s2r-plot" role="group" aria-label="주파수에 따른 빈 지그 응답"></svg>
+          <div class="tools freq" role="group" aria-label="주파수 선택 (MHz)">
+            <button type="button" data-freq="30" aria-label="30 MHz" aria-pressed="false">30</button>
+            <button type="button" data-freq="60" aria-label="60 MHz" aria-pressed="false">60</button>
+            <button type="button" data-freq="100" aria-label="100 MHz" aria-pressed="false">100</button>
+            <button type="button" data-freq="150" aria-label="150 MHz" aria-pressed="true">150</button>
+            <span>MHz</span>
+          </div>
+        </figure>
+        <aside>
+          <div id="s2r-metrics" aria-live="polite">
+            <h2 id="point"></h2>
+            <dl id="values"></dl>
+            <p id="param-desc"></p>
+          </div>
+          <label><input type="checkbox" id="show-vertical">수직형 SMA 해석도 비교</label>
+        </aside>
+      </div>
+      <p id="s2r-caption">실선은 프로브를 뺀 지그의 실측값입니다. 점선은 기판과 도체의 손실을 생략한 openEMS 해석값입니다.</p>
+    </div>
+  </article>
+  <section id="gap">
+    <h2>빈 지그에서 확인한 범위</h2>
+    <dl class="scope">
+      <div><dt>전달 크기</dt><dd>150 MHz에서 실제 지그를 통과한 신호가 더 약했습니다. 해석에서 생략한 구리·기판·접속부 손실이 원인일 수 있습니다.</dd></div>
+      <div><dt>위상과 반사</dt><dd>기존 기록의 실측과 해석 간 위상 차이는 최대 약 14°입니다. 위상과 반사의 실측 곡선은 남아 있지 않습니다. <a href="../vna-calibration-fixture/#simulation">openEMS 해석 보기 ↗</a></dd></div>
+      <div><dt>프로브 장착 후</dt><dd><b>0.13 dB는 빈 지그에서만 확인한 차이입니다.</b> 프로브까지 연결하면 동축 배치에 따라 79 MHz 부근에서 신호가 크게 줄었습니다. <a href="../rf-probe-resonance/">공진 조사 ↗</a></dd></div>
+    </dl>
+
+    <div class="refs">
+      <a href="README.md">실측 근거 ↗</a>
+      <a href="../rf-probe-reliability/plan.html">재측정 계획 ↗</a>
+      <a href="../ethernet-balun-check/">같은 시기 점검한 발룬 보드 ↗</a>
+    </div>
+  </section>
+  <a class="next" href="../rf-probe-use/"><span>다음 · 문제 케이블 실측</span><strong>전원과 회전에 따른 케이블 신호 →</strong></a>
+</main>
+<footer><a href="../../?project=rf-probe">← RF 흐름도</a><a href="#top">맨 위로 ↑</a></footer>
+<noscript>그래프 조작에는 JavaScript가 필요합니다.</noscript>
+</body>
+</html>

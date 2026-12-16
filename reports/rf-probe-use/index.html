@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>문제 케이블 실측 · 전원과 회전 | ATLAS</title>
+  <meta name="description" content="라이다 전원과 회전 상태를 바꿔 측정한 케이블의 고주파 신호를 같은 전압 눈금으로 비교합니다.">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/theme.v1.css">
+  <link rel="stylesheet" href="project.css?v=20261215-2">
+  <script defer src="voltage.js?v=20261215-2"></script>
+</head>
+<body id="top">
+<header><nav><a href="../../" aria-label="ATLAS 라이브러리로 돌아가기">← ATLAS</a><a href="../../?project=rf-probe">RF 흐름도</a><a href="../rf-communication/#reception">수신 기록 →</a></nav></header>
+<main>
+<section id="use">
+  <div class="label">2026.10.30　/　문제 케이블 실측</div>
+  <h1>전원과 회전에 따른 케이블 신호</h1>
+  <p class="lead">1–150 MHz 전체 대역에서 센서를 켜자 스코프 전압이 <strong>9.4배</strong>로 커졌습니다. <br>송신을 유지하고 회전을 멈추자 <strong>절반 수준</strong>으로 줄었습니다.</p>
+  <figure aria-label="센서 전원과 회전 상태를 따로 바꿔 측정한 두 번의 비교">
+    <div class="chart-head"><b>스코프 입력 전압</b><span>mV RMS　·　<output id="band" for="limit">1–150 MHz</output></span></div>
+    <div class="trial">
+      <div><h2>센서 전원</h2><span>케이블 장착 유지</span></div>
+      <div class="bars">
+        <div><span>꺼짐</span><i style="--v:8.735%"></i><b>0.08735</b></div>
+        <div><span>켜짐</span><i style="--v:82.125%"></i><b>0.82125</b></div>
+      </div>
+      <output class="delta" for="limit">+19.46 dB</output>
+    </div>
+    <div class="trial">
+      <div><h2>회전 상태</h2><span>데이터 송신 유지</span></div>
+      <div class="bars">
+        <div><span>약 36 rpm</span><i style="--v:99.536%"></i><b>0.99536</b></div>
+        <div><span>정지</span><i style="--v:50.786%"></i><b>0.50786</b></div>
+      </div>
+      <output class="delta" for="limit">−5.84 dB</output>
+    </div>
+    <div class="band-control" hidden>
+      <label for="limit">주파수 상한</label>
+      <input id="limit" type="range" min="3" max="150" value="150" step="1">
+      <output id="end" for="limit">150 MHz</output>
+      <button type="button" id="reset">전체 대역</button>
+    </div>
+    <figcaption>막대는 모두 0–1 mV 눈금입니다. 두 실험은 측정 시각이 달라 각 실험 안에서만 전후를 비교합니다.</figcaption>
+  </figure>
+  <p>라이다 통신에 문제가 생겼던 장비에서 전원선과 통신선을 한꺼번에 감쌌습니다. 막대는 10 dB 감쇠기 뒤에서 잰 전압의 실효값(RMS)입니다. 주파수 상한을 바꾸면 선택한 대역으로 다시 계산합니다.</p>
+  <p id="interpret">주파수에 따라 프로브 감도가 달라집니다. 전압의 증가율을 그대로 전류의 증가율로 해석할 수는 없습니다.</p>
+  <div class="next">
+    <p>패킷이 빠진 순간에도 전압이 커졌는지 수신 시각과 대조했습니다.</p>
+    <a href="../rf-communication/#reception">수신 기록 대조 →</a>
+  </div>
+  <div class="refs"><a href="../rf-current-probe/#output-connection">측정 연결도</a><a href="https://github.com/ckh7488/rf_current_probe/tree/4028d78b1ad690d71b36f915cca259af8fec1c29/measurements/bench-2026/observation">측정 자료 ↗</a><a href="measurement.md">계산과 검증 기준</a><a href="../rf-probe-resonance/">공진 조사</a></div>
+</section>
+</main>
+<footer><a href="../../?project=rf-probe">← RF 흐름도</a><a href="#top">맨 위로 ↑</a></footer>
+</body>
+</html>

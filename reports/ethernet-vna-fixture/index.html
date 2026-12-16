@@ -3,59 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VNA 케이블 지그 · SMA↔Ethernet | ATLAS</title>
+<title>이더넷 발룬 보드 설계 · B-RJ2 | ATLAS</title>
 <link rel="stylesheet" href="../../assets/theme.v1.css"><link rel="stylesheet" href="report.css?v=20261120-2">
+<link rel="stylesheet" href="bench.css?v=20261216">
+<script>
+  function openBenchRecord() {
+    if (location.hash === '#bench') location.replace('../ethernet-balun-check/');
+  }
+  openBenchRecord();
+  window.addEventListener('hashchange', openBenchRecord);
+</script>
 <link rel="icon" href="../../assets/favicon.svg"></head>
 <body>
 <header class="top">
   <a href="../../" aria-label="ATLAS 라이브러리로 돌아가기">← ATLAS</a>
-  <span class="review-tag">B-RJ2 · 설계와 해석</span>
-  <nav aria-label="문서 목차"><a href="#design">설계</a><a href="#simulation">openEMS</a></nav>
+  <a href="../../?project=rf-probe">RF 흐름도</a>
+  <nav aria-label="문서 목차"><a href="#board">배선</a><a href="#assembly">제작</a><a href="#simulation">openEMS</a><a href="../ethernet-balun-check/">실물 점검 →</a></nav>
 </header>
 
 <main>
 <section class="intro">
-  <h1>VNA 케이블 지그 · SMA↔Ethernet</h1>
-  <p class="lead">2포트 VNA로 이더넷 케이블을 페어 하나씩 재기 위한 지그입니다. VNA 포트는 50 Ω 동축(SMA), 이더넷 페어는 100 Ω 차동입니다. 발룬 보드가 두 방식 사이를 변환하며, 같은 보드 2장을 케이블 양 끝에 하나씩 꽂습니다.</p>
-  <p class="board-baseline"><b>제작 기준 B-RJ2</b><span>·</span>80 × 74 mm<span>·</span>4층 / 공칭 1.6 mm</p>
+  <p class="eyebrow">제작　/　B-RJ2　·　80 × 74 mm　·　4층 1.6 mm</p>
+  <h1>이더넷 발룬 보드 설계</h1>
+  <p class="lead">랜선의 네 쌍을 하나씩 측정합니다. 발룬이 분석기의 50 Ω 동축과 랜선의 100 Ω 차동 신호를 연결합니다.</p>
 </section>
-
-<section id="design" class="design-group" aria-labelledby="design-title"><header class="design-chapter-heading"><h2 id="design-title">설계</h2><nav aria-label="설계 항목"><a href="#setup">측정 개념도</a><a href="#board">보드 구성</a><a href="#assembly">PCB 배선·제작</a></nav></header>
-<section id="setup" class="sheet">
-  <h3>측정 개념도</h3>
-  <p>4페어 중 한 번에 하나만 잽니다. 페어를 고르면 VNA를 꽂을 SMA와 RJ45 핀이 표시됩니다.</p>
-  <div class="pair-buttons" role="group" aria-label="측정할 페어 선택"><button data-pair="A" aria-pressed="true">페어 A</button><button data-pair="B" aria-pressed="false">페어 B</button><button data-pair="C" aria-pressed="false">페어 C</button><button data-pair="D" aria-pressed="false">페어 D</button></div>
-  <div id="connection" class="chain" aria-live="polite"></div>
-  <p id="pairSummary" class="summary" aria-live="polite"></p>
-  <ul class="notes">
-    <li>보드마다 SMA가 4개입니다. 쓰지 않는 3개에는 50 Ω 종단을 끼웁니다 (보드 2장, 총 6개).</li>
-    <li><b>전원을 분리한 케이블에만 씁니다.</b> 24 V 전원과 통신 장비를 떼어 내고 잔류 전압이 없는지 확인한 뒤 연결하세요.</li>
-  </ul>
-</section>
-
-<section id="board" class="sheet">
-  <h3>보드 구성</h3>
-  <div class="board-grid">
-    <div>
+<section id="design" class="design-group" aria-label="설계와 제작">
+  <div id="board" class="harness">
+    <div class="pcb-view">
       <div class="controls compact">
-        <label class="check"><input id="onlyPair" type="checkbox" checked>선택한 페어만 강조</label>
-        <label>층<select id="layer"><option value="all">앞면 + 뒷면</option><option value="F.Cu">앞면 (F.Cu)</option><option value="B.Cu">뒷면 (B.Cu)</option></select></label>
+        <label class="check"><input id="onlyPair" type="checkbox" checked>선택한 쌍 강조</label>
+        <label><select aria-label="배선층" id="layer"><option value="all">양면</option><option value="F.Cu">앞면</option><option value="B.Cu">뒷면</option></select></label>
         <label class="check"><input id="pinLabels" type="checkbox" checked>핀 번호</label>
         <button id="zoomBoard" type="button">RJ45 쪽 확대</button>
       </div>
       <div class="board-stage"><svg id="pcb" role="img" aria-label="발룬 보드의 선로와 패드 위치"></svg></div>
-      <p class="caption">B-RJ2를 앞면에서 본 배선도입니다. 청록은 앞면, 주황은 뒷면 배선입니다. 발룬은 앞면, RJ45·SMA는 뒷면에 실장합니다.</p>
+      <p class="caption">청록은 앞면, 주황은 뒷면 배선입니다. 발룬은 앞면에, SMA와 RJ45는 뒷면에 꽂습니다.</p>
     </div>
-    <div>
-      <p>채널 하나 = SMA 1개 → 발룬(ADT2-1T+) 1개 → RJ45 1페어. 이 채널이 4개입니다.</p>
-      <table class="pin-table"><thead><tr><th>페어</th><th>SMA</th><th>발룬</th><th>RJ45 (+ / −)</th></tr></thead><tbody id="pairRows"></tbody></table>
+    <div class="pins">
+      <h2>랜선 한 쌍의 경로</h2>
+      <div class="pair-buttons" role="group" aria-label="강조할 랜선 쌍 선택"><button data-pair="A" aria-pressed="true">A</button><button data-pair="B" aria-pressed="false">B</button><button data-pair="C" aria-pressed="false">C</button><button data-pair="D" aria-pressed="false">D</button></div>
+      <p id="pairSummary" aria-live="polite"></p>
+      <table class="pin-table"><thead><tr><th>쌍</th><th>SMA</th><th>발룬</th><th>RJ45 (+ / −)</th></tr></thead><tbody id="pairRows"></tbody></table>
+      <p>네 쌍에 발룬(ADT2-1T+)을 하나씩 씁니다.</p>
+    </div>
+    <div id="setup">
+      <h3>랜선 양 끝에 보드 한 장씩</h3>
+      <div id="connection" class="chain" aria-live="polite"></div>
+      <p><b>24 V 전원과 통신 장비를 분리하고 잔류 전압이 없는지 확인합니다.</b> 쓰지 않는 SMA 6곳은 각각 50 Ω으로 종단합니다.</p>
     </div>
   </div>
-</section>
 
 <section id="assembly" class="sheet visual-design">
-<p class="eyebrow">PCB 설계 · 제작업체와의 조율</p><h3>PCB 배선과 제작 조건</h3>
-<p class="section-lead">불필요한 우회와 층 전환을 줄였습니다. 임피던스 지정 구간은 제작업체와 적층·선폭·에칭 보정을 맞춰, 차동 구간 <b>100 Ω ±10%</b>로 생산 조건을 확정했습니다.</p>
+<h2>실물과 제작 도면</h2>
+<p class="section-lead">발룬을 놓는 면에서 본 모습입니다. 네 쌍 중 B만 배선층을 바꿉니다.</p>
 <div class="design-visuals">
 <figure><div class="hardware-photo"><svg viewBox="0 0 960 1010" role="img" aria-labelledby="hardware-front-title"><title id="hardware-front-title">실제 제작한 보드의 발룬 면. T4 발룬을 먼저 납땜한 조립 중 사진.</title><image href="assets/design-01.jpg" width="960" height="1280"/></svg><span class="image-chip">현물 · 발룬 면</span></div><figcaption>조립 중 사진. 위쪽 RJ45에서 나온 네 페어가 아래 발룬 자리로 이어집니다.</figcaption></figure>
 <figure><svg class="cad-design-svg" viewBox="0 0 480 470" role="img" aria-labelledby="cad-design-title cad-design-desc" xmlns="http://www.w3.org/2000/svg">
@@ -69,7 +69,7 @@
 <path d="M292.9 224.25 L332 195 H421" fill="none" stroke="#197d71" stroke-width="1.2"/><text x="419" y="182" text-anchor="end" font-size="12" fill="#197d71" font-weight="700">B만 층 전환</text><text x="419" y="213" text-anchor="end" font-size="11" fill="#5f737b">P/N 각 1개 비아</text>
 <text x="362.5" y="425" text-anchor="middle" fill="#3b79aa" font-size="17" font-weight="700">A</text><text x="362.5" y="443" text-anchor="middle" fill="#5f737b" font-size="11">J2</text><text x="281.5" y="425" text-anchor="middle" fill="#197d71" font-size="17" font-weight="700">B</text><text x="281.5" y="443" text-anchor="middle" fill="#5f737b" font-size="11">J3</text><text x="200.5" y="425" text-anchor="middle" fill="#b16b28" font-size="17" font-weight="700">C</text><text x="200.5" y="443" text-anchor="middle" fill="#5f737b" font-size="11">J4</text><text x="119.5" y="425" text-anchor="middle" fill="#8463a7" font-size="17" font-weight="700">D</text><text x="119.5" y="443" text-anchor="middle" fill="#5f737b" font-size="11">J5</text></svg><figcaption>현물 사진과 같은 방향의 제작 CAD. 색선은 A–D 차동(100 Ω) 배선, 회색은 SMA 쪽 50 Ω 배선입니다.</figcaption></figure>
 </div>
-<div class="routing-proof"><div class="routing-message"><span>차동 신호 경로</span><h4>배선 길이와 층 전환</h4><p><b>A·C·D 신호 비아 0개 · B는 P/N 각 1개</b><b>페어 안 +/− 길이 차 &lt; 0.001 mm (네 페어 모두)</b><small>길이: +/− 중 한 선의 트랙 중심선 길이 (CAD)</small></p></div>
+<div class="routing-proof"><div class="routing-message"><h4>배선 길이와 층 전환</h4><p><b>A·C·D 신호 비아 0개 · B는 P/N 각 1개</b><b>페어 안 +/− 길이 차 &lt; 0.001 mm (네 페어 모두)</b><small>길이는 한 선의 CAD 중심선을 따라 잰 값입니다.</small></p></div>
 <div class="route-lengths"><div class="length-header"><span>페어</span><span>한 선 길이 · CAD</span><span>신호 비아</span></div><div><b style="color:#3b79aa">A</b><span><i style="width:99.92%;background:#3b79aa"></i></span><strong>44.96<small>mm</small></strong><em>0개</em></div><div><b style="color:#197d71">B</b><span><i style="width:73.18%;background:#197d71"></i></span><strong>32.93<small>mm</small></strong><em>P/N 각 1개</em></div><div><b style="color:#b16b28">C</b><span><i style="width:72.97%;background:#b16b28"></i></span><strong>32.84<small>mm</small></strong><em>0개</em></div><div><b style="color:#8463a7">D</b><span><i style="width:97.04%;background:#8463a7"></i></span><strong>43.67<small>mm</small></strong><em>0개</em></div></div></div>
 <div class="impedance-proof"><div><svg class="stackup-svg" viewBox="0 0 540 320" role="img" aria-labelledby="stackup-title" xmlns="http://www.w3.org/2000/svg">
 <title id="stackup-title">업체와 확인한 4층 적층 및 차동 구간의 선폭과 간격. 0.234 밀리미터 선폭, 0.216 밀리미터 간격, 인접 내층을 GND 기준면으로 사용.</title>
@@ -85,23 +85,27 @@
 <g font-size="12" fill="#5f737b"><text x="464" y="137">0.2104</text><text x="464" y="204">1.065</text><text x="464" y="268">0.2104</text><text x="464" y="309">mm</text></g>
 <text x="270" y="139" text-anchor="middle" font-size="11" fill="#5f737b">프리프레그</text><text x="270" y="205" text-anchor="middle" font-size="13" fill="#5f737b">Nan Ya NP-155F · 공칭 1.6 mm</text>
 <text x="270" y="170" text-anchor="middle" font-size="10" fill="#5f737b">위쪽 신호의 GND 기준면</text><text x="270" y="231" text-anchor="middle" font-size="10" fill="#5f737b">아래쪽 신호의 GND 기준면</text>
-</svg></div><div class="impedance-story"><p class="eyebrow">설계 치수에서 생산파일까지</p><h4>적층·임피던스 조건</h4><div class="impedance-values"><div><span>차동 지정 구간</span><b>100<small>Ω</small></b><em>업체 계산 100.04 Ω</em></div><div><span>SMA 지정 구간</span><b>50<small>Ω</small></b><em>업체 계산 49.97 Ω</em></div></div><ol class="fab-steps"><li>적층: NP-155F 4층</li><li>차동 선폭 0.234 mm / 간격 0.216 mm</li><li>에칭 보정 반영 후 <b>100 Ω ±10%</b></li></ol><p class="fab-caption">세 항목을 업체와 대조한 뒤 생산파일을 확정했습니다.</p></div></div>
+</svg></div><div class="impedance-story"><h4>적층·임피던스 조건</h4><div class="impedance-values"><div><span>차동 지정 구간</span><b>100<small>Ω</small></b><em>업체 계산 100.04 Ω</em></div><div><span>SMA 지정 구간</span><b>50<small>Ω</small></b><em>업체 계산 49.97 Ω</em></div></div><ol class="fab-steps"><li>NP-155F 4층</li><li>차동 선폭 0.234 mm / 간격 0.216 mm</li><li>에칭 보정 반영 후 <b>100 Ω ±10%</b></li></ol></div></div>
 <details class="design-details"><summary>제작 검토 수치와 실장 정보</summary><p>DRC·미연결·회로도 불일치 0건. 최종 CAM의 홀 99개와 신호 경로를 제출 파일과 대조했습니다. SMA 구간 설계 선폭은 0.357 mm, 센터탭 저항은 기본 미실장입니다. 사진 속 REV B-SMA1은 제작 CAD에 남아 있는 이전 실크 표기이며, 최종 제작 기준은 B-RJ2입니다.</p></details>
 </section>
 </section>
 
 <section id="simulation" class="sheet latest-em-sheet">
-<div class="test-heading"><div><p class="eyebrow">최종 제작본 · 실측 전 예측 · 2026.11.17</p><h2>openEMS 해석 모델과 결과</h2></div><span class="definition-tag">PCB 24단자 · 1–200 MHz</span></div>
-<p class="section-lead">최종 CAD의 배선·패드·비아·GND 기준면은 openEMS 3D 해석으로, 발룬·커넥터·시험 플러그는 회로 모델로 붙였습니다. 케이블 없이 보드 한 장만 놓고 네 가지 시험(개방 반사·D→C 결합·100 Ω 정합·D→C 루프백)을 예측했습니다.</p>
+<div class="test-heading"><div><p class="eyebrow">openEMS · 2026. 11. 17</p><h2>보드 한 장의 주파수 응답</h2></div><span class="definition-tag">PCB 24단자 · 1–200 MHz</span></div>
+<p class="section-lead">랜선을 빼고 보드 한 장을 해석했습니다. 기판은 openEMS로 계산하고 발룬과 단자, 플러그는 회로 모델로 연결했습니다.</p>
 <div class="latest-model-grid"><div><div class="latest-model-stage"><span class="latest-stage-label">실제 PCB의 openEMS 입력 형상</span><div id="latest-model" tabindex="0" aria-label="PCB 4층 동박 3D, 드래그 회전, 스크롤 확대, 방향키 회전, Home 초기화"></div></div><div class="latest-model-tools"><span id="latest-layer-status">4층 펼침 · 높이 확대</span><div><button type="button" id="latest-spread" aria-pressed="true">층 모으기</button><button type="button" id="latest-reset">초기화</button></div></div></div>
 <aside class="latest-model-blocks"><p id="latest-current-case">개방 입력 반사</p><div><small>3D 전자기 해석</small><b>PCB 배선과 귀환 경로</b><span>4층 · 외층 35 µm PEC<br> 명목 Dk: 프리프레그 4.4 · 코어 4.36</span></div><div><small>제조사 데이터</small><b>ADT2-1T+ 발룬</b><span>차동 응답 · 균형된 2차측<br> 센터탭 개방</span></div><div><small>등가회로</small><b>SMA·RJ45·시험 플러그</b><span>전송선 · 저항 · 기생 L·C</span></div><p class="latest-population">RCT1–4 · RSH1 · CSH1<br><b>모두 미실장(DNP)</b></p></aside></div>
 <p class="latest-caption">드래그 회전 · 스크롤 확대. 두께 방향은 보기 쉽게 늘려 그렸습니다.</p>
-<div class="prediction-summary-heading"><h3>100 MHz 예측값</h3><span>SIMULATED · SMA 50 Ω 기준</span></div><p class="latest-caption metric-definition">S11 = 넣은 포트로 되돌아온 신호, S21 = 다른 포트로 건너간 신호. 카드를 누르면 위 3D 경로와 아래 그래프가 바뀝니다.</p><div class="prediction-summary"><button type="button" class="prediction-tile" data-prediction-choose="reflection" aria-pressed="true"><span>개방 입력 반사</span><small class="prediction-tile-route">J3 / B · S11</small><small class="case-condition">RJ45 외부 개방</small><strong>−1.3<small>dB</small></strong><small>위상 −61.6°</small></button><button type="button" class="prediction-tile" data-prediction-choose="coupling" aria-pressed="false"><span>D→C 결합 (개방)</span><small class="prediction-tile-route">J5 → J4 · S21</small><small class="case-condition">RJ45 외부 개방</small><strong>−64.5<small>dB</small></strong><small>위상 −153.7°</small></button><button type="button" class="prediction-tile" data-prediction-choose="matched" aria-pressed="false"><span>100 Ω 부하 정합</span><small class="prediction-tile-route">J2 / A · S11</small><small class="case-condition">RJ45 1–2: 99.9 Ω</small><strong>−24.3<small>dB</small></strong><small>위상 45.9°</small></button><button type="button" class="prediction-tile" data-prediction-choose="loopback" aria-pressed="false"><span>D→C 루프백 전달</span><small class="prediction-tile-route">J5 → J4 · S21</small><small class="case-condition">RJ45 7↔4 · 8↔5</small><strong>−1.1<small>dB</small></strong><small>위상 −86.0°</small></button></div>
-<p class="latest-caption">읽는 법: 개방은 큰 반사가 생기는 조건입니다. 100 Ω 부하의 반사는 작을수록 정합이 좋고, 루프백 전달은 0 dB에 가까울수록 손실이 작습니다. <span data-coupling-scope>D→C 결합은 PCB 구간의 전자기 결합을 반영한 예측입니다. 서로 다른 SMA·RJ45 페어·발룬 패키지 사이 결합은 0으로 두었습니다.</span></p>
+<div class="prediction-summary-heading"><h3>100 MHz 예측값</h3><span>SMA 50 Ω 기준</span></div><p class="latest-caption metric-definition">S11은 같은 포트로 돌아온 신호, S21은 다른 포트로 전달된 신호입니다. 항목을 고르면 3D 경로와 그래프가 바뀝니다.</p><div class="prediction-summary"><button type="button" class="prediction-tile" data-prediction-choose="reflection" aria-pressed="true"><span>개방 입력 반사</span><small class="prediction-tile-route">J3 / B · S11</small><small class="case-condition">RJ45 외부 개방</small><strong>−1.3<small>dB</small></strong><small>위상 −61.6°</small></button><button type="button" class="prediction-tile" data-prediction-choose="coupling" aria-pressed="false"><span>D→C 결합 (개방)</span><small class="prediction-tile-route">J5 → J4 · S21</small><small class="case-condition">RJ45 외부 개방</small><strong>−64.5<small>dB</small></strong><small>위상 −153.7°</small></button><button type="button" class="prediction-tile" data-prediction-choose="matched" aria-pressed="false"><span>100 Ω 부하 정합</span><small class="prediction-tile-route">J2 / A · S11</small><small class="case-condition">RJ45 1–2: 99.9 Ω</small><strong>−24.3<small>dB</small></strong><small>위상 45.9°</small></button><button type="button" class="prediction-tile" data-prediction-choose="loopback" aria-pressed="false"><span>D→C 루프백 전달</span><small class="prediction-tile-route">J5 → J4 · S21</small><small class="case-condition">RJ45 7↔4 · 8↔5</small><strong>−1.1<small>dB</small></strong><small>위상 −86.0°</small></button></div>
+<p class="latest-caption">개방은 큰 반사가 생기는 조건입니다. 100 Ω 부하의 반사는 작을수록 정합이 좋고, 루프백 전달은 0 dB에 가까울수록 손실이 작습니다. <span data-coupling-scope>D→C 결합은 PCB 구간의 전자기 결합을 반영한 예측입니다. 서로 다른 SMA·RJ45 페어·발룬 패키지 사이 결합은 0으로 두었습니다.</span></p>
 <div class="predicted-response" data-prediction-suite="all"><div class="prediction-response-heading"><div><p class="eyebrow">주파수 응답 · 1–200 MHz</p><h3 data-prediction-title>개방 입력 반사 · S11</h3><p data-prediction-connection></p><p data-prediction-loads></p></div><div class="prediction-readout"><span><b data-prediction-value>−1.3</b><small>dB</small></span><small data-prediction-phase></small><span data-prediction-frequency></span></div></div><svg class="prediction-chart" role="img" aria-label="선택 시험의 저장된 1–200 MHz 예측"></svg><div class="prediction-chart-key"><span><i></i>명목 예측</span><span><i class="band"></i>접속 길이·기생값 변화 범위</span><span class="prediction-difference-key" hidden><i class="difference"></i>기록 길이에 따른 변화</span></div><p class="prediction-window-note" data-prediction-window hidden></p><label class="prediction-frequency-label">주파수 <output data-prediction-output></output><input data-prediction-slider type="range" min="0" max="1600" step="1" value="796" aria-label="주파수 선택"></label></div>
 <details class="model-details"><summary>해석 설정과 수치 검증</summary><div class="model-settings-grid"><div><b>PCB 형상</b><span>80 × 74 mm · 4층<br>배선·패드·도금홀·GND 기준면</span></div><div><b>격자와 경계</b><span>550 × 538 × 29<br>MUR · 공기 여백 10 mm</span></div><div><b>구동과 기록</b><span>24단자를 각각 구동<br>Gaussian 0–2 GHz · 최대 5 ns</span></div><div><b>재료</b><span>외층 35 µm PEC<br>명목 무손실 유전체 · 솔더마스크 생략</span></div></div>
 <p><b>발룬</b>은 제조사 S4P(25 °C)의 차동 응답을 유지하고, 센터탭이 열린 균형된 2차측으로 구성했습니다.</p>
 <p><b>시험 플러그</b>의 내부 경로는 40 mm, 바깥 각 선의 길이는 정합 8 mm·루프백 4 mm의 초기 추정값입니다. 정합 부하는 99.9 Ω에 병렬 0.2 pF·직렬 10 nH, 루프백 접합부는 각각 0.02 Ω·3 nH. 그래프의 회색 띠는 이 길이와 기생값을 미리 정한 범위에서 하나씩 바꿔 본 결과입니다.</p>
 <p><b>수치 검증.</b> 상반성·수동성 검사를 통과했습니다. 약 5 ns 전체 기록을 3 ns·4 ns로 자른 결과와 비교했습니다. 전체 기록 대비 복소 차이가 명목 진폭의 10%를 넘은 곳은 D→C 결합 (개방)의 1 MHz 한 점입니다. 이 점의 최대 차이는 크기 0.535 dB·위상 6.01°이며 그래프에 표시했습니다.</p><p>그래프는 1–200 MHz에서 계산한 1601개 주파수 지점을 선택해 보여줍니다.</p></details>
-</section><section class="sheet next-sheet"><h2>실측과의 연결</h2><p>실측은 위 네 시험과 같은 결선으로 VNA 크기·위상을 저장해 예측 곡선에 겹쳐 봅니다. 측정용 Git에 계산 입력·결과 파형, 실측 파일 저장 규칙, 비교 도구를 정리해 두었습니다.</p><p class="sources"><a href="https://github.com/ckh7488/rf_current_probe/blob/main/selected-evidence/ethernet-vna-prediction-v1/README.md">모델·계산 근거와 측정 PC에서 이어가기 ↗</a></p></section>
-</main><footer><a href="../../">← ATLAS</a><span>B-RJ2 · 설계와 openEMS</span></footer><script src="board-data.js?v=20261120-2"></script><script src="board.js?v=20261120-2"></script><script src="vendor/three.min.js?v=20261120-2"></script><script src="vendor/OrbitControls.js?v=20261120-2"></script><script src="prediction-data.js?v=20261120-2"></script><script src="model-viewer.js?v=20261120-2"></script><script src="prediction.js?v=20261120-2"></script></body></html>
+</section>
+<div class="follow">
+  <a href="EVIDENCE.md">보드 한 장의 해석 근거 ↗</a>
+  <a class="next-link" href="../ethernet-balun-check/">실물 점검 · 보드 두 장과 랜선 실측 →</a>
+</div>
+</main><footer><a href="../../">← ATLAS</a><span>B-RJ2 · 설계와 openEMS</span></footer><script src="board-data.js?v=20261120-2"></script><script src="board.js?v=20261216"></script><script src="vendor/three.min.js?v=20261120-2"></script><script src="vendor/OrbitControls.js?v=20261120-2"></script><script src="prediction-data.js?v=20261120-2"></script><script src="model-viewer.js?v=20261120-2"></script><script src="prediction.js?v=20261120-2"></script></body></html>
