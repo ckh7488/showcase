@@ -224,3 +224,50 @@ button { cursor: pointer; }
   .decision-list>div { grid-template-columns:1fr; gap:.7rem; }
   .callout .quick { display:block; margin:.55rem 0 0; }
 }
+
+
+/* head V2 clean ATLAS additions (2026-12-28) */
+.v2-arch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.arch-card { background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: var(--sc-radius); overflow: hidden; display: flex; flex-direction: column; }
+.arch-card > a { display: block; cursor: zoom-in; background: var(--sc-page); border-bottom: 1px solid var(--sc-line); }
+.arch-card img { aspect-ratio: 16 / 10; object-fit: cover; }
+.arch-card figcaption { padding: 1.15rem 1.3rem 1.3rem; }
+.arch-card h3 { margin: .45rem 0 .45rem; font-size: 1.12rem; }
+.arch-card p { font-size: .93rem; color: var(--sc-muted); }
+.chip { display: inline-block; font-size: .78rem; font-weight: 700; color: var(--sc-accent); background: var(--sc-accent-soft); padding: .16rem .55rem; border-radius: 999px; }
+
+.v2-verify-grid { display: grid; grid-template-columns: 1fr 1.12fr; gap: 1.5rem; align-items: start; }
+.v2-card { background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: var(--sc-radius); padding: 1.45rem; }
+.v2-card-head h3 { margin: 0 0 .25rem; font-size: 1.16rem; }
+.tab-pills { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0; }
+.tab-pills button { padding: .45rem .8rem; border-radius: 8px; border: 1px solid var(--sc-line); background: var(--sc-page); color: var(--sc-ink); font-size: .86rem; font-weight: 600; }
+.tab-pills button:hover { border-color: var(--sc-accent); }
+.tab-pills button[aria-pressed="true"] { background: var(--sc-accent); border-color: var(--sc-accent); color: #fff; }
+.v2-stat-line { padding: .6rem .85rem; border-radius: 8px; background: var(--sc-accent-soft); color: var(--sc-ink); font-size: .88rem; font-weight: 650; margin-bottom: .9rem; }
+.mj-bars { display: flex; flex-direction: column; gap: .72rem; }
+.mj-row { display: grid; grid-template-columns: 1fr 3.6rem; gap: .25rem .7rem; align-items: center; }
+.mj-lbl { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: .5rem; font-size: .86rem; flex-wrap: wrap; }
+.mj-lbl span { color: var(--sc-muted); font-size: .8rem; }
+.mj-track { height: 11px; border-radius: 999px; background: var(--sc-page); overflow: hidden; border: 1px solid var(--sc-line); }
+.mj-track i { display: block; height: 100%; background: var(--sc-accent); border-radius: 999px; transition: width .22s ease; }
+.mj-row.hi .mj-track i { background: #c96231; }
+.mj-val { text-align: right; font-size: .86rem; color: var(--sc-accent); font-family: ui-monospace, Consolas, monospace; }
+.mj-row.hi .mj-val { color: #a64318; }
+
+.v2-table-scroll { max-height: 365px; overflow: auto; border: 1px solid var(--sc-line); border-radius: 9px; }
+.v2-table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.v2-table th, .v2-table td { padding: .52rem .7rem; border-bottom: 1px solid var(--sc-line); text-align: left; }
+.v2-table th { position: sticky; top: 0; background: var(--sc-page); color: var(--sc-muted); font-size: .78rem; font-weight: 700; z-index: 1; }
+.v2-table .mono { font-family: ui-monospace, Consolas, monospace; font-size: .8rem; }
+.st-pill { display: inline-block; padding: .12rem .48rem; border-radius: 6px; font-weight: 700; font-family: ui-monospace, Consolas, monospace; font-size: .79rem; white-space: nowrap; }
+.st-pass { background: var(--sc-accent-soft); color: var(--sc-accent); }
+.st-tight { background: #fdf2ec; color: #a64318; }
+.st-fail { background: #fdecec; color: #b42318; }
+
+.v2-cta-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.35rem 1.5rem; background: var(--sc-accent-soft); border: 1px solid #c5dcd5; border-radius: var(--sc-radius); margin-bottom: 1.5rem; }
+.v2-cta-band h3 { margin: 0 0 .25rem; font-size: 1.15rem; }
+.v2-cta-band p { font-size: .92rem; color: var(--sc-muted); }
+
+@media (max-width: 860px) {
+  .v2-arch-grid, .v2-verify-grid { grid-template-columns: 1fr; }
+}

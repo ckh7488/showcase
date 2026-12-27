@@ -124,17 +124,19 @@
     },
     {
       "id": "r5-head",
-      "title": "R5 V2 · 사람을 따라보는 해골 로봇",
-      "summary": "눈이 먼저 움직이고 목이 따라가는 6축 로봇입니다. 턱 나사를 안쪽에서 조이도록 바꾸고, 눈 브리지와 턱을 먼저 맞춰 볼 시험판 네 장을 준비했습니다.",
+      "title": "head V2 · 사람을 따라보는 해골 로봇",
+      "summary": "외주 금속 가공과 맞춤 PCB 없이 3D 프린트 22종, 기성 Feetech 서보 6개, Waveshare 어댑터, 표준 볼트 6종으로 완성한 6축 해골 로봇입니다. 실시간 3D 뷰어, 6.0V MuJoCo·33쌍 간섭 결과, 9단계 조립·배선 절차를 담았습니다.",
       "category": "로봇 · 기구와 전장",
-      "date": "2026-12-07",
+      "date": "2026-12-28",
       "path": "reports/r5-head/",
-      "cover": "reports/r5-head/v2/views/01-front.png",
-      "coverAlt": "전시 시점 정면에서 본 R5 V2 해골 로봇과 받침",
+      "cover": "reports/r5-head/v2/views/01-front.png?v=20261228",
+      "coverAlt": "정면 전시 시점에서 본 head V2 해골 로봇과 Ø180 받침",
       "tags": [
         "3D",
-        "시뮬레이션",
-        "조립"
+        "MuJoCo",
+        "조립",
+        "배선",
+        "Feetech"
       ]
     },
     {

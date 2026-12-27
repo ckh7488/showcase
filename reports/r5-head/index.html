@@ -3,238 +3,260 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="눈이 먼저 사람을 따라보고 목이 뒤따르는 6축 해골 로봇. 턱 핀 체결, 눈 브리지 맞춤과 첫 시험 출력.">
-  <title>R5 V2 · 사람을 따라보는 해골 로봇 | ATLAS</title>
+  <meta name="description" content="외주 금속 가공과 맞춤 PCB 없이 3D 프린트 22종·Feetech 서보 6개·표준 볼트 6종으로 조립하는 6축 해골 로봇 head V2.">
+  <title>head V2 · 사람을 따라보는 해골 로봇 | ATLAS</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/theme.v1.css">
-  <link rel="stylesheet" href="report.css?v=20261216">
-  <script src="report-v2.js?v=20261216" defer></script>
+  <link rel="stylesheet" href="report.css?v=20261228">
+  <script src="report-v2.js?v=20261228" defer></script>
 </head>
 <body>
   <header class="mast">
     <div class="wrap">
       <a class="back" href="../../">← ATLAS</a>
-      <strong>R5 V2</strong>
-      <nav aria-label="본문 목차"><a href="#process">설계</a><a href="#scenes">동작</a><a href="#limits">제작 판단</a><a href="#build">시험 출력</a><a href="#assembly">조립</a></nav>
+      <strong>head V2</strong>
+      <nav aria-label="본문 목차">
+        <a href="#architecture">구조</a>
+        <a href="#verification">6V·간섭 검증</a>
+        <a href="#details">설계 디테일</a>
+        <a href="#print">출력·STL</a>
+        <a href="#assembly">조립·배선</a>
+      </nav>
     </div>
   </header>
+
   <main class="wrap">
+    <!-- HERO / 6-ANGLE EXHIBIT -->
     <section id="views" class="intro" aria-labelledby="title">
       <div class="lead">
-        <p class="eyebrow">R5 V2 <span>기구 설계 · 2026.12.07</span></p>
-        <h1 id="title">사람을 따라보는 <br>해골 로봇</h1>
-        <p class="dek">코에 숨긴 카메라가 사람을 찾으면 눈이 먼저 돌아가고 목이 뒤따릅니다. 눈과 목에 두 축씩, 눈꺼풀과 턱에 한 축씩 넣었습니다.</p>
-        <div class="actions"><a class="button primary" href="v2/viewer.html">3D 조립체 열기 <span>↗</span></a><a class="button" href="#scenes">가상 동작 보기</a></div>
+        <p class="eyebrow">head V2 <span>6축 기구·전장 완성본 · 2026.12.28</span></p>
+        <h1 id="title">사람을 따라보는<br>해골 로봇</h1>
+        <p class="dek">코에 숨긴 카메라가 사람을 찾으면 눈이 먼저 움직이고 목이 따라갑니다. 외주 금속 가공과 맞춤 PCB 없이 <strong>3D 프린트 22종 · 기성 Feetech 서보 6개 · 표준 육각볼트 6종</strong>만으로 조립하게 처음부터 다시 설계했습니다.</p>
+        <div class="actions">
+          <a class="button primary" href="v2/viewer.html">실시간 6축 3D 뷰어 <span>↗</span></a>
+          <a class="button" href="v2/assembly-guide.html">조립·배선 절차서 <span>↗</span></a>
+        </div>
         <div class="callout">
-          <p class="overline">12월 16일 제작 검토</p>
-          <h2>먼저 네 판을 맞춰 봅니다</h2>
-          <p>턱은 <a href="#jaw">나사를 안쪽에서 조이는 구조</a>로 바꿨습니다. 새 받침과 맞춤판이 들어간 <a href="#build">P07</a>으로 먼저 확인합니다. <a class="quick" href="#decisions">본 출력 전 확인할 곳 ↓</a></p>
+          <p class="overline">2026.12.28 출력 전 최종 검증 완료</p>
+          <h2>7단계 가상 검증 통과 · 실물 시험 대기</h2>
+          <p>전용 <strong>6.0V MuJoCo</strong> 전 축 통과, <strong>33쌍 교차 스윕 실패 0건</strong>(최소 0.683 mm), <strong>25개 STL 방수·바닥면적</strong> 검증을 마쳤습니다. 먼저 20분 공차 게이지와 ST+SC 혼합 통신을 확인합니다. <a class="quick" href="#bench">실물 벤치 체크 ↓</a></p>
         </div>
       </div>
       <div class="exhibit">
         <figure>
-          <a class="enlarge" href="v2/views/03-right-45.png"><img id="exhibit-image" src="v2/views/03-right-45.png" alt="오른쪽 앞에서 본 R5 V2 CAD 조립체" width="830" height="778" fetchpriority="high"></a>
-          <figcaption><span>CAD 렌더링</span><strong id="exhibit-caption" aria-live="polite">오른쪽 앞 45°</strong></figcaption>
+          <a class="enlarge" href="v2/views/03-right-45.png?v=20261228"><img id="exhibit-image" src="v2/views/03-right-45.png?v=20261228" alt="오른쪽 앞 45°에서 본 head V2 반투명 CAD 조립체" width="830" height="778" fetchpriority="high"></a>
+          <figcaption><span>VTK CAD 렌더링</span><strong id="exhibit-caption" aria-live="polite">오른쪽 앞 45° (내부 투시)</strong></figcaption>
         </figure>
         <ul class="angles" aria-label="시점 선택">
-          <li><a href="v2/views/01-front.png" aria-label="정면" title="정면"><img src="v2/views/01-front.png" alt="" loading="lazy" width="80" height="75"><span>정면</span></a></li>
-          <li><a href="v2/views/02-left-45.png" aria-label="왼쪽 앞 45°" title="왼쪽 앞 45°"><img src="v2/views/02-left-45.png" alt="" loading="lazy" width="80" height="75"><span>왼쪽 앞 45°</span></a></li>
-          <li><a href="v2/views/03-right-45.png" aria-label="오른쪽 앞 45°" title="오른쪽 앞 45°" aria-current="true"><img src="v2/views/03-right-45.png" alt="" loading="lazy" width="80" height="75"><span>오른쪽 앞 45°</span></a></li>
-          <li><a href="v2/views/04-left-90.png" aria-label="왼쪽 옆 90°" title="왼쪽 옆 90°"><img src="v2/views/04-left-90.png" alt="" loading="lazy" width="80" height="75"><span>왼쪽 옆 90°</span></a></li>
-          <li><a href="v2/views/05-right-90.png" aria-label="오른쪽 옆 90°" title="오른쪽 옆 90°"><img src="v2/views/05-right-90.png" alt="" loading="lazy" width="80" height="75"><span>오른쪽 옆 90°</span></a></li>
-          <li><a href="v2/views/06-rear-left-45.png" aria-label="왼쪽 뒤 135°" title="왼쪽 뒤 135°"><img src="v2/views/06-rear-left-45.png" alt="" loading="lazy" width="80" height="75"><span>왼쪽 뒤 135°</span></a></li>
+          <li><a href="v2/views/01-front.png?v=20261228" aria-label="정면 외형" title="정면 외형"><img src="v2/views/01-front.png?v=20261228" alt="" loading="lazy" width="80" height="75"><span>정면</span></a></li>
+          <li><a href="v2/views/02-left-45.png?v=20261228" aria-label="왼쪽 앞 45° (턱 4절 링크)" title="왼쪽 앞 45°"><img src="v2/views/02-left-45.png?v=20261228" alt="" loading="lazy" width="80" height="75"><span>좌측 45°</span></a></li>
+          <li><a href="v2/views/03-right-45.png?v=20261228" aria-label="오른쪽 앞 45° (내부 투시)" title="오른쪽 앞 45°" aria-current="true"><img src="v2/views/03-right-45.png?v=20261228" alt="" loading="lazy" width="80" height="75"><span>우측 45°</span></a></li>
+          <li><a href="v2/views/04-left-90.png?v=20261228" aria-label="왼쪽 측면 90° (턱 여유)" title="왼쪽 측면 90°"><img src="v2/views/04-left-90.png?v=20261228" alt="" loading="lazy" width="80" height="75"><span>좌측 90°</span></a></li>
+          <li><a href="v2/views/05-right-90.png?v=20261228" aria-label="오른쪽 측면 90° (보드·포트)" title="오른쪽 측면 90°"><img src="v2/views/05-right-90.png?v=20261228" alt="" loading="lazy" width="80" height="75"><span>우측 90°</span></a></li>
+          <li><a href="v2/views/06-rear-left-45.png?v=20261228" aria-label="후면 좌측 135° (척추·배선)" title="후면 좌측 135°"><img src="v2/views/06-rear-left-45.png?v=20261228" alt="" loading="lazy" width="80" height="75"><span>후면 135°</span></a></li>
         </ul>
       </div>
     </section>
 
-    <section id="process" class="chapter">
-      <div class="part-title"><span>01</span><h2>해골 안으로 들어가는 순서</h2></div>
-      <p class="context">해골을 원본의 1.30배로 키워도 모터와 눈 받침을 한 덩어리로 넣기 어려웠습니다. 뼈대를 둘로 나누고, 눈 받침은 아래에서 넣도록 순서를 바꿨습니다.</p>
-      <div class="process">
-        <figure><a href="v2/process/space-map.png"><img loading="lazy" src="v2/process/space-map.png" alt="해골 내부에서 기구를 놓을 수 있는 공간을 잘라 본 지도"></a><figcaption><h3>외형을 남기고 안을 비웁니다</h3>눈이 돌아갈 자리와 턱을 당기는 연결봉이 오갈 자리를 먼저 찾았습니다.</figcaption></figure>
-        <figure><a href="v2/process/pitch-guide.png"><img loading="lazy" src="v2/process/pitch-guide.png" alt="두 눈을 함께 올리고 내리는 원호 가이드"></a><figcaption><h3>두 눈이 같은 원호를 따릅니다</h3>양쪽 눈 받침을 가로대로 잇고, 둥근 레일을 따라 함께 움직이게 했습니다.</figcaption></figure>
-        <figure><a href="v2/process/cradle-entry.png"><img loading="lazy" src="v2/process/cradle-entry.png" alt="아랫구멍으로 오른쪽 눈 받침을 넣는 일곱 자세"></a><figcaption><h3>오른쪽 뼈대부터 넣습니다</h3>오른쪽 뼈대를 내리고 바닥으로 넣은 눈 받침을 기울여 둡니다. 그다음 왼쪽 뼈대를 내립니다. <a href="#assembly">조립 그림 보기</a></figcaption></figure>
+    <!-- 01. ARCHITECTURE -->
+    <section id="architecture" class="chapter">
+      <div class="part-title"><span>01</span><h2>단순하고 정비하기 쉬운 6축 구조</h2></div>
+      <p class="context">원본 해골 스캔을 균일 <strong>1.15배</strong>로 키우고 내부를 비운 뒤, 눈·턱·목·제어보드를 독립 모듈로 나눴습니다. 앞해골 외면에는 볼트 구멍이 하나도 없고, 뒤해골 <strong>M3×12 볼트 4개</strong>만 풀면 내부 배선과 체결부에 바로 접근합니다.</p>
+      <div class="v2-arch-grid">
+        <figure class="arch-card">
+          <a href="v2/process/detail-eyes.png?v=20261228"><img loading="lazy" src="v2/process/detail-eyes.png?v=20261228" width="960" height="600" alt="윌 코글리 방식 눈 상하 요람, 평행사변형 타이바, 일체형 눈꺼풀 바이저와 코 카메라 보스"></a>
+          <figcaption>
+            <span class="chip">ID 1 · 2 · 3 (SCS0009 ×3)</span>
+            <h3>요람 탑재형 눈 &amp; 동축 눈꺼풀</h3>
+            <p>좌우 모터(ID 1)를 요람에 직접 올려 상하 기울임과 좌우 시선을 완전히 독립시켰습니다. 7개 관절 모두 기성 <strong>M3 원통 부싱(OD5×L3)</strong>을 써서 록너트를 조여도 부드럽게 돕니다. 카메라는 앞해골 코 안쪽 보스 4개에 직결합니다.</p>
+          </figcaption>
+        </figure>
+        <figure class="arch-card">
+          <a href="v2/process/detail-jaw.png?v=20261228"><img loading="lazy" src="v2/process/detail-jaw.png?v=20261228" width="960" height="600" alt="왼쪽 관자놀이 동일 평면 4절 링크 턱 구동부와 대칭 오른쪽 지지암"></a>
+          <figcaption>
+            <span class="chip">ID 6 (SCS0009 ×1)</span>
+            <h3>동일 평면 4절 링크 턱</h3>
+            <p>왼쪽 관자놀이 한 평면(<code>X=−36.8</code>)에 크랭크와 24 mm 링크를 배치해 꺾임 없이 힘을 전달합니다(지렛대 1.83×). 양쪽 턱 암(13·14)은 바닥 완전 평면으로 서포트 없이 출력되며, 아래턱(24)은 +18°로 연 채 43° 대각선으로 끼웁니다.</p>
+          </figcaption>
+        </figure>
+        <figure class="arch-card">
+          <a href="v2/process/detail-neck-spine.png?v=20261228"><img loading="lazy" src="v2/process/detail-neck-spine.png?v=20261228" width="960" height="600" alt="21번 머리 메인 척추, M3x20 평받침, 20번 L자 상하고정바와 목 상하 STS3215"></a>
+          <figcaption>
+            <span class="chip">ID 5 (STS3215-C001)</span>
+            <h3>양축 지지 목 상하 &amp; 3점 척추</h3>
+            <p><code>21번 메인 척추</code>가 목 상하 모터 양쪽 알루미늄 원판 혼을 바비큐 꼬치처럼 대칭 지지합니다. 뒤쪽 <code>M3×20</code> 2개로 척추·턱·눈 3층을 관통 결합하고, 앞해골 귀뒤 2곳과 정수리 1곳을 내부 포획 너트로 고정합니다.</p>
+          </figcaption>
+        </figure>
+        <figure class="arch-card">
+          <a href="v2/process/detail-base-board.png?v=20261228"><img loading="lazy" src="v2/process/detail-base-board.png?v=20261228" width="960" height="600" alt="17번 Ø180 바닥받침, 6x12 ID4 출구, 18번 고정덮개와 공식 STEP 방향 Waveshare 제어보드"></a>
+          <figcaption>
+            <span class="chip">ID 4 (STS3215) · Adapter (A)</span>
+            <h3>Ø180 베이스 &amp; Waveshare 제어보드</h3>
+            <p>기성 <code>Waveshare Bus Servo Adapter (A)</code>를 바닥받침 우측 뒤 보스 4개(28×37 mm)에 <code>M2×5</code>로 직결합니다. 3핀 포트는 왼쪽 <code>6×12 mm</code> 출구 쪽을, USB-C와 6V DC 잭은 오른쪽 바깥(+X)을 향합니다.</p>
+          </figcaption>
+        </figure>
       </div>
-      <div class="more-views"><span>설계 그림</span><a href="v2/process/eye-cad.png">눈 구동부</a><a href="v2/process/motor-curves.png">모터각과 출력각</a><a href="v2/process/walking-simulation.png">보행 모델</a></div>
     </section>
 
-    <section id="scenes" class="chapter">
-      <div class="part-title"><span>02</span><h2>눈이 움직인 뒤 목이 따라갑니다</h2></div>
-      <p class="context">사라졌던 사람이 다시 보이는 상황을 계산했습니다. 시선을 유지하다가 다시 찾았을 때 눈은 0.041초 뒤, 목은 0.167초 뒤에 움직였습니다. 영상은 MuJoCo 모델의 동작입니다. 실제 카메라와 모터의 응답은 아직 측정하지 않았습니다.</p>
-      <div class="cinema">
-        <figure>
-          <video controls playsinline preload="metadata" aria-label="보행 추적 시뮬레이션" src="v2/scenes/S01.mp4" poster="v2/process/walking-simulation.png"></video>
-          <figcaption aria-live="polite"><strong id="clip-title">보행 추적</strong><p id="clip-info">가상 보행자가 보이기 시작한 뒤 양쪽 시선의 오차가 처음 10° 이내로 들어오기까지 0.80초가 걸렸습니다. 이후 남은 평가 시간의 96.6%에서 이 범위를 유지했습니다.</p></figcaption>
-        </figure>
-        <div class="choices" aria-label="가상 동작 여섯 장면">
-          <a href="v2/scenes/S01.mp4" aria-current="true" data-info="가상 보행자가 보이기 시작한 뒤 양쪽 시선의 오차가 처음 10° 이내로 들어오기까지 0.80초가 걸렸습니다. 이후 남은 평가 시간의 96.6%에서 이 범위를 유지했습니다."><small>S01</small><span>보행 추적</span></a>
-          <a href="v2/scenes/S01b.mp4" data-info="−40°와 +40°에 목표를 놓았습니다. 목이 목표를 지나친 각도는 각각 0.367°와 0.314°였습니다."><small>S01b</small><span>목 40° 회전</span></a>
-          <a href="v2/scenes/S02.mp4" data-info="목과 눈을 함께 들어 올렸을 때 마지막 0.25초 동안의 시선 오차는 최대 8.681°였습니다."><small>S02</small><span>올려보기</span></a>
-          <a href="v2/scenes/S03.mp4" data-info="두 눈을 5°에서 85°까지 닫았다 열었습니다. 한 번에 1.39초, 양쪽 모두 50회를 재생합니다. 영상에서는 동작 사이의 대기 시간을 줄였습니다."><small>S03</small><span>눈 깜빡임 50회</span></a>
-          <a href="v2/scenes/S04.mp4" data-info="목을 −15°, 0°, +4°에 고정하고 턱을 열었습니다. 목이 중립일 때 턱 끝은 23.739 mm 내려갔습니다. 처짐이 없는 모델의 결과입니다."><small>S04</small><span>턱 열고 닫기</span></a>
-          <a href="v2/scenes/worst.mp4" data-info="목을 좌우 ±55°, 상하 −15°~+4°의 반대쪽 끝으로 옮겼다가 되돌립니다. 이 범위 중 일부는 현재 목 제어 한계를 벗어납니다."><small>worst</small><span>여섯 축 동시 동작</span></a>
-        </div>
-      </div>
-    </section>
+    <!-- 02. INTERACTIVE 6.0V MUJOCO + 33-PAIR SWEEP -->
+    <section id="verification" class="chapter">
+      <div class="part-title"><span>02</span><h2>6.0V MuJoCo 동역학 &amp; 전 6축 33쌍 간섭 검증</h2></div>
+      <p class="context">저장된 실제 CAD 질량과 폐루프 4절 링크 제약을 그대로 올린 <strong>전용 6.0V MuJoCo 4.2</strong> 시뮬레이션과, 전 축 동시 자세를 훑은 <strong>33쌍 FCL 삼각형 표면 거리 검사</strong> 결과입니다. 시나리오와 필터를 눌러 실제 계산값을 직접 확인하세요.</p>
 
-    <section id="limits" class="chapter">
-      <div class="part-title"><span>03</span><h2>턱과 눈을 고정하는 방법</h2></div>
-      <p class="context">나사 머리가 턱에서는 움직이는 팔에, 눈에서는 정수리 덮개에 걸렸습니다. 두 곳 모두 기존 나사를 쓸 수 있게 받침을 바꿨습니다.</p>
-      <article id="jaw" class="feature">
-        <div class="description">
-          <p class="eyebrow">턱 핀 받침 <span>오른쪽 R1 단면</span></p>
-          <h3>나사 머리를 턱 팔 반대쪽으로 옮겼습니다</h3>
-          <p>뼈대 안쪽에서 <strong>M3×8</strong>을 넣습니다. 바깥에는 너트 대신 황동 인서트를 받침에 묻습니다. 나사와 인서트는 각각 네 개입니다.</p>
-          <p>턱을 여닫는 159개 자세에서 나사와 가동부 사이에 최소 <strong>1.21 mm</strong>가 남았습니다. M3×10은 두 곳에서 팔에 걸립니다.</p>
-          <a href="v2/inspection/inserts.svg">인서트 네 곳과 축 구멍 구분하기 ↗</a>
-        </div>
-        <figure class="cut"><a href="v2/inspection/mount.svg"><img loading="lazy" src="v2/inspection/mount.svg" width="600" height="430" alt="뼈대 안쪽의 나사가 받침에 묻은 인서트에 물리고 오른쪽 팔은 비어 있는 단면"></a>
-          <figcaption>중립 자세의 R1 단면입니다. 3 mm 뼈대를 통과한 나사 끝이 인서트에서 0.5 mm 나옵니다. <a href="v2/inspection/jaw-fit.json">계산값</a></figcaption>
-        </figure>
-      </article>
-      <article id="bridge" class="feature">
-        <div class="description">
-          <p class="eyebrow">눈 브리지 <span>오른쪽 CAD 단면</span></p>
-          <h3>눈을 잇는 가로대에 너트 자리가 없습니다</h3>
-          <p>두 눈 받침을 잇는 가로대가 브리지입니다. 기존 받침에 M3 너트를 대면 연결부와 겹치고, 위쪽 나사 자리에는 2.2 mm 단차가 있습니다.</p>
-          <p><strong>새 시험편</strong>에서는 위를 평평하게 만들고 너트를 옆으로 넣는 홈을 냈습니다. 뼈대에 쓰는 M3×12와 구분해 M3×10을 대 봅니다.</p>
-          <a href="v2/process/eye-cad.png">눈 받침과 가로대 위치 보기 ↗</a>
-        </div>
-        <figure class="cut"><a href="v2/inspection/bridge.svg"><img loading="lazy" src="v2/inspection/bridge.svg" width="560" height="415" alt="오른쪽 눈 받침과 브리지의 CAD 단면. 가정한 너트가 받침과 겹치는 부분을 붉게 표시"></a><figcaption>맞변 5.5 mm, 두께 2.5 mm인 너트를 가정했습니다. 좌우 모두 1°씩 60개 방향을 검사했고 모든 방향에서 겹쳤습니다.</figcaption></figure>
-      </article>
-      <article class="feature" id="cap">
-        <div class="description">
-          <p class="eyebrow">눈 브리지 <span>눈 상하 +8°</span></p>
-          <h3>눈을 올리면 나사도 함께 움직입니다</h3>
-          <p>기존 위치에 일반 M3 머리와 와셔를 가정하면 오른쪽 나사는 정면에서 덮개와 5.063 mm 떨어져 있습니다. 눈을 올리면 <strong>+5.75°</strong> 표본부터 겹칩니다.</p>
-          <p>양쪽 나사 위치를 다르게 옮겼습니다. 새 부분과 덮개 사이의 표본 최소는 ±8°에서 <strong>오른쪽 0.604 mm, 왼쪽 1.388 mm</strong>입니다. T03으로 너트 홈 옆벽이 조일 때 벌어지는지 확인합니다.</p>
-        </div>
-        <figure class="cut"><a href="v2/inspection/cap.svg"><img loading="lazy" src="v2/inspection/cap.svg" width="560" height="405" alt="눈 상하축을 +8°로 돌렸을 때 오른쪽 나사 머리와 덮개의 예상 겹침"></a><figcaption>Ø5.5 × 높이 3 mm의 머리와 0.5 mm 와셔를 높은 쪽에 놓은 가정입니다. −8°~+8°에서 0.05°씩 계산했습니다.</figcaption></figure>
-      </article>
-      <div class="clearance">
-        <h3>움직일 때 더 좁아지는 곳</h3>
-        <p>가상 동작 <strong>57,053개 자세</strong>에서 간격을 다시 계산했습니다. 아래는 부품 60쌍 중 대표적인 세 곳의 표본 최솟값입니다. 출력 오차나 하중에 의한 휨은 포함하지 않았습니다.</p>
-        <dl>
-          <div><dt>하부 크랭크와 오른쪽 뼈대</dt><dd>0.201 mm</dd></div>
-          <div><dt>턱 연결봉과 목 상하 모터</dt><dd>0.203 mm</dd></div>
-          <div><dt>왼쪽 눈꺼풀 링크와 외피</dt><dd>0.484 mm</dd></div>
-        </dl>
-        <p>이전 검토에서 조립 후 확인하기로 한 자리입니다. 전원을 빼고 실제 틈과 걸림을 봅니다. 0.30 mm는 넣고 빼는 경로에만 적용합니다.</p>
-      </div>
-    </section>
-    <section id="build" class="chapter">
-      <div class="part-title"><span>04</span><h2>첫 출력은 네 판으로 좁혔습니다</h2></div>
-      <p class="context">뼈대는 결합부만, 눈은 오른쪽 받침과 브리지 끝만 뽑습니다. 턱은 실제로 달 아래턱까지 함께 맞춰 봅니다.</p>
-      <div class="workbench">
-        <div class="bench-copy">
-          <h3>무전원 맞춤 시험</h3>
-          <p>18점 · 예상 <strong>6시간 36분 45초</strong> · 117.78 g</p>
-          <p class="minor">P2S 0.4 mm · PETG HF · 0.20 mm · 브림 6 mm</p>
-          <div class="plates" aria-label="첫 층의 경로 선택">
-            <a href="v2/inspection/T02.svg" aria-current="true" data-info="아래쪽 너트가 헛돌지 않는지, 위에서 렌치를 넣고 두 조각을 틈 없이 조일 수 있는지 봅니다."><b>T02</b><span>뼈대 결합부<small>2점</small></span><time>32분 51초</time></a>
-          <a href="v2/inspection/P07.svg" data-info="왼쪽 맞춤판에는 보강대를 본뜬 돌기가 있습니다. L2 홈에 맞춰 두 면이 뜨지 않으면 M3×8로 조입니다."><b>P07</b><span>턱 체결 · L2 홈<small>10점</small></span><time>58분 40초</time></a>
-          <a href="v2/inspection/T03.svg" data-info="오른쪽 받침에 가이드를 끼우고, 너트를 옆으로 밀어 넣어 브리지 끝을 맞춥니다. 받침과 가이드의 출력 방향은 본 출력 후보와 같습니다."><b>T03</b><span>눈 받침과 브리지<small>5점</small></span><time>52분 17초</time></a>
-          <a href="v2/inspection/J01.svg" data-info="양쪽 팔을 실제 아래턱에 대고 축이 어긋나지 않는지 확인합니다. 이빨이 처음 닿는 위치는 외피까지 있어야 정할 수 있습니다."><b>J01</b><span>아래턱<small>1점</small></span><time>4시간 12분 57초</time></a>
+      <div class="v2-verify-grid">
+        <!-- Interactive MuJoCo 6.0V Explorer -->
+        <div class="v2-card">
+          <div class="v2-card-head">
+            <div>
+              <h3>전용 6.0V MuJoCo 6축 동시 구동</h3>
+              <p class="minor">STS3215-C001 6.0V (실속 1618 N·mm · 연속 20% = 323.6 N·mm) · SCS0009 6.0V (실속 225.6 · 연속 45.1 N·mm)</p>
+            </div>
           </div>
-          <p class="minor">슬라이서 예상치입니다. 맞춤판 두 개는 빼고, 맞으면 턱 구동부 8점과 J01은 그대로 씁니다.</p>
+          <div class="tab-pills" id="mjTabs" role="group" aria-label="MuJoCo 6.0V 시나리오 선택">
+            <button type="button" data-sc="normal" aria-pressed="true">정상 출력 (582 g)</button>
+            <button type="button" data-sc="heavy" aria-pressed="false">100% 솔리드 + 2× 마찰 (910 g)</button>
+            <button type="button" data-sc="hold" aria-pressed="false">정적 최악 유지 (+20°)</button>
+          </div>
+          <div id="mjSummary" class="v2-stat-line" aria-live="polite"></div>
+          <div id="mjBars" class="mj-bars"></div>
+          <p class="minor" style="margin-top:.85rem;">막대 색은 <strong>연속 20% 허용치(spec/conditions.md 5절) 대비 RMS 비율</strong>이며, 괄호 안은 피크 실속 비율입니다. 시뮬레이션은 토크·속도 판정이며 기동 전류와 발열은 실물에서 측정합니다. <a href="v2/data/mujoco-6axis-6V.png?v=20261228">토크 시계열 그래프 ↗</a> · <a href="v2/data/mujoco-6axis-6V.json">원본 JSON</a></p>
         </div>
-        <figure class="pathplate">
-          <a id="plate-link" href="v2/inspection/T02.svg"><img id="plate-image" loading="lazy" src="v2/inspection/T02.svg" width="300" height="300" alt="T02 뼈대 결합부 단면의 첫 층 경로"></a>
-          <div class="legend"><span>부품</span><span>브림</span><span>지지대</span></div>
-          <figcaption aria-live="polite"><strong id="plate-title">T02 · 뼈대 결합부</strong><p id="plate-info">아래쪽 너트가 헛돌지 않는지, 위에서 렌치를 넣고 두 조각을 틈 없이 조일 수 있는지 봅니다.</p></figcaption>
-        </figure>
-      </div>
-      <p class="caption">브림은 첫 층에 둘러 찍는 얇은 테두리입니다. 처음에는 설정만 바꿔도 지지대에 가려 테두리가 빠졌습니다. 눈 받침은 평평한 면을 아래로 돌리고 턱 구동부는 지지대 방식을 바꿨습니다.</p>
-      <article class="feature optics" id="optics">
-        <div class="description">
-          <p class="eyebrow">선택 장식 <span>O02 · O03</span></p>
-          <h3>이번에는 기본 안구만 씁니다</h3>
-          <p>홍채와 동공은 약 0.13 mm로 얇아 슬라이서에서 일부가 빠졌습니다. 왼쪽 홍채는 설계 면적의 27.8%에만 출력 경로가 생겼습니다.</p>
-          <p><strong>O02와 O03은 빼고 도색도 생략합니다.</strong> 안구는 P04에 팔과 한 몸으로 들어 있습니다. 영상과 3D에 보이는 눈동자는 이전 시선 표시입니다.</p>
+
+        <!-- Interactive 33-Pair Coupled Sweep Table -->
+        <div class="v2-card">
+          <div class="v2-card-head">
+            <div>
+              <h3>전 6축 33쌍 교차 스윕 간격 (FCL 실측)</h3>
+              <p class="minor">최소 기준 0.50 mm · 동축 베어링(0.20 mm) 별도 확인 · <strong style="color:var(--sc-accent);">FAIL 0건</strong></p>
+            </div>
+          </div>
+          <div class="tab-pills" id="swTabs" role="group" aria-label="간섭 스윕 구간 필터">
+            <button type="button" data-fl="tight" aria-pressed="true">긴밀 구간 0.5~1.0 mm (6쌍)</button>
+            <button type="button" data-fl="all" aria-pressed="false">전체 33쌍</button>
+            <button type="button" data-fl="pass" aria-pressed="false">여유 구간 ≥ 1.0 mm (27쌍)</button>
+          </div>
+          <div class="v2-table-scroll">
+            <table class="v2-table">
+              <thead><tr><th>최소 틈</th><th>검사 쌍</th><th>최악 자세</th></tr></thead>
+              <tbody id="swBody"></tbody>
+            </table>
+          </div>
+          <p class="minor" style="margin-top:.85rem;">공칭 CAD 표면 거리이며 출력 오차·하중 휨은 포함하지 않습니다. <a href="v2/data/sweep-6axis-33pairs.png?v=20261228">6시점 스윕 오버레이 ↗</a> · <a href="v2/data/sweep-6axis-33pairs.json">원본 JSON</a></p>
         </div>
-        <figure class="cut"><a href="v2/inspection/optics.svg"><img loading="lazy" width="760" height="324" src="v2/inspection/optics.svg" alt="왼쪽 홍채의 설계 면적 27.8%, 동공 59.5%에 압출 경로가 있습니다."></a><figcaption>왼쪽 안구용 두 부품을 따로 확대했습니다. 청록색은 모든 층의 부품 경로를 겹쳐서 위에서 본 면적입니다.</figcaption></figure>
-      </article>
-      <div class="measure">
-        <h3>시험편에서 볼 것</h3>
-        <p><b>턱</b>　<a href="v2/inspection/inserts.svg">금색으로 표시한 네 곳</a>에만 짧은 인서트(TC-M3×3.0)를 넣습니다. 왼쪽 가운데는 축 구멍입니다. <a href="v2/inspection/L2.svg">왼쪽 맞춤판의 돌기를 L2 홈에 맞추고</a> 두 면이 밀착되면 와셔 없이 조입니다. 팔이 걸리는지 확인합니다.</p>
-        <p><b>눈 받침</b>　T03의 외피와 뼈대 단면에서는 좁은 두 곳만 봅니다. 전체 반입은 실제 외피와 양쪽 뼈대가 있어야 확인할 수 있습니다.</p>
-        <p><b>브리지</b>　너트가 헛돌지 않고 나사 머리가 뜨지 않아야 합니다. 오른쪽 홈 중앙에서 옆벽이 1.65 mm로 얇아 조임 중 균열이 생기면 멈춥니다.</p>
       </div>
     </section>
 
-    <section id="assembly" class="chapter">
-      <div class="part-title"><span>05</span><h2>바닥과 정수리를 함께 여는 조립 순서</h2></div>
-      <p class="context">머리를 목에서 떼고 위아래를 연 상태에서 시작합니다. 그림의 오른쪽과 왼쪽은 로봇 기준입니다. 아래 간격은 조립 경로에서 계산한 하한입니다.</p>
-      <div class="sequence">
-        <div class="step-head">
-          <button type="button" data-move="-1" aria-label="이전 조립 그림" disabled>← 이전</button>
-          <span id="step-count" aria-live="polite">1 / 11</span>
-          <button type="button" data-move="1" aria-label="다음 조립 그림">다음 →</button>
-        </div>
-        <figure>
-          <a href="v2/assembly/00-prep.png" id="step-link"><img loading="lazy" src="v2/assembly/00-prep.png" id="step-image" width="1973" height="908" alt="정수리와 바닥 열기"></a>
-          <figcaption aria-live="polite"><h3 id="step-title">준비 · 위아래 열기</h3><p id="step-info">전원을 분리하고 머리를 받칩니다. 정수리 뚜껑 B와 목을 분리합니다. 눈 구동부와 아래턱은 뒤에 답니다.</p></figcaption>
-        </figure>
-        <div class="step-map" aria-label="조립 단계 선택">
-          <a href="v2/assembly/00-prep.png" aria-current="true" data-info="전원을 분리하고 머리를 받칩니다. 정수리 뚜껑 B와 목을 분리합니다. 눈 구동부와 아래턱은 뒤에 답니다." data-title="위아래 열기"><b>준비</b><span>위아래 열기</span></a>
-          <a href="v2/assembly/01-right-frame.png" data-info="FrameB 아래의 육각 홈에 너트 두 개를 먼저 넣습니다. 정수리로 비스듬히 내립니다. 경로 하한은 0.312 mm입니다." data-title="오른쪽 뼈대"><b>01</b><span>오른쪽 뼈대</span></a>
-          <a href="v2/assembly/02-cradle-R-park.png" data-info="바닥에서 오른쪽 눈 받침을 넣고 기울여 잡아 둡니다. 임시 위치까지 0.358 mm가 남습니다." data-title="오른쪽 받침"><b>02</b><span>오른쪽 받침</span></a>
-          <a href="v2/process/cradle-entry.png" data-info="아래에서부터 그림의 순서로 돌려 넣습니다. 일곱 번째 자세를 유지해야 왼쪽 뼈대를 넣을 길이 납니다." data-title="일곱 자세"><b>02b</b><span>일곱 자세</span></a>
-          <a href="v2/assembly/03-left-frame.png" data-info="오른쪽 받침을 잡고 정수리에서 FrameA를 내립니다. 뼈대의 두 구멍이 맞는지 봅니다. 경로 하한은 0.350 mm입니다." data-title="왼쪽 뼈대"><b>03</b><span>왼쪽 뼈대</span></a>
-          <a href="v2/assembly/04-seat-cradles.png" data-info="왼쪽 눈 받침을 아래에서 넣은 다음 오른쪽 받침의 기울기를 풉니다. 하한은 왼쪽 0.381 mm, 오른쪽 0.357 mm입니다." data-title="받침 맞추기"><b>04</b><span>받침 맞추기</span></a>
-          <a href="v2/assembly/05-m3-joint.png" data-info="위에서 M3×12 두 개를 넣고 2.5 mm 육각렌치로 조입니다. 몸통의 경로 하한은 0.321 mm, 공구는 0.596 mm입니다." data-title="뼈대 결합"><b>05</b><span>뼈대 결합</span></a>
-          <a href="v2/inspection/inserts.svg" data-info="왼쪽 L2 홈을 보강대에 맞춥니다. 오른쪽은 반대 면에 MR104를 먼저 끼웁니다. 맞춤판을 빼고, 목과 팔을 달기 전에 2.5 mm L렌치로 안쪽에서 조입니다." data-title="턱 핀 받침 · P07 수정판"><b>06</b><span>턱 핀 받침</span></a>
-          <a href="v2/assembly/07-camera-cover.png" data-info="플러그를 빼고 케이블을 치운 뒤 덮개를 기울여 넣습니다. 경로 하한은 0.330 mm입니다. 덮개를 고정한 다음에 플러그를 꽂습니다." data-title="카메라 덮개"><b>07</b><span>카메라 덮개</span></a>
-          <a href="v2/process/eye-cad.png" data-info="가이드를 바깥쪽으로 6.5 mm 밀어 맞춥니다. 그림은 이전 형상입니다. 새 브리지와 받침은 한 세트로 사용합니다." data-title="눈 브리지 · 체결 보류"><b>08a</b><span>눈 브리지</span></a>
-          <a href="v2/assembly/08b-jaw-and-cap.png" data-info="ID6 모터와 뼈대의 밀착, 턱 처짐, 배선과 가동 여유를 먼저 확인합니다. 고정 방법과 강성 문제가 해결된 뒤 뚜껑을 닫습니다." data-title="턱과 뚜껑 · 조립 계획"><b>08b</b><span>턱과 뚜껑</span></a>
-        </div>
-      </div>
-      <p class="caption">06은 새 받침을 출력판 위에서 본 그림입니다. 나머지 조립 그림과 3D는 변경 전 위치를 보여 줍니다. 새 받침은 아래에서 하나씩 넣고 왼쪽은 바깥으로 약 3 mm 비켜 올립니다.</p>
-    </section>
-
-    <section id="bench" class="chapter">
-      <div class="part-title"><span>06</span><h2>모터를 연결하기 전</h2></div>
-      <div class="checklist">
-        <div><h3>전원 구분</h3><p>받침 뒤 XT30은 5 V, XT60은 12 V입니다. 안쪽 A5 보드에서는 J1과 J2가 같은 XT30 모양입니다. <b>J1은 5 V, J2는 12 V</b>이므로 선 양끝의 표기와 극성, J2 잠금쇠를 확인합니다.</p></div>
-        <div><h3>동작 범위</h3><p>목의 상하 목표는 −15°~+4°입니다. V2 제어 변경안은 영점에서 −149틱과 +30틱까지만 허용해 약 −13.10°~+2.64°에서 멈춥니다. 여섯 축 모두 실제 영점과 방향을 재야 합니다.</p></div>
-        <div><h3>닫힘 복귀</h3><p>턱은 이빨이 처음 닿는 지점을 0으로 잡습니다. 열림 끝은 +157틱이고 전시 모드에서 자동으로 닫기를 시작할 수 있는 범위는 +110틱까지입니다. 완전히 열린 상태의 복귀는 검증이 남았습니다.</p></div>
-      </div>
-      <div class="base-note">
-        <h3>받침 여덟 점을 새로 출력합니다</h3><p>OpenRB 고정판, 하부 덮개, J2 잠금쇠, 베어링 누름쇠 3개와 목 멈춤 패드 2개를 <a href="v2/inspection/S04.svg">S04 한 판</a>에 모았습니다. 예상 1시간 33분 47초, 29.05 g입니다. 첫 네 판과 별도입니다.</p>
-        <p>원본 S01에는 나사 머리 자리 네 곳에 지지대가 들어갔습니다. B26에서 쓰던 지지대 차단 설정을 복원하자 해당 범위에 지지대가 생긴 층이 23개 중 19개에서 0개로 줄었습니다.</p>
-        <p>목 회전판과 누름쇠의 틈은 계산상 0.250 mm까지 좁아집니다. 조립 후 손으로 돌려 확인합니다. <a href="v2/inspection/F06.svg">새 F06</a>에서는 플러그 통로의 얇은 조각을 없애고 가이드만 눕혔습니다.</p>
-      </div>
-      <div class="records"><h3>작업대 기록</h3><p>실측값은 비워 두었습니다. 간격표의 계산값과 실제로 잰 값을 나란히 비교할 수 있습니다.</p>
-        <div class="actions"><a class="button" download href="v2/inspection/bench.csv">시험 기록지 ↓</a><a class="button" download href="v2/inspection/gaps.csv">간격 확인표 ↓</a><a class="button" href="v2/inspection/trial-results.json">시험판 설정·해시</a></div>
-      </div>
-    </section>
-    <section class="chapter" id="decisions">
-      <div class="part-title"><span>07</span><h2>본 출력 전 확인할 곳</h2></div>
-      <p class="context">받침을 새로 만들고 눈 장식을 빼면 본체 구성은 18판 63점입니다. 턱 체결과 시험편 결과를 확인할 때까지 전체 출력과 구동은 보류합니다.</p>
+    <!-- 03. DESIGN DETAILS FROM INDEPENDENT AUDITS -->
+    <section id="details" class="chapter">
+      <div class="part-title"><span>03</span><h2>외부 독립 감사로 다듬은 핵심 디테일</h2></div>
+      <p class="context">직접 만든 CAD를 독립 감사 에이전트 두 곳에서 실제 제조사 STEP(Waveshare `ST3215.step` · `Bus Servo Adapter (A)`)과 조립 경로로 교차 검수해, 출력 전 막힐 뻔한 다섯 곳을 모두 해소했습니다.</p>
       <div class="decision-list">
-        <div><a href="v2/inspection/L2.svg">왼쪽 L2 홈 그림 ↗</a><p><b>보강대 쪽만 얇게</b>둘레 약 330°는 3.025 mm입니다. 홈 안쪽은 가장 얇은 곳이 2.125 mm입니다.</p><p><b>조이기 전 확인</b>계산상 틈은 0.16 mm입니다. 돌기와 홈을 맞췄을 때 들뜨면 멈춥니다.</p></div>
-        <div><a href="#bridge">눈 브리지 ↗</a><p><b>T03 무전원 시험</b>너트 삽입, 나사 물림과 옆벽을 확인합니다.</p><p><b>본체 조립</b>양쪽 받침과 가로대를 함께 바꾸고 덮개와 간격을 확인합니다.</p></div>
-        <div><a href="#build">턱 연결봉 ↗</a><p><b>먼저 PETG로 조립</b>턱 끝이 6.7 mm 이상 내려가고 13°까지 열렸다 닫히는지 봅니다.</p><p><b>강선은 조건부</b>실제로 휨이 동작을 방해할 때만 변경을 검토합니다.</p></div>
-        <div><a href="#bench">첫 운전 ↗</a><p><b>현재 제어 한계 유지</b>실물 영점과 끝각을 먼저 확인합니다.</p><p><b>구동 전 확인</b>배선과 축별 보정이 끝나면 좁은 범위부터 시험합니다.</p></div>
+        <div>
+          <a href="v2/process/detail-base-board.png?v=20261228">17번 출구 &amp; 보드 방향 ↗</a>
+          <p><b>ID 4 출구 6×12 mm 관통</b>공칭 4.7×9.9 mm 3핀 커넥터가 Z방향으로 곧장 통과하도록 6×8에서 6×12 mm로 넓혀 최소 <strong>0.650 mm</strong>를 확보했습니다.</p>
+          <p><b>공식 Waveshare STEP 일치</b>보드 기둥 4곳(28×37 mm)은 유지하고 USB-C·단자대·6V DC를 오른쪽(+X), 3핀 포트 2개를 왼쪽 출구 쪽으로 정렬했습니다. 나사 머리↔부품 최소 <strong>0.950 mm</strong>, 개별 Ø1.52 공구 탐침 4곳 통과.</p>
+        </div>
+        <div>
+          <a href="v2/process/detail-neck-spine.png?v=20261228">21번 45° 홈 &amp; M3×20 통일 ↗</a>
+          <p><b>45° 조립 홈(줄질 0)</b>실제 STS3215 오른쪽 아이들러 축이 원판보다 0.55 mm 튀어나와 있어, 21번 오른쪽 팔 안쪽에 45° 홈을 파 대각선 삽입 시 최소 <strong>0.200 mm</strong>로 통과합니다.</p>
+          <p><b>볼트 7종 → 6종 통일</b>M3×18 접시머리를 없애고 Ø8×+1.30 mm 평받침을 올려 기존 <strong>ISO 7380 M3×20</strong>으로 통일했습니다(너트 밖 +0.65 mm, 눈 타이바 최소 <strong>0.724 mm</strong>).</p>
+        </div>
+        <div>
+          <a href="v2/process/detail-eyes.png?v=20261228">09번 눈꺼풀 &amp; 22번 앞해골 ↗</a>
+          <p><b>바이저 측면 −1.1 mm 정리</b>안와 옆벽 마찰 위험을 없애려고 09번 양끝을 1.1 mm씩 줄였습니다. Ø28 안구 덮개 여유(+1.50 mm/측)를 유지하면서 측면 틈이 1.229 → <strong>1.747 mm</strong>로 늘었습니다.</p>
+          <p><b>앞해골 −10 mm 진입 경로</b>귀뒤 보스를 11 mm 올려 아래턱 간섭을 없앤 대신, 22번 앞해골은 약 <strong>10 mm 낮춰 밀다가 안구를 지난 뒤 올려 안착</strong>합니다.</p>
+        </div>
+        <div>
+          <a href="v2/viewer.html">목 이탈 차단 &amp; 멈춤턱 ↗</a>
+          <p><b>20번 L자 후크 &amp; 타이트 포켓</b>목 상하 모터가 위로 빠지지 않도록 20번 상단 후크(이탈 잠금 <strong>186.7 mm³</strong>)를 넣고, 포켓 공차를 조여 중심 흔들림을 <strong>0.90°</strong>로 낮췄습니다.</p>
+          <p><b>물리 멈춤턱 내장</b>전원이 꺼져도 고개가 확 꺾이지 않게 목 상하 <strong>±24.0°</strong>, 좌우 <strong>±47.5°</strong> 일체형 멈춤턱을 넣었습니다.</p>
+        </div>
       </div>
     </section>
+
+    <!-- 04. BAMBU P2S PRINT PACK & BOM -->
+    <section id="print" class="chapter">
+      <div class="part-title"><span>04</span><h2>Bambu Lab P2S 출력팩 (25개 STL · 고유 23종 · ~633 g)</h2></div>
+      <p class="context">모든 STL은 바닥 밀착 방향(<code>Zmin = 0.00 mm</code>)과 방수 단일 메쉬 검사를 마쳤습니다. 조립 번호는 25개로 유지하되 <strong><code>03=04</code>(안구 ×2)</strong>와 <strong><code>08=16</code>(24 mm 링크 ×2)</strong>는 완전 동일 형상이라 원형 23종만 관리하면 됩니다.</p>
+
+      <div class="v2-card">
+        <div class="tab-pills" id="stlTabs" role="group" aria-label="STL 출력 조건 필터">
+          <button type="button" data-stl="all" aria-pressed="true">전체 25개 (~633 g)</button>
+          <button type="button" data-stl="nosup" aria-pressed="false">서포트 OFF (11개)</button>
+          <button type="button" data-stl="brim" aria-pressed="false">브림 6 mm 권장/필수 (7개)</button>
+          <button type="button" data-stl="common" aria-pressed="false">공용품 (03=04 · 08=16)</button>
+        </div>
+        <div class="v2-table-scroll">
+          <table class="v2-table">
+            <thead><tr><th>파일명</th><th>크기 (mm)</th><th>바닥면 (mm²)</th><th>부피 (cm³)</th><th>출력 안내</th></tr></thead>
+            <tbody id="stlBody"></tbody>
+          </table>
+        </div>
+        <div class="measure" style="margin-top:1.25rem;">
+          <h3>출력 전 반드시 지킬 3가지</h3>
+          <p><b>① 00 공차 게이지(20분) 먼저 확인</b>　Ø1.95 M2 직결 구멍이 헐거워지지 않도록 전체 부품에 일괄 X-Y 구멍 확대를 걸지 말고, <code>00</code> 게이지에 실제 <code>M2×5</code> 나사와 <code>OD5×L3</code> 부싱을 먼저 끼워 본 뒤 필요한 링크류에만 국소 보정을 적용합니다.</p>
+          <p><b>② 접지면 작은 부품은 대형판과 분리</b>　<code>01, 03, 04, 06, 09, 21, 24</code>는 외곽 브림 6 mm를 권장하며, 특히 첫 층 단면이 작은 <strong><code>03, 04, 09</code>는 4시간 이상 대형 출력물(<code>17, 22, 23</code>)과 별도 판</strong>으로 뽑습니다.</p>
+          <p><b>③ PLA 시험 후 목 3부품 PETG HF</b>　초기 동작 검증은 PLA로 빠르게 마친 뒤, 하중과 발열이 모이는 <strong><code>17, 19, 21</code></strong>만 PETG HF로 교체 출력하면 장기 내구성이 안정적입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. ASSEMBLY, WIRING & BENCH CHECKLIST -->
+    <section id="assembly" class="chapter">
+      <div class="part-title"><span>05</span><h2>9단계 조립 · 통일 6.0V 배선 · 실물 벤치 체크</h2></div>
+      <p class="context">단계별 그림 도식, 체크박스 진행률 저장, 클릭형 6.0V 배선도, 볼트 6종 64개 구매표는 전용 인터랙티브 절차서에 모았습니다.</p>
+
+      <div class="v2-cta-band">
+        <div>
+          <h3>인터랙티브 조립·배선 절차서 (Step 0~8)</h3>
+          <p>부품 목록·공구·체결 단면 SVG·클릭형 배선도·6종 볼트 BOM을 한 화면에서 확인합니다.</p>
+        </div>
+        <div class="actions" style="margin:0;">
+          <a class="button primary" href="v2/assembly-guide.html">조립 절차서 (Step 0~8) <span>↗</span></a>
+          <a class="button" href="v2/assembly-guide.html#wiring">6.0V 배선도 <span>↗</span></a>
+          <a class="button" href="v2/assembly-guide.html#bom">전체 BOM <span>↗</span></a>
+        </div>
+      </div>
+
+      <div id="bench" class="checklist">
+        <div>
+          <h3>통일 배선 (분배 보드 2개)</h3>
+          <p><strong>Port 1(목 ST):</strong> 데크 1:5 패시브 분배 보드에서 <code>ID 4</code>(기본 15 cm 선 1줄만 <code>6×12</code> 통과)와 <code>ID 5</code>(25 cm 연장선)로 분기합니다.<br><strong>Port 2(머리 SC):</strong> 40 cm 연장선 1줄로 뒤해골 안쪽 1:5 분배 보드에 올려 <code>4× SCS0009</code> 고정 리드를 연결합니다.</p>
+        </div>
+        <div>
+          <h3>ST+SC 혼합 통신 &amp; 5A 실측</h3>
+          <p>Waveshare 공식 안내상 두 포트는 DATA를 공유하며 ST·SC 혼용을 권장하지 않습니다. <strong>개별 ID 세팅 후 ST 1대 + SC 1대 혼합 읽기/쓰기와 6.0V 5A 기동 전류·말단 전압</strong>을 벤치에서 먼저 확인하세요. 오류가 나면 Port 2 40 cm 선 1개만 별도 어댑터로 분리하면 끝납니다.</p>
+        </div>
+        <div>
+          <h3>실물 캘리퍼스 &amp; 5 N 전복 체크</h3>
+          <p><code>STS3215</code> 양축 원판 혼 바깥 폭이 <code>37.25 mm</code>인지 <code>36.4 mm</code>인지 먼저 재고(36.4면 양쪽 0.4 mm 와셔/PET 시임), 조립 후 목 유격 기준(좌우 멈춤턱 여유 ≥2° · 상하 ≤1.5°) 초과 시에만 <code>0.1 mm</code> PET 시임을 댑니다. 5 N 밀기 기준은 <code>17번</code> 외곽 <code>4× Ø4.5</code> 책상 볼트 고정으로 충족합니다.</p>
+        </div>
+      </div>
+    </section>
+
     <footer class="resources">
-      <div class="more-views"><span>12월 7일 원본</span><a href="https://github.com/ckh7488/head/blob/70b05f53c60a7e4340922834bccf8cf7bd3cfa4a/mechanical/revisions/v2/release/review/FINAL-3.md">통합 CAD 검사</a><a href="https://github.com/ckh7488/head/blob/70b05f53c60a7e4340922834bccf8cf7bd3cfa4a/mechanical/revisions/v2/release/design/scenes-v3/STATUS.md">장면별 계산</a><a href="v2/inspection/results.json">초기 재검사 기록</a></div>
+      <div class="more-views">
+        <span>GitHub 저장소 (head V2)</span>
+        <a href="https://github.com/ckh7488/head">메인 저장소 ↗</a>
+        <a href="https://github.com/ckh7488/head/tree/main/cad">FreeCAD 조립본</a>
+        <a href="https://github.com/ckh7488/head/tree/main/print/stl">25개 출력 STL</a>
+        <a href="https://github.com/ckh7488/head/blob/main/spec/v2-audit-summary.md">7단계 검증 요약</a>
+        <a href="https://github.com/ckh7488/head/tree/main/simulation">6.0V MuJoCo XML·JSON</a>
+      </div>
       <details>
-        <summary>이전 설계 B25 · 배선, 회로, 조립 기록</summary>
+        <summary>이전 설계 B25 (다이나믹셀 · A5 허브 아카이브)</summary>
         <ul class="source-links">
-          <li><a href="demo/">3D 구동</a></li>
-          <li><a href="assembly/">171단계 조립</a></li>
-          <li><a href="wiring/diagram/">핀별 배선도</a></li>
-          <li><a href="wiring/">3D 배선과 정비</a></li>
+          <li><a href="demo/">B25 3D 구동</a></li>
+          <li><a href="assembly/">B25 171단계 조립</a></li>
+          <li><a href="wiring/diagram/">B25 핀별 배선도</a></li>
+          <li><a href="wiring/">B25 3D 배선과 정비</a></li>
           <li><a href="a5/">A5 회로도·PCB</a></li>
-          <li><a href="guide/">제작 안내</a></li>
-          <li><a href="guide/status/">검사 결과와 범위</a></li>
+          <li><a href="guide/">B25 제작 안내</a></li>
+          <li><a href="https://github.com/ckh7488/head/tree/legacy/r5-b25">GitHub legacy/r5-b25 브랜치</a></li>
           <li><a href="https://github.com/ckh7488/head/tree/r5-b25-a5-prototype">GitHub 초도 제작 태그</a></li>
-          <li><a href="https://github.com/ckh7488/head/blob/r5-b25-a5-prototype/web/README.md#모델과-자료-출처">모델 출처와 라이선스</a></li>
         </ul>
       </details>
-      <p class="minor">외피와 아래턱은 BoneHub의 <em>Visible Human Full-Skeleton 3D Bone Models</em> 중 두개골·아래턱 스캔을 정합하고 가공한 파생물입니다. <a href="https://github.com/ckh7488/head/blob/70b05f53c60a7e4340922834bccf8cf7bd3cfa4a/mechanical/inputs/anatomy/README.md">원본과 가공 기록</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+      <p class="minor">해골 외피와 아래턱은 BoneHub의 <em>Visible Human Full-Skeleton 3D Bone Models</em> 두개골·아래턱 스캔을 균일 1.15배 정합 및 내부 가공한 파생물입니다. <a href="https://doi.org/10.57967/hf/10464">원본 DOI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
     </footer>
   </main>
 </body>
