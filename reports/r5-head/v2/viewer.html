@@ -193,8 +193,8 @@
 
     // Load verified JSON + compact binary meshes
     const [sceneData, binBuf] = await Promise.all([
-      fetch('head_v2_scene.json').then(r => r.json()),
-      fetch('head_v2_meshes.bin').then(r => r.arrayBuffer()),
+      fetch('head_v2_scene.json?v=20261229b').then(r => r.json()),
+      fetch('head_v2_meshes.bin?v=20261229b').then(r => r.arrayBuffer()),
     ]);
     const K = sceneData.kinematics;
 

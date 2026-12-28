@@ -43,7 +43,7 @@
     ['eyeyaw',    '눈 좌우 (ID 1 · SCS)'],
   ];
 
-  fetch('v2/data/mujoco-6axis-6V.json').then(r => r.json()).then(mj => {
+  fetch('v2/data/mujoco-6axis-6V.json?v=20261229b').then(r => r.json()).then(mj => {
     const tabs = [...document.querySelectorAll('#mjTabs button')];
     const renderMj = key => {
       tabs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sc === key)));
@@ -77,7 +77,7 @@
   }).catch(() => { get('#mjSummary').textContent = 'MuJoCo JSON 로드 실패'; });
 
   // 3. Interactive 33-Pair 6-Axis Sweep Explorer
-  fetch('v2/data/sweep-6axis-33pairs.json').then(r => r.json()).then(sw => {
+  fetch('v2/data/sweep-6axis-33pairs.json?v=20261229b').then(r => r.json()).then(sw => {
     const rows = sw.ranked_clearances || sw.sweeps || sw.results || [];
     const sorted = [...rows].sort((a, b) => a.min_mm - b.min_mm);
     const tabs = [...document.querySelectorAll('#swTabs button')];
@@ -107,7 +107,7 @@
   const brimIds = new Set(['01','03','04','06','09','21','24']);
   const commonIds = new Set(['03','04','08','16']);
 
-  fetch('v2/data/print-manifest.json').then(r => r.json()).then(items => {
+  fetch('v2/data/print-manifest.json?v=20261229b').then(r => r.json()).then(items => {
     const tabs = [...document.querySelectorAll('#stlTabs button')];
     const renderStl = fl => {
       tabs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stl === fl)));
