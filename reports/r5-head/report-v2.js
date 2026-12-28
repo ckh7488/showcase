@@ -102,8 +102,8 @@
     renderSw('tight');
   }).catch(() => {});
 
-  // 4. Interactive 25-STL Print Pack Filter
-  const noSupIds = new Set(['00','07','08','10','11','13','14','15','16','18','20']);
+  // 4. Interactive 25-STL Print Pack Filter (matched to 3MF P2S profiles!)
+  const noSupIds = new Set(['07','08','10','11','15','16','18','20']);
   const brimIds = new Set(['01','03','04','06','09','21','24']);
   const commonIds = new Set(['03','04','08','16']);
 
