@@ -131,7 +131,7 @@
     {
       "id": "r5-head",
       "title": "head V2 · 사람을 따라보는 해골 로봇",
-      "summary": "외주 금속 가공과 맞춤 PCB 없이 3D 프린트 22종, 기성 Feetech 서보 6개, Waveshare 어댑터, 표준 볼트 5종으로 완성한 6축 해골 로봇입니다. 실시간 3D 뷰어, 6.0V MuJoCo·33쌍 간섭 결과, P2S 3MF 28개와 9단계 조립·배선 절차를 담았습니다.",
+      "summary": "외주 금속 가공과 맞춤 PCB 없이 3D 프린트 22종, 기성 Feetech 서보 6개, Waveshare 어댑터, 표준 볼트 5종으로 완성한 6축 해골 로봇입니다. 실시간 6축 3D 뷰어, 23단계 3D 조립 순서 뷰어, 6.0V MuJoCo·33쌍 간섭 결과, P2S 3MF 28개를 담았습니다.",
       "category": "로봇 · 기구와 전장",
       "date": "2026-12-29",
       "path": "reports/r5-head/",
