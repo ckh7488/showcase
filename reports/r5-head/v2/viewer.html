@@ -460,7 +460,7 @@
       btnDemo.setAttribute('aria-pressed', String(state.demo));
       btnDemo.textContent = state.demo ? '⏸ 일시정지' : '▶ 자동 동작';
     }
-    btnDemo.addEventListener('click', () => { state.demo = !state.demo; updateDemoBtn(); });
+    btnDemo.addEventListener('click', () => { btnDemo.blur(); state.demo = !state.demo; updateDemoBtn(); });
 
     document.querySelectorAll('[data-pose]').forEach(b => b.addEventListener('click', () => {
       state.demo = false; updateDemoBtn();

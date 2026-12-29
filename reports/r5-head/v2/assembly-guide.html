@@ -96,6 +96,17 @@
       border: 1px solid var(--line); font-size: 12.5px; color: var(--ink); font-weight: 600;
       box-shadow: 0 2px 8px rgba(0,0,0,0.06); pointer-events: none;
     }
+    #cam-views {
+      position: absolute; top: 12px; right: 12px; z-index: 5;
+      display: flex; gap: 4px; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--line); padding: 3px; border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    #cam-views button {
+      padding: 4px 8px; border-radius: 5px; border: 0; background: transparent;
+      color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    #cam-views button:hover { background: #ece8e0; color: var(--ink); }
     #legend {
       position: absolute; left: 12px; bottom: 12px; z-index: 5;
       display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
@@ -116,11 +127,19 @@
     #stage-tools button:hover { background: #fff; border-color: var(--accent); }
     #stage-tools button[aria-pressed="true"] { background: #1b2428; border-color: #1b2428; color: #fff; }
 
-    /* Right Crisp Instruction Card */
+    /* Right Crisp Instruction Card (Anchored bottom controls -> ZERO layout jump on ←/→!) */
     #card {
-      padding: 18px 18px 20px; border-left: 1px solid var(--line);
-      overflow-y: auto; background: var(--card);
+      padding: 18px 18px 16px; border-left: 1px solid var(--line);
+      background: var(--card); overflow: hidden;
       display: flex; flex-direction: column; gap: 12px;
+    }
+    .card-body {
+      flex: 1; min-height: 0; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 12px; padding-right: 2px;
+    }
+    .card-foot {
+      flex-shrink: 0; display: flex; flex-direction: column; gap: 10px;
+      padding-top: 10px; border-top: 1px solid var(--line);
     }
     #meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
     #meta b { color: var(--accent); font-weight: 700; }
@@ -158,7 +177,7 @@
     .scrub-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
     .scrub-row input { flex: 1; accent-color: var(--accent); cursor: pointer; }
 
-    .nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); }
+    .nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .nav-row button {
       padding: 9px 12px; border-radius: 8px; border: 1px solid #c9c3b8;
       background: #fff; color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
@@ -208,11 +227,12 @@
       .view-panel { height: auto; }
       #viewAssy { grid-template-columns: 1fr; }
       #stage { height: 50vh; min-height: 300px; order: 1; }
-      #card { order: 2; border-left: 0; border-top: 1px solid var(--line); }
+      #card { order: 2; border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
+      .card-body { overflow: visible; }
       #list { order: 3; border-right: 0; border-top: 1px solid var(--line); max-height: 44vh; }
     }
     @media (max-width: 640px) {
-      #part-pill { display: none; }
+      #part-pill, #cam-views { display: none; }
       #stage-tools { top: 10px; right: 10px; bottom: auto; }
       #legend { left: 10px; right: 10px; bottom: 10px; font-size: 11px; gap: 8px; padding: 4px 8px; }
     }
@@ -239,50 +259,62 @@
       <canvas id="view"></canvas>
       <div id="loading" role="status">3D 조립 모델 불러오는 중…</div>
       <div id="part-pill">부품을 클릭하면 이름이 표시됩니다</div>
+      <div id="cam-views" aria-label="빠른 시점">
+        <button type="button" data-qview="front">정면</button>
+        <button type="button" data-qview="left">좌</button>
+        <button type="button" data-qview="right">우</button>
+        <button type="button" data-qview="rear">후면</button>
+        <button type="button" data-qview="top">위</button>
+      </div>
       <div id="legend">
-        <span><i style="background:#2563eb"></i>이번 단계 부품</span>
+        <span><i style="background:#1d4ed8"></i>이번 단계 부품</span>
         <span><i style="background:#ea580c"></i>이번 단계 나사·부싱</span>
         <span><i style="background:#7d8b92"></i>이전 완료</span>
       </div>
       <div id="stage-tools">
-        <button type="button" id="btnHi" aria-pressed="true">단계 강조색</button>
-        <button type="button" id="btnShell" aria-pressed="false">외피 숨기기</button>
-        <button type="button" id="btnCamReset">시점 맞춤</button>
+        <button type="button" id="btnLockCam" aria-pressed="false" title="단축키 F">시점 고정</button>
+        <button type="button" id="btnHi" aria-pressed="true" title="단축키 H">강조색</button>
+        <button type="button" id="btnShell" aria-pressed="false" title="단축키 X">외피 숨기기</button>
+        <button type="button" id="btnCamReset" title="단축키 R">시점 맞춤</button>
       </div>
     </section>
 
     <aside id="card" aria-label="현재 단계 설명">
-      <div id="meta"></div>
-      <h2 id="title"></h2>
-      <p id="text"></p>
-      <p id="tip" hidden></p>
-      <div class="chips-wrap" id="chips"></div>
-
-      <div class="ctrl-box">
-        <div class="snap-row">
-          <button type="button" id="btnPre" aria-pressed="false">장착 전</button>
-          <button type="button" id="btnPost" aria-pressed="true">장착 완료</button>
-        </div>
-        <label class="scrub-row">
-          <span>위치</span>
-          <input id="scrub" type="range" min="0" max="100" value="100" aria-label="장착 위치 슬라이더">
-          <span id="scrubVal">100%</span>
-        </label>
+      <div class="card-body">
+        <div id="meta"></div>
+        <h2 id="title"></h2>
+        <p id="text"></p>
+        <p id="tip" hidden></p>
+        <div class="chips-wrap" id="chips"></div>
       </div>
 
-      <label class="check-row">
-        <span>이 단계 완료 체크</span>
-        <span style="display:flex;align-items:center;gap:8px;">
-          <span class="prog-mini" id="doneCount">0 / 23</span>
-          <input type="checkbox" id="stepCheck">
-        </span>
-      </label>
+      <div class="card-foot">
+        <div class="ctrl-box">
+          <div class="snap-row">
+            <button type="button" id="btnPre" aria-pressed="true">장착 전</button>
+            <button type="button" id="btnPost" aria-pressed="false">장착 완료</button>
+          </div>
+          <label class="scrub-row">
+            <span>위치</span>
+            <input id="scrub" type="range" min="0" max="100" value="0" aria-label="장착 위치 슬라이더">
+            <span id="scrubVal">0%</span>
+          </label>
+        </div>
 
-      <p class="hint">드래그: 회전 · 우클릭: 이동 · 휠: 확대 · <b>←/→</b> 단계 이동 · <b>Space</b> 장착 전/후</p>
+        <label class="check-row">
+          <span>이 단계 완료 체크 <small style="color:var(--muted);font-weight:500">(C)</small></span>
+          <span style="display:flex;align-items:center;gap:8px;">
+            <span class="prog-mini" id="doneCount">0 / 23</span>
+            <input type="checkbox" id="stepCheck">
+          </span>
+        </label>
 
-      <div class="nav-row">
-        <button type="button" id="prev">◀ 이전 단계</button>
-        <button type="button" id="next">다음 단계 ▶</button>
+        <p class="hint"><b>←/→</b> 단계 이동 · <b>Space</b> 장착 전/후 · <b>F</b> 시점 고정 · <b>R</b> 시점 맞춤</p>
+
+        <div class="nav-row">
+          <button type="button" id="prev">◀ 이전 단계</button>
+          <button type="button" id="next">다음 단계 ▶</button>
+        </div>
       </div>
     </aside>
   </main>
@@ -447,8 +479,8 @@
         binBuf = await new Response(stream).arrayBuffer();
       } else {
         const [rJson, rBin] = await Promise.all([
-          fetch('head_v2_assembly.json?v=20261229e').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-          fetch('head_v2_assembly.bin?v=20261229e').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }),
+          fetch('head_v2_assembly.json?v=20261229f').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+          fetch('head_v2_assembly.bin?v=20261229f').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }),
         ]);
         data = rJson;
         binBuf = rBin;
@@ -513,16 +545,30 @@
     $('loading').hidden = true;
     $('hdrCount').textContent = data.steps.length + '단계';
 
-    // --- 4. Orbit / Pan / Zoom Camera ---
-    const camState = { yaw: 0.65, pitch: 0.3, dist: 240, target: new THREE.Vector3(0, 185, 45) };
-    const camGoal  = { yaw: 0.65, pitch: 0.3, dist: 240, target: new THREE.Vector3(0, 185, 45) };
+    // --- 4. Rock-Solid Direct Orbit / Pan / Zoom Camera (Zero Spring Wobble!) ---
+    const camState = { yaw: 0.55, pitch: 0.30, dist: 225, target: new THREE.Vector3(0, 188, 52) };
+    let needsRender = true;
+
+    function renderNow() {
+      if ($('viewAssy').hidden) return;
+      const cp = Math.cos(camState.pitch);
+      camera.position.set(
+        camState.target.x + camState.dist * cp * Math.sin(camState.yaw),
+        camState.target.y + camState.dist * Math.sin(camState.pitch),
+        camState.target.z + camState.dist * cp * Math.cos(camState.yaw)
+      );
+      camera.lookAt(camState.target);
+      renderer.render(scene, camera);
+      needsRender = false;
+    }
 
     function setCamFromStep(c) {
-      // Convert CAD [cx, cy, cz] -> Three.js (cx, cz, -cy)
-      camGoal.yaw = c[0];
-      camGoal.pitch = c[1];
-      camGoal.dist = c[2];
-      camGoal.target.set(c[3], c[5], -c[4]);
+      // Instant crisp cut (ZERO dizzying swoop/wobble!) — converts CAD [cx, cy, cz] -> Three.js (cx, cz, -cy)
+      camState.yaw = c[0];
+      camState.pitch = c[1];
+      camState.dist = c[2];
+      camState.target.set(c[3], c[5], -c[4]);
+      needsRender = true;
     }
 
     let dragMode = null, lastX = 0, lastY = 0, moved = false;
@@ -537,14 +583,15 @@
       if (Math.hypot(dx, dy) > 3) moved = true;
       lastX = e.clientX; lastY = e.clientY;
       if (dragMode === 'orbit') {
-        camGoal.yaw -= dx * 0.0075;
-        camGoal.pitch = Math.max(-1.25, Math.min(1.35, camGoal.pitch + dy * 0.0075));
+        camState.yaw -= dx * 0.0072;
+        camState.pitch = Math.max(-1.25, Math.min(1.35, camState.pitch + dy * 0.0072));
       } else {
-        const s = camGoal.dist * 0.0014;
-        const right = new THREE.Vector3(Math.cos(camGoal.yaw), 0, -Math.sin(camGoal.yaw));
-        camGoal.target.addScaledVector(right, -dx * s);
-        camGoal.target.y += dy * s;
+        const s = camState.dist * 0.0014;
+        const right = new THREE.Vector3(Math.cos(camState.yaw), 0, -Math.sin(camState.yaw));
+        camState.target.addScaledVector(right, -dx * s);
+        camState.target.y += dy * s;
       }
+      needsRender = true;
     });
     canvas.addEventListener('pointerup', e => {
       if (!moved && dragMode === 'orbit') pickPart(e.clientX, e.clientY);
@@ -553,26 +600,40 @@
     canvas.addEventListener('contextmenu', e => e.preventDefault());
     canvas.addEventListener('wheel', e => {
       e.preventDefault();
-      camGoal.dist = Math.max(70, Math.min(1200, camGoal.dist * Math.exp(e.deltaY * 0.001)));
+      camState.dist = Math.max(70, Math.min(1200, camState.dist * Math.exp(e.deltaY * 0.001)));
+      needsRender = true;
     }, { passive: false });
 
     const ray = new THREE.Raycaster();
     const pill = $('part-pill');
+    let pickedMesh = null;
+    function clearPick() {
+      if (pickedMesh) { pickedMesh.material.emissive.setHex(0x000000); pickedMesh = null; }
+    }
     function pickPart(cx, cy) {
       const rect = canvas.getBoundingClientRect();
       const ndc = new THREE.Vector2(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1);
       ray.setFromCamera(ndc, camera);
       const vis = allMeshes.filter(m => m.parent.visible);
       const hits = ray.intersectObjects(vis, false);
-      pill.textContent = hits.length ? hits[0].object.userData.label : '부품을 클릭하면 이름이 표시됩니다';
+      clearPick();
+      if (hits.length) {
+        pickedMesh = hits[0].object;
+        pickedMesh.material.emissive.setHex(0x165b50);
+        pill.textContent = pickedMesh.userData.label;
+      } else {
+        pill.textContent = '부품을 클릭하면 이름이 표시됩니다';
+      }
+      needsRender = true;
     }
 
-    // --- 5. Step State, Pre/Post Placement & Persistence ---
+    // --- 5. Step State, Crisp Pre/Post Snap & Persistence ---
     let curIdx = 0;
-    let tVal = 1.0;       // 0 = 장착 전, 1 = 장착 완료
-    let tGoal = 1.0;
+    let curCamGroup = null;
+    let tVal = 0.0;       // 0 = 장착 전, 1 = 장착 완료 (instant crisp snap!)
     let hiOn = true;
     let hideShell = false;
+    let lockCam = false;
 
     const STORE_KEY = 'head-v2-3d-assy-done-v1';
     let doneSet = new Set();
@@ -596,7 +657,7 @@
       b.type = 'button';
       b.innerHTML = `<span class="n">${st.num}</span><span class="t">${st.title}</span><span class="done-dot"></span>`;
       if (doneSet.has(st.num)) b.classList.add('done');
-      b.addEventListener('click', () => selectStep(idx, true));
+      b.addEventListener('click', () => { b.blur(); selectStep(idx, true); });
       listEl.appendChild(b);
       stepBtns.push(b);
     });
@@ -700,15 +761,23 @@
     }
 
     function syncSnapBtns() {
-      const pct = Math.round(tGoal * 100);
+      const pct = Math.round(tVal * 100);
       $('scrub').value = pct;
       $('scrubVal').textContent = pct + '%';
-      $('btnPre').setAttribute('aria-pressed', String(tGoal < 0.5));
-      $('btnPost').setAttribute('aria-pressed', String(tGoal >= 0.5));
+      $('btnPre').setAttribute('aria-pressed', String(tVal < 0.5));
+      $('btnPost').setAttribute('aria-pressed', String(tVal >= 0.5));
     }
 
-    function selectStep(idx, moveCam) {
-      curIdx = Math.max(0, Math.min(data.steps.length - 1, idx));
+    function setPlacementInstant(v) {
+      tVal = Math.max(0, Math.min(1, v));
+      syncSnapBtns();
+      applyPlacement(tVal);
+      needsRender = true;
+    }
+
+    function selectStep(idx, allowCamSwitch) {
+      const clamped = Math.max(0, Math.min(data.steps.length - 1, idx));
+      curIdx = clamped;
       const st = data.steps[curIdx];
       stepBtns.forEach((b, i) => b.classList.toggle('active', i === curIdx));
       stepBtns[curIdx].scrollIntoView({ block: 'nearest' });
@@ -727,53 +796,90 @@
 
       $('prev').disabled = curIdx === 0;
       $('next').disabled = curIdx === data.steps.length - 1;
+      clearPick();
       pill.textContent = '부품을 클릭하면 이름이 표시됩니다';
 
-      // Default to "장착 전" (0%) so you immediately see what goes where — click "장착 완료" or Space to snap it in!
-      tVal = 0.0;
-      tGoal = 0.0;
-      syncSnapBtns();
+      // Instant crisp snap to "장착 전" (0%) — press Space or click "장착 완료" to snap straight in!
       applyColorsAndVisibility();
-      applyPlacement(tVal);
+      setPlacementInstant(0.0);
       updateDoneUI();
-      if (moveCam && st.cam) setCamFromStep(st.cam);
+
+      // ONLY change camera when switching to a DIFFERENT module/zone (never wobble within the same module!)
+      const nextGrp = st.camGroup || ('step_' + st.num);
+      if (allowCamSwitch && !lockCam && st.cam && nextGrp !== curCamGroup) {
+        setCamFromStep(st.cam);
+        curCamGroup = nextGrp;
+      }
+      needsRender = true;
     }
 
-    $('btnPre').addEventListener('click', () => { tGoal = 0.0; syncSnapBtns(); });
-    $('btnPost').addEventListener('click', () => { tGoal = 1.0; syncSnapBtns(); });
-    $('scrub').addEventListener('input', e => {
-      tVal = tGoal = parseFloat(e.target.value) / 100;
-      syncSnapBtns();
-      applyPlacement(tVal);
-    });
-    $('prev').addEventListener('click', () => selectStep(curIdx - 1, true));
-    $('next').addEventListener('click', () => selectStep(curIdx + 1, true));
+    // Blur clicked buttons so Space / ← / → keyboard shortcuts never double-fire a focused button!
+    function onClick(el, fn) {
+      el.addEventListener('click', e => { el.blur(); fn(e); });
+    }
+    onClick($('btnPre'),  () => setPlacementInstant(0.0));
+    onClick($('btnPost'), () => setPlacementInstant(1.0));
+    $('scrub').addEventListener('input', e => setPlacementInstant(parseFloat(e.target.value) / 100));
+    $('scrub').addEventListener('change', () => $('scrub').blur());
+    onClick($('prev'), () => selectStep(curIdx - 1, true));
+    onClick($('next'), () => selectStep(curIdx + 1, true));
     $('stepCheck').addEventListener('change', e => {
+      $('stepCheck').blur();
       const n = data.steps[curIdx].num;
       if (e.target.checked) doneSet.add(n); else doneSet.delete(n);
       saveDone();
       updateDoneUI();
     });
-    $('btnHi').addEventListener('click', () => {
+    onClick($('btnLockCam'), () => {
+      lockCam = !lockCam;
+      $('btnLockCam').setAttribute('aria-pressed', String(lockCam));
+    });
+    onClick($('btnHi'), () => {
       hiOn = !hiOn;
       $('btnHi').setAttribute('aria-pressed', String(hiOn));
       applyColorsAndVisibility();
+      needsRender = true;
     });
-    $('btnShell').addEventListener('click', () => {
+    onClick($('btnShell'), () => {
       hideShell = !hideShell;
       $('btnShell').setAttribute('aria-pressed', String(hideShell));
       applyColorsAndVisibility();
+      needsRender = true;
     });
-    $('btnCamReset').addEventListener('click', () => {
-      if (data.steps[curIdx].cam) setCamFromStep(data.steps[curIdx].cam);
+    onClick($('btnCamReset'), () => {
+      const st = data.steps[curIdx];
+      if (st.cam) { setCamFromStep(st.cam); curCamGroup = st.camGroup || null; }
+    });
+    const qViews = { front: [0, 0.08], left: [-1.57, 0.10], right: [1.57, 0.10], rear: [3.14, 0.12], top: [0, 1.32] };
+    document.querySelectorAll('#cam-views button').forEach(b => {
+      onClick(b, () => {
+        const v = qViews[b.dataset.qview];
+        if (!v) return;
+        camState.yaw = v[0];
+        camState.pitch = v[1];
+        needsRender = true;
+      });
     });
 
     window.addEventListener('keydown', e => {
-      if ($('viewAssy').hidden || e.target.tagName === 'INPUT') return;
-      if (e.key === 'ArrowRight') selectStep(curIdx + 1, true);
-      else if (e.key === 'ArrowLeft') selectStep(curIdx - 1, true);
-      else if (e.code === 'Space') { e.preventDefault(); tGoal = tGoal < 0.5 ? 1.0 : 0.0; syncSnapBtns(); }
-      else if (e.key === 'r' || e.key === 'R') { if (data.steps[curIdx].cam) setCamFromStep(data.steps[curIdx].cam); }
+      if ($('viewAssy').hidden) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); selectStep(curIdx + 1, true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); selectStep(curIdx - 1, true); }
+      else if (e.code === 'Space') { e.preventDefault(); setPlacementInstant(tVal < 0.5 ? 1.0 : 0.0); }
+      else if (e.key === 'c' || e.key === 'C') {
+        const n = data.steps[curIdx].num;
+        if (doneSet.has(n)) doneSet.delete(n); else doneSet.add(n);
+        saveDone(); updateDoneUI();
+      } else if (e.key === 'f' || e.key === 'F') {
+        lockCam = !lockCam; $('btnLockCam').setAttribute('aria-pressed', String(lockCam));
+      } else if (e.key === 'h' || e.key === 'H') {
+        hiOn = !hiOn; $('btnHi').setAttribute('aria-pressed', String(hiOn)); applyColorsAndVisibility(); needsRender = true;
+      } else if (e.key === 'x' || e.key === 'X') {
+        hideShell = !hideShell; $('btnShell').setAttribute('aria-pressed', String(hideShell)); applyColorsAndVisibility(); needsRender = true;
+      } else if (e.key === 'r' || e.key === 'R') {
+        const st = data.steps[curIdx];
+        if (st.cam) { setCamFromStep(st.cam); curCamGroup = st.camGroup || null; }
+      }
     });
 
     function resize() {
@@ -782,44 +888,17 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
+      needsRender = true;
     }
     window.addEventListener('resize', resize);
     resize();
 
     selectStep(0, true);
-    // Start immediately snapped at target camera
-    camState.yaw = camGoal.yaw; camState.pitch = camGoal.pitch; camState.dist = camGoal.dist;
-    camState.target.copy(camGoal.target);
     syncHash();
 
-    let lastT = performance.now();
-    function tick(now) {
+    function tick() {
       requestAnimationFrame(tick);
-      const dt = Math.min(0.05, (now - lastT) / 1000);
-      lastT = now;
-      if ($('viewAssy').hidden) return;
-
-      // Snappy short ease between Pre (0) and Post (1) when button/Space is clicked
-      if (Math.abs(tGoal - tVal) > 0.002) {
-        tVal += (tGoal - tVal) * (1 - Math.exp(-dt * 14));
-        if (Math.abs(tGoal - tVal) <= 0.002) tVal = tGoal;
-        applyPlacement(tVal);
-      }
-
-      const k = 1 - Math.exp(-dt * 11);
-      camState.yaw += (camGoal.yaw - camState.yaw) * k;
-      camState.pitch += (camGoal.pitch - camState.pitch) * k;
-      camState.dist += (camGoal.dist - camState.dist) * k;
-      camState.target.lerp(camGoal.target, k);
-
-      const cp = Math.cos(camState.pitch);
-      camera.position.set(
-        camState.target.x + camState.dist * cp * Math.sin(camState.yaw),
-        camState.target.y + camState.dist * Math.sin(camState.pitch),
-        camState.target.z + camState.dist * cp * Math.cos(camState.yaw)
-      );
-      camera.lookAt(camState.target);
-      renderer.render(scene, camera);
+      if (needsRender) renderNow();
     }
     requestAnimationFrame(tick);
   })();
