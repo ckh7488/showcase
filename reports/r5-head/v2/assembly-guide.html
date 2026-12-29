@@ -24,7 +24,7 @@
     }
     * { box-sizing: border-box; }
     html, body {
-      margin: 0; height: 100%; overflow: hidden;
+      margin: 0; height: 100dvh; overflow: hidden;
       font: 14px/1.5 "Pretendard", "Malgun Gothic", system-ui, -apple-system, sans-serif;
       color: var(--ink); background: var(--bg);
       word-break: keep-all;
@@ -50,16 +50,35 @@
     :where(a,button,input):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
     /* Mode Panels */
-    .view-panel { height: calc(100% - 48px); }
+    .view-panel { height: calc(100dvh - 48px); }
     .view-panel[hidden] { display: none !important; }
 
     /* 3D Step Assembly Workspace */
     #viewAssy {
       display: grid; grid-template-columns: 268px 1fr 330px;
+      grid-template-rows: minmax(0, 1fr); overflow: hidden;
     }
+    #viewAssy > * { min-height: 0; height: 100%; }
+    #viewAssy.fullscreen { grid-template-columns: 1fr; }
+    #viewAssy.fullscreen #list, #viewAssy.fullscreen #card { display: none; }
+    #fs-hud {
+      display: none; position: absolute; left: 50%; bottom: 54px; transform: translateX(-50%); z-index: 6;
+      align-items: center; gap: 8px; padding: 7px 11px; border-radius: 10px;
+      background: rgba(27,36,40,0.92); color: #f4f2ee; border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.22); max-width: calc(100% - 24px);
+    }
+    #viewAssy.fullscreen #fs-hud { display: flex; }
+    #fs-hud button {
+      padding: 5px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08); color: #fff; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    #fs-hud button:hover { background: rgba(255,255,255,0.18); }
+    #fs-hud button.snap-on { background: #197d71; border-color: #27a394; }
+    #fs-hud .fs-lbl { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px; }
 
     /* Left Step Sidebar */
     #list {
+      position: relative;
       overflow-y: auto; border-right: 1px solid var(--line);
       background: var(--panel); padding: 8px 0 24px;
     }
@@ -83,8 +102,8 @@
     #list button.active.done .done-dot { background: #7de2d3; }
 
     /* Center 3D Viewport */
-    #stage { position: relative; min-width: 0; background: radial-gradient(circle at 50% 42%, #ffffff 0%, #efede8 72%, #e4e0d8 100%); }
-    #view { width: 100%; height: 100%; display: block; touch-action: none; }
+    #stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: radial-gradient(circle at 50% 42%, #ffffff 0%, #efede8 72%, #e4e0d8 100%); }
+    #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
     #loading {
       position: absolute; inset: 0; display: grid; place-items: center;
       background: rgba(244,242,238,0.88); color: var(--muted); font-weight: 600; z-index: 10;
@@ -107,6 +126,8 @@
       color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
     #cam-views button:hover { background: #ece8e0; color: var(--ink); }
+    #cam-views button[aria-pressed="true"] { background: #1b2428; color: #fff; }
+    #cam-views .vsep { width: 1px; background: var(--line); margin: 3px 2px; }
     #legend {
       position: absolute; left: 12px; bottom: 12px; z-index: 5;
       display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
@@ -220,18 +241,23 @@
     }
     .note-strip strong { display: block; margin-bottom: 3px; color: var(--ink); }
 
-    @media (max-width: 920px) {
+    @media (max-width: 1080px) {
+      #viewAssy { grid-template-columns: 212px 1fr 272px; }
+      #card { padding: 14px; }
+      #title { font-size: 17px; }
+    }
+    @media (max-width: 700px) {
       html, body { overflow: auto; height: auto; }
       header { flex-wrap: wrap; height: auto; padding: 8px 12px; gap: 8px; }
       .mode-tabs { width: 100%; margin-left: 0; overflow-x: auto; }
       .view-panel { height: auto; }
-      #viewAssy { grid-template-columns: 1fr; }
-      #stage { height: 50vh; min-height: 300px; order: 1; }
+      #viewAssy { grid-template-columns: 1fr; grid-template-rows: auto; overflow: visible; }
+      #viewAssy > * { height: auto; }
+      #stage { height: 52dvh; min-height: 300px; order: 1; }
+      #viewAssy.fullscreen #stage { height: calc(100dvh - 54px); }
       #card { order: 2; border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
       .card-body { overflow: visible; }
       #list { order: 3; border-right: 0; border-top: 1px solid var(--line); max-height: 44vh; }
-    }
-    @media (max-width: 640px) {
       #part-pill, #cam-views { display: none; }
       #stage-tools { top: 10px; right: 10px; bottom: auto; }
       #legend { left: 10px; right: 10px; bottom: 10px; font-size: 11px; gap: 8px; padding: 4px 8px; }
@@ -265,17 +291,26 @@
         <button type="button" data-qview="right">우</button>
         <button type="button" data-qview="rear">후면</button>
         <button type="button" data-qview="top">위</button>
+        <span class="vsep" aria-hidden="true"></span>
+        <button type="button" id="btnFull" aria-pressed="false" title="단축키 W">3D 전체화면</button>
       </div>
       <div id="legend">
-        <span><i style="background:#1d4ed8"></i>이번 단계 부품</span>
-        <span><i style="background:#ea580c"></i>이번 단계 나사·부싱</span>
-        <span><i style="background:#7d8b92"></i>이전 완료</span>
+        <span><i style="background:#1d4ed8"></i>이번 부품</span>
+        <span><i style="background:#ea580c"></i>이번 나사</span>
+        <span><i style="background:#7d8b92"></i>완료</span>
       </div>
       <div id="stage-tools">
         <button type="button" id="btnLockCam" aria-pressed="false" title="단축키 F">시점 고정</button>
         <button type="button" id="btnHi" aria-pressed="true" title="단축키 H">강조색</button>
         <button type="button" id="btnShell" aria-pressed="false" title="단축키 X">외피 숨기기</button>
         <button type="button" id="btnCamReset" title="단축키 R">시점 맞춤</button>
+      </div>
+      <div id="fs-hud" aria-label="전체화면 조립 제어">
+        <button type="button" id="fsPrev">◀</button>
+        <span class="fs-lbl" id="fsLbl">Step 1 / 23</span>
+        <button type="button" id="fsSnap">장착 완료 (Space)</button>
+        <button type="button" id="fsNext">▶</button>
+        <button type="button" id="fsExit">패널 열기</button>
       </div>
     </section>
 
@@ -309,7 +344,7 @@
           </span>
         </label>
 
-        <p class="hint"><b>←/→</b> 단계 이동 · <b>Space</b> 장착 전/후 · <b>F</b> 시점 고정 · <b>R</b> 시점 맞춤</p>
+        <p class="hint"><b>←/→</b> 단계 · <b>Space</b> 장착 전/후 · <b>W</b> 전체화면 · <b>F</b> 시점 고정 · <b>R</b> 맞춤</p>
 
         <div class="nav-row">
           <button type="button" id="prev">◀ 이전 단계</button>
@@ -479,8 +514,8 @@
         binBuf = await new Response(stream).arrayBuffer();
       } else {
         const [rJson, rBin] = await Promise.all([
-          fetch('head_v2_assembly.json?v=20261229f').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-          fetch('head_v2_assembly.bin?v=20261229f').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }),
+          fetch('head_v2_assembly.json?v=20261229i').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+          fetch('head_v2_assembly.bin?v=20261229i').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }),
         ]);
         data = rJson;
         binBuf = rBin;
@@ -764,8 +799,11 @@
       const pct = Math.round(tVal * 100);
       $('scrub').value = pct;
       $('scrubVal').textContent = pct + '%';
-      $('btnPre').setAttribute('aria-pressed', String(tVal < 0.5));
-      $('btnPost').setAttribute('aria-pressed', String(tVal >= 0.5));
+      const isPost = tVal >= 0.5;
+      $('btnPre').setAttribute('aria-pressed', String(!isPost));
+      $('btnPost').setAttribute('aria-pressed', String(isPost));
+      $('fsSnap').textContent = isPost ? '장착 전 (Space)' : '장착 완료 (Space)';
+      $('fsSnap').classList.toggle('snap-on', isPost);
     }
 
     function setPlacementInstant(v) {
@@ -775,16 +813,27 @@
       needsRender = true;
     }
 
+    function scrollListInternal(btn) {
+      // Scroll ONLY inside #list without EVER scrolling window/html/body!
+      const top = btn.offsetTop;
+      const bot = top + btn.offsetHeight;
+      if (top < listEl.scrollTop) listEl.scrollTop = Math.max(0, top - 12);
+      else if (bot > listEl.scrollTop + listEl.clientHeight) {
+        listEl.scrollTop = bot - listEl.clientHeight + 12;
+      }
+    }
+
     function selectStep(idx, allowCamSwitch) {
       const clamped = Math.max(0, Math.min(data.steps.length - 1, idx));
       curIdx = clamped;
       const st = data.steps[curIdx];
       stepBtns.forEach((b, i) => b.classList.toggle('active', i === curIdx));
-      stepBtns[curIdx].scrollIntoView({ block: 'nearest' });
+      scrollListInternal(stepBtns[curIdx]);
 
       $('meta').innerHTML = `<b>Step ${st.num} / ${data.steps.length}</b> · ${st.sec}` +
         (st.bench ? '<span class="bench-tag">작업대 선조립</span>' : '');
       $('title').textContent = st.title;
+      $('fsLbl').textContent = `${st.num}/${data.steps.length} · ${st.title}`;
       $('text').textContent = st.text;
       if (st.tip) { $('tip').textContent = st.tip; $('tip').hidden = false; }
       else { $('tip').hidden = true; }
@@ -796,6 +845,8 @@
 
       $('prev').disabled = curIdx === 0;
       $('next').disabled = curIdx === data.steps.length - 1;
+      $('fsPrev').disabled = curIdx === 0;
+      $('fsNext').disabled = curIdx === data.steps.length - 1;
       clearPick();
       pill.textContent = '부품을 클릭하면 이름이 표시됩니다';
 
@@ -813,6 +864,15 @@
       needsRender = true;
     }
 
+    let isFull = false;
+    function setFullscreen(on) {
+      isFull = on;
+      $('viewAssy').classList.toggle('fullscreen', isFull);
+      $('btnFull').setAttribute('aria-pressed', String(isFull));
+      $('btnFull').textContent = isFull ? '패널 열기' : '3D 전체화면';
+      resize();
+    }
+
     // Blur clicked buttons so Space / ← / → keyboard shortcuts never double-fire a focused button!
     function onClick(el, fn) {
       el.addEventListener('click', e => { el.blur(); fn(e); });
@@ -823,6 +883,11 @@
     $('scrub').addEventListener('change', () => $('scrub').blur());
     onClick($('prev'), () => selectStep(curIdx - 1, true));
     onClick($('next'), () => selectStep(curIdx + 1, true));
+    onClick($('fsPrev'), () => selectStep(curIdx - 1, true));
+    onClick($('fsNext'), () => selectStep(curIdx + 1, true));
+    onClick($('fsSnap'), () => setPlacementInstant(tVal < 0.5 ? 1.0 : 0.0));
+    onClick($('fsExit'), () => setFullscreen(false));
+    onClick($('btnFull'), () => setFullscreen(!isFull));
     $('stepCheck').addEventListener('change', e => {
       $('stepCheck').blur();
       const n = data.steps[curIdx].num;
@@ -851,7 +916,7 @@
       if (st.cam) { setCamFromStep(st.cam); curCamGroup = st.camGroup || null; }
     });
     const qViews = { front: [0, 0.08], left: [-1.57, 0.10], right: [1.57, 0.10], rear: [3.14, 0.12], top: [0, 1.32] };
-    document.querySelectorAll('#cam-views button').forEach(b => {
+    document.querySelectorAll('#cam-views button[data-qview]').forEach(b => {
       onClick(b, () => {
         const v = qViews[b.dataset.qview];
         if (!v) return;
@@ -870,6 +935,10 @@
         const n = data.steps[curIdx].num;
         if (doneSet.has(n)) doneSet.delete(n); else doneSet.add(n);
         saveDone(); updateDoneUI();
+      } else if (e.key === 'w' || e.key === 'W') {
+        setFullscreen(!isFull);
+      } else if (e.key === 'Escape' && isFull) {
+        setFullscreen(false);
       } else if (e.key === 'f' || e.key === 'F') {
         lockCam = !lockCam; $('btnLockCam').setAttribute('aria-pressed', String(lockCam));
       } else if (e.key === 'h' || e.key === 'H') {
