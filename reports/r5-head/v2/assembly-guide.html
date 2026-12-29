@@ -447,8 +447,8 @@
         binBuf = await new Response(stream).arrayBuffer();
       } else {
         const [rJson, rBin] = await Promise.all([
-          fetch('head_v2_assembly.json?v=20261229d').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-          fetch('head_v2_assembly.bin?v=20261229d').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }),
+          fetch('head_v2_assembly.json?v=20261229e').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+          fetch('head_v2_assembly.bin?v=20261229e').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }),
         ]);
         data = rJson;
         binBuf = rBin;
